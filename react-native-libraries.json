@@ -25865,5 +25865,13 @@
     "android": true,
     "expoGo": true,
     "configPlugin": true
+  },
+  {
+    "githubUrl": "https://github.com/moonetix/moonetix-react-native",
+    "npmPkg": "@moonetix/react-native-offerwall",
+    "ios": true,
+    "android": true,
+    "newArchitecture": true,
+    "configPlugin": true
   }
 ]
