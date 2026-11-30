@@ -25873,5 +25873,11 @@
     "android": true,
     "newArchitecture": true,
     "configPlugin": true
+  },
+  {
+    "githubUrl": "https://github.com/ninadsutrave/react-native-shrinking-tab-bar",
+    "ios": true,
+    "android": true,
+    "expoGo": true
   }
 ]
