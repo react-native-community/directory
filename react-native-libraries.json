@@ -25882,5 +25882,19 @@
     "ios": true,
     "android": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/AbadurRehman/react-native-kanban",
+    "examples": [
+      "https://github.com/AbadurRehman/react-native-kanban/tree/main/example-expo",
+      "https://abadurrehman.github.io/react-native-kanban/"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/AbadurRehman/react-native-kanban/main/docs/images/drag.png"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
   }
 ]
