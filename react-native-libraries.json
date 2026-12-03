@@ -25905,6 +25905,12 @@
     "newArchitecture": true
   },
   {
+    "githubUrl": "https://github.com/rahimwws/shotik-react-native",
+    "npmPkg": "@shotik/react-native",
+    "ios": true,
+    "android": true
+  },
+  {
     "githubUrl": "https://github.com/AbadurRehman/react-native-vision-camera-mrz",
     "examples": [
       "https://github.com/AbadurRehman/react-native-vision-camera-mrz/tree/main/example"
