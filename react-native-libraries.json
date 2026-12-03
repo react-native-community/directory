@@ -25903,5 +25903,16 @@
     "ios": true,
     "android": true,
     "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/AbadurRehman/react-native-vision-camera-mrz",
+    "examples": [
+      "https://github.com/AbadurRehman/react-native-vision-camera-mrz/tree/main/example"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/AbadurRehman/react-native-vision-camera-mrz/main/docs/demo.gif"
+    ],
+    "ios": true,
+    "android": true
   }
 ]
