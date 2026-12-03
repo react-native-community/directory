@@ -25903,5 +25903,11 @@
     "ios": true,
     "android": true,
     "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/rahimwws/shotik-react-native",
+    "npmPkg": "@shotik/react-native",
+    "ios": true,
+    "android": true
   }
 ]
