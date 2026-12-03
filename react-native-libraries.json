@@ -25920,5 +25920,12 @@
     ],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/nabrila/nabrila-react-native",
+    "npmPkg": "@nabrila/react-native",
+    "examples": ["https://github.com/nabrila/nabrila-react-native/tree/main/example"],
+    "ios": true,
+    "android": true
   }
 ]
