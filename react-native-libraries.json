@@ -25709,6 +25709,9 @@
   {
     "githubUrl": "https://github.com/cri-middleware/SSPlayerForReactNative/tree/develop/packages/react-native-spritestudio",
     "examples": ["https://github.com/cri-middleware/SSPlayerForReactNative/tree/develop/example"],
+    "images": [
+      "https://raw.githubusercontent.com/cri-middleware/SSPlayerForReactNative/HEAD/docs/public/ios-and-android.webp"
+    ],
     "ios": true,
     "android": true,
     "newArchitecture": "new-arch-only"
@@ -25716,6 +25719,9 @@
   {
     "githubUrl": "https://github.com/cri-middleware/SSPlayerForReactNative/tree/develop/packages/react-native-spritestudio-ui",
     "examples": ["https://github.com/cri-middleware/SSPlayerForReactNative/tree/develop/example"],
+    "images": [
+      "https://raw.githubusercontent.com/cri-middleware/SSPlayerForReactNative/HEAD/docs/assets/ui-button.webp"
+    ],
     "ios": true,
     "android": true,
     "newArchitecture": "new-arch-only"
