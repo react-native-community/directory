@@ -35,6 +35,7 @@ export default withPlugins([withExpo, withImages, withFonts, withBundleAnalyzer]
   poweredByHeader: false,
   devIndicators: false,
   reactCompiler: true,
+  agentRules: false,
   images: {
     disableStaticImages: true,
   },
@@ -47,6 +48,7 @@ export default withPlugins([withExpo, withImages, withFonts, withBundleAnalyzer]
     webpackBuildWorker: true,
     useTypeScriptCli: true,
     optimizePackageImports: PACKAGES_TO_OPTIMIZE,
+    agentUpgrade: false,
   },
   async headers() {
     return [
