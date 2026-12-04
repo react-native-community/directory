@@ -25934,5 +25934,16 @@
     "ios": true,
     "android": true,
     "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/yogesh2902/react-native-ai-chat-kit",
+    "examples": ["https://github.com/yogesh2902/react-native-ai-chat-kit/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/yogesh2902/react-native-ai-chat-kit/main/docs/demo.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
   }
 ]
