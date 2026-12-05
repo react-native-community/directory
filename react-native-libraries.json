@@ -25957,5 +25957,15 @@
     "ios": true,
     "android": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/kapooraryan/react-native-system-contact-picker",
+    "npmPkg": "@kapooraryan/react-native-contact-picker",
+    "examples": [
+      "https://github.com/kapooraryan/react-native-system-contact-picker/tree/main/example"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true
   }
 ]
