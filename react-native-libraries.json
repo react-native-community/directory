@@ -25945,5 +25945,10 @@
     "android": true,
     "web": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/uday8373/expo-app-functions",
+    "examples": ["https://github.com/uday8373/expo-app-functions/tree/main/example"],
+    "android": true
   }
 ]
