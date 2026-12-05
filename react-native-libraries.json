@@ -25950,5 +25950,12 @@
     "githubUrl": "https://github.com/uday8373/expo-app-functions",
     "examples": ["https://github.com/uday8373/expo-app-functions/tree/main/example"],
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/jupiterspins/stork-live/tree/main/sdk/react-native",
+    "npmPkg": "stork-live-react-native",
+    "ios": true,
+    "android": true,
+    "expoGo": true
   }
 ]
