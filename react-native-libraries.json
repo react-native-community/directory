@@ -25963,5 +25963,13 @@
     "examples": ["https://github.com/MaxMB15/Quietmark/tree/main/packages/expo-quietmark/example"],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/Churtech/react-native-flight-recorder",
+    "npmPkg": "react-native-flight-recorder",
+    "examples": ["https://github.com/Churtech/react-native-flight-recorder/tree/main/example"],
+    "ios": true,
+    "android": true,
+    "expoGo": true
   }
 ]
