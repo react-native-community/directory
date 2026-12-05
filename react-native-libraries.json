@@ -25945,5 +25945,12 @@
     "android": true,
     "web": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/jupiterspins/stork-live/tree/main/sdk/react-native",
+    "npmPkg": "stork-live-react-native",
+    "ios": true,
+    "android": true,
+    "expoGo": true
   }
 ]
