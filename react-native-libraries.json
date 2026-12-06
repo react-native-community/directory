@@ -25963,5 +25963,15 @@
     "examples": ["https://github.com/MaxMB15/Quietmark/tree/main/packages/expo-quietmark/example"],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/kapooraryan/react-native-system-contact-picker",
+    "npmPkg": "@kapooraryan/react-native-contact-picker",
+    "examples": [
+      "https://github.com/kapooraryan/react-native-system-contact-picker/tree/main/example"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true
   }
 ]
