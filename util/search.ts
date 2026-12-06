@@ -17,6 +17,16 @@ const SUPPORT_PARAMS = [
   ...FILTER_COMPATIBILITY.map(filter => filter.param),
 ];
 
+function matchesBooleanFilter(filterValue: string | undefined, value: boolean) {
+  if (filterValue === 'true') {
+    return value;
+  }
+  if (filterValue === 'false') {
+    return !value;
+  }
+  return true;
+}
+
 function calculateMatchScore(
   { github, npmPkg, topicSearchString, unmaintained, githubUrl, vegaos, score, npm }: LibraryType,
   querySearch: string
@@ -151,56 +161,70 @@ export function handleFilterLibraries({
       }))
     : libraries;
 
+  const moduleTypeFilters = [
+    { type: 'expo', value: expoModule },
+    { type: 'nitro', value: nitroModule },
+    { type: 'turbo', value: turboModule },
+  ];
+  const activeModuleTypeFilters = moduleTypeFilters
+    .filter(filter => filter.value === 'true')
+    .map(filter => filter.type);
+  const excludedModuleTypeFilters = moduleTypeFilters
+    .filter(filter => filter.value === 'false')
+    .map(filter => filter.type);
+
   const filteredLibraries = processedLibraries.filter(library => {
     let isTopicMatch = false;
     let isSearchMatch = false;
 
-    if (bookmarks && bookmarkedIds && !bookmarkedIds.has(library.npmPkg)) {
+    if (bookmarkedIds && !matchesBooleanFilter(bookmarks, bookmarkedIds.has(library.npmPkg))) {
       return false;
     }
 
-    if (skipLibs && !library.dev) {
+    if (skipLibs === 'true' && !library.dev) {
       return false;
     }
 
-    if (skipTools && library.dev) {
+    if (skipTools === 'true' && library.dev) {
       return false;
     }
 
-    if (dev === 'true' && !library.dev) {
+    if (!matchesBooleanFilter(dev, Boolean(library.dev))) {
       return false;
     }
 
     for (const param of SUPPORT_PARAMS) {
-      if (support[param] === 'true' && !library[param as keyof LibraryType]) {
-        return false;
-      }
-      if (support[param] === 'false' && library[param as keyof LibraryType]) {
+      if (!matchesBooleanFilter(support[param], Boolean(library[param as keyof LibraryType]))) {
         return false;
       }
     }
 
-    if (hasExample && !library.examples?.length) {
+    if (!matchesBooleanFilter(hasExample, Boolean(library.examples?.length))) {
       return false;
     }
 
-    if (hasImage && !library.images?.length) {
+    if (!matchesBooleanFilter(hasImage, Boolean(library.images?.length))) {
       return false;
     }
 
-    if (hasTypes && !library.github.hasTypes) {
+    if (!matchesBooleanFilter(hasTypes, Boolean(library.github.hasTypes))) {
       return false;
     }
 
-    if (hasSwiftPM && !getSwiftPMSupport(library)) {
+    if (!matchesBooleanFilter(hasSwiftPM, getSwiftPMSupport(library))) {
       return false;
     }
 
-    if (hasNativeCode && !library.github.hasNativeCode) {
+    if (!matchesBooleanFilter(hasNativeCode, library.github.hasNativeCode)) {
       return false;
     }
 
-    if (configPlugin && !(library.configPlugin ?? library.github.configPlugin)) {
+    if (
+      !matchesBooleanFilter(
+        configPlugin,
+        Boolean(library.configPlugin ?? library.github.configPlugin)
+      )
+    ) {
       return false;
     }
 
@@ -235,23 +259,24 @@ export function handleFilterLibraries({
       return false;
     }
 
-    if (nightlyProgram === 'true' && !library.nightlyProgram) {
+    if (!matchesBooleanFilter(nightlyProgram, Boolean(library.nightlyProgram))) {
       return false;
     }
 
-    if (isMaintained === 'false' && !library.unmaintained) {
+    if (!matchesBooleanFilter(isMaintained, !library.unmaintained)) {
       return false;
     }
 
-    if (isMaintained === 'true' && library.unmaintained) {
+    if (!matchesBooleanFilter(isPopular, library.matchingScoreModifiers.includes('Popular'))) {
       return false;
     }
 
-    if (isPopular && !library.matchingScoreModifiers.includes('Popular')) {
-      return false;
-    }
-
-    if (wasRecentlyUpdated && !library.matchingScoreModifiers.includes('Recently updated')) {
+    if (
+      !matchesBooleanFilter(
+        wasRecentlyUpdated,
+        library.matchingScoreModifiers.includes('Recently updated')
+      )
+    ) {
       return false;
     }
 
@@ -263,18 +288,12 @@ export function handleFilterLibraries({
       return false;
     }
 
-    const activeModuleTypeFilters = [
-      expoModule && 'expo',
-      nitroModule && 'nitro',
-      turboModule && 'turbo',
-    ].filter(Boolean);
-
-    if (activeModuleTypeFilters.length > 0) {
-      const type = library.github?.moduleType;
-
-      if (!activeModuleTypeFilters.includes(type)) {
-        return false;
-      }
+    const type = library.github?.moduleType;
+    if (
+      (activeModuleTypeFilters.length > 0 && (!type || !activeModuleTypeFilters.includes(type))) ||
+      (type !== undefined && excludedModuleTypeFilters.includes(type))
+    ) {
+      return false;
     }
 
     if (minPopularityValue && (library?.popularity ?? 0) < minPopularityValue) {
