@@ -1,6 +1,7 @@
 import dependants from '~/assets/dependants.json';
 import { FILTER_COMPATIBILITY, FILTER_PLATFORMS } from '~/components/Filters/helpers';
 import { type DependantsDataType, type LibraryType, type Query, type QueryFilters } from '~/types';
+import { parseGitHubUrl } from '~/util/parseGitHubUrl';
 import { getSwiftPMSupport } from '~/util/swiftPMStatus';
 
 import { getNewArchSupportStatus, NewArchSupportStatus } from './newArchStatus';
@@ -105,15 +106,12 @@ function calculateMatchScore(
   }
 }
 
-/**
- * Match the whole owner name (so `expo` doesn't match `exponotify`), case-insensitively,
- * against the owner from the entry GitHub URL and the current owner reported by GitHub.
- */
 function isOwnedBy({ githubUrl, github }: LibraryType, owner: string) {
   const ownerName = owner.toLowerCase();
-  const libraryOwners = [githubUrl.split('/')[3], github.fullName?.split('/')[0]];
+  const { repoOwner } = parseGitHubUrl(githubUrl);
+  const libraryOwners = [repoOwner, github.fullName.split('/')[0]];
 
-  return libraryOwners.some(libraryOwner => libraryOwner?.toLowerCase() === ownerName);
+  return libraryOwners.some(libraryOwner => libraryOwner.toLowerCase() === ownerName);
 }
 
 export function handleFilterLibraries({
