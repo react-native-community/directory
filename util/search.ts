@@ -1,5 +1,8 @@
+import dependants from '~/assets/dependants.json';
 import { FILTER_COMPATIBILITY, FILTER_PLATFORMS } from '~/components/Filters/helpers';
-import { type LibraryType, type Query, type QueryFilters } from '~/types';
+import { type DependantsDataType, type LibraryType, type Query, type QueryFilters } from '~/types';
+import { parseGitHubUrl } from '~/util/parseGitHubUrl';
+import { getSwiftPMSupport } from '~/util/swiftPMStatus';
 
 import { getNewArchSupportStatus, NewArchSupportStatus } from './newArchStatus';
 import { relevance } from './sorting';
@@ -8,11 +11,22 @@ import { isEmptyOrNull } from './strings';
 const NPM_NAME_CLEANUP_REGEX = /[-/]/g;
 const GITHUB_URL_CLEANUP_REGEX =
   /^https?:\/\/(?:www\.)?github\.com\/([^/]+\/[^/]+)(?:$|\/|\.git).*$/;
+const DEPENDANTS = dependants as DependantsDataType;
 
 const SUPPORT_PARAMS = [
   ...FILTER_PLATFORMS.map(filter => filter.param),
   ...FILTER_COMPATIBILITY.map(filter => filter.param),
 ];
+
+function matchesBooleanFilter(filterValue: string | undefined, value: boolean) {
+  if (filterValue === 'true') {
+    return value;
+  }
+  if (filterValue === 'false') {
+    return !value;
+  }
+  return true;
+}
 
 function calculateMatchScore(
   { github, npmPkg, topicSearchString, unmaintained, githubUrl, vegaos, score, npm }: LibraryType,
@@ -102,6 +116,14 @@ function calculateMatchScore(
   }
 }
 
+function isOwnedBy({ githubUrl, github }: LibraryType, owner: string) {
+  const ownerName = owner.toLowerCase();
+  const { repoOwner } = parseGitHubUrl(githubUrl);
+  const libraryOwners = [repoOwner, github.fullName.split('/')[0]];
+
+  return libraryOwners.some(libraryOwner => libraryOwner.toLowerCase() === ownerName);
+}
+
 export function handleFilterLibraries({
   libraries,
   sortBy,
@@ -111,6 +133,7 @@ export function handleFilterLibraries({
   hasExample,
   hasImage,
   hasTypes,
+  hasSwiftPM,
   hasNativeCode,
   configPlugin,
   isMaintained,
@@ -119,6 +142,7 @@ export function handleFilterLibraries({
   minPopularity,
   minMonthlyDownloads,
   newArchitecture,
+  dev,
   skipLibs,
   skipTools,
   expoModule,
@@ -126,6 +150,7 @@ export function handleFilterLibraries({
   turboModule,
   nightlyProgram,
   owner,
+  dependantsOf,
   bookmarks,
   bookmarkedIds,
 }: Query & QueryFilters & { bookmarkedIds?: Set<string> | null }) {
@@ -134,6 +159,9 @@ export function handleFilterLibraries({
 
   const minPopularityValue = minPopularity && Number.parseFloat(minPopularity) / 100;
   const minMonthlyDownloadsValue = minMonthlyDownloads && Number.parseInt(minMonthlyDownloads, 10);
+  const dependantNames = dependantsOf
+    ? new Set(DEPENDANTS[dependantsOf.toLowerCase()]?.map(name => name.toLowerCase()))
+    : undefined;
 
   const processedLibraries = viewerHasTypedSearch
     ? libraries.map(library => ({
@@ -142,51 +170,70 @@ export function handleFilterLibraries({
       }))
     : libraries;
 
+  const moduleTypeFilters = [
+    { type: 'expo', value: expoModule },
+    { type: 'nitro', value: nitroModule },
+    { type: 'turbo', value: turboModule },
+  ];
+  const activeModuleTypeFilters = moduleTypeFilters
+    .filter(filter => filter.value === 'true')
+    .map(filter => filter.type);
+  const excludedModuleTypeFilters = moduleTypeFilters
+    .filter(filter => filter.value === 'false')
+    .map(filter => filter.type);
+
   const filteredLibraries = processedLibraries.filter(library => {
     let isTopicMatch = false;
     let isSearchMatch = false;
 
-    // Filter by bookmarks if enabled
-    if (bookmarks && bookmarkedIds) {
-      if (!bookmarkedIds.has(library.npmPkg)) {
-        return false;
-      }
-    }
-
-    if (skipLibs && !library.dev) {
+    if (bookmarkedIds && !matchesBooleanFilter(bookmarks, bookmarkedIds.has(library.npmPkg))) {
       return false;
     }
 
-    if (skipTools && library.dev) {
+    if (skipLibs === 'true' && !library.dev) {
+      return false;
+    }
+
+    if (skipTools === 'true' && library.dev) {
+      return false;
+    }
+
+    if (!matchesBooleanFilter(dev, Boolean(library.dev))) {
       return false;
     }
 
     for (const param of SUPPORT_PARAMS) {
-      if (support[param] === 'true' && !library[param as keyof LibraryType]) {
-        return false;
-      }
-      if (support[param] === 'false' && library[param as keyof LibraryType]) {
+      if (!matchesBooleanFilter(support[param], Boolean(library[param as keyof LibraryType]))) {
         return false;
       }
     }
 
-    if (hasExample && (!library.examples || !library.examples.length)) {
+    if (!matchesBooleanFilter(hasExample, Boolean(library.examples?.length))) {
       return false;
     }
 
-    if (hasImage && (!library.images || !library.images.length)) {
+    if (!matchesBooleanFilter(hasImage, Boolean(library.images?.length))) {
       return false;
     }
 
-    if (hasTypes && !library.github.hasTypes) {
+    if (!matchesBooleanFilter(hasTypes, Boolean(library.github.hasTypes))) {
       return false;
     }
 
-    if (hasNativeCode && !library.github.hasNativeCode) {
+    if (!matchesBooleanFilter(hasSwiftPM, getSwiftPMSupport(library))) {
       return false;
     }
 
-    if (configPlugin && !(library.configPlugin ?? library.github.configPlugin)) {
+    if (!matchesBooleanFilter(hasNativeCode, library.github.hasNativeCode)) {
+      return false;
+    }
+
+    if (
+      !matchesBooleanFilter(
+        configPlugin,
+        Boolean(library.configPlugin ?? library.github.configPlugin)
+      )
+    ) {
       return false;
     }
 
@@ -221,53 +268,49 @@ export function handleFilterLibraries({
       return false;
     }
 
-    if (nightlyProgram === 'true' && !library.nightlyProgram) {
+    if (!matchesBooleanFilter(nightlyProgram, Boolean(library.nightlyProgram))) {
       return false;
     }
 
-    if (isMaintained === 'false' && !library.unmaintained) {
+    if (!matchesBooleanFilter(isMaintained, !library.unmaintained)) {
       return false;
     }
 
-    if (isMaintained === 'true' && library.unmaintained) {
+    if (!matchesBooleanFilter(isPopular, library.matchingScoreModifiers.includes('Popular'))) {
       return false;
     }
 
-    if (isPopular && !library.matchingScoreModifiers.includes('Popular')) {
+    if (
+      !matchesBooleanFilter(
+        wasRecentlyUpdated,
+        library.matchingScoreModifiers.includes('Recently updated')
+      )
+    ) {
       return false;
     }
 
-    if (wasRecentlyUpdated && !library.matchingScoreModifiers.includes('Recently updated')) {
+    if (owner && !isOwnedBy(library, owner)) {
       return false;
     }
 
-    if (owner && !library.githubUrl.startsWith(`https://github.com/${owner}`)) {
+    if (dependantNames && !dependantNames.has(library.npmPkg.toLowerCase())) {
       return false;
     }
 
-    const activeModuleTypeFilters = [
-      expoModule && 'expo',
-      nitroModule && 'nitro',
-      turboModule && 'turbo',
-    ].filter(Boolean);
-
-    if (activeModuleTypeFilters.length > 0) {
-      const type = library.github?.moduleType;
-
-      if (!activeModuleTypeFilters.includes(type)) {
-        return false;
-      }
+    const type = library.github?.moduleType;
+    if (
+      (activeModuleTypeFilters.length > 0 && (!type || !activeModuleTypeFilters.includes(type))) ||
+      (type !== undefined && excludedModuleTypeFilters.includes(type))
+    ) {
+      return false;
     }
 
-    if (minPopularityValue && minMonthlyDownloadsValue) {
-      return (
-        (library?.popularity ?? 0) >= minPopularityValue &&
-        (library.npm?.downloads ?? 0) >= minMonthlyDownloadsValue
-      );
-    } else if (minPopularityValue) {
-      return (library?.popularity ?? 0) >= minPopularityValue;
-    } else if (minMonthlyDownloadsValue) {
-      return (library.npm?.downloads ?? 0) >= minMonthlyDownloadsValue;
+    if (minPopularityValue && (library?.popularity ?? 0) < minPopularityValue) {
+      return false;
+    }
+
+    if (minMonthlyDownloadsValue && (library.npm?.downloads ?? 0) < minMonthlyDownloadsValue) {
+      return false;
     }
 
     if (!viewerHasChosenTopic && !viewerHasTypedSearch) {

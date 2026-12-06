@@ -1,8 +1,26 @@
+import { Children, isValidElement, type PropsWithChildren, type ReactNode } from 'react';
+
+import { type LintToolType } from '~/types';
+
 export const NUMBER_FORMATTER = new Intl.NumberFormat('en-US', {
   notation: 'compact',
   compactDisplay: 'short',
   maximumFractionDigits: 2,
 });
+
+export const FULL_FRACTION_NUMBER_FORMATTER = new Intl.NumberFormat('en-US', {
+  notation: 'compact',
+  compactDisplay: 'short',
+  maximumFractionDigits: 2,
+  minimumFractionDigits: 2,
+});
+
+export function bigNumberFormatter(value: number) {
+  if (value < 1000) {
+    return NUMBER_FORMATTER.format(value);
+  }
+  return FULL_FRACTION_NUMBER_FORMATTER.format(value);
+}
 
 export function pluralize(word: string, count: number) {
   if (count === 1) {
@@ -21,7 +39,7 @@ export function pluralize(word: string, count: number) {
 }
 
 export function isEmptyOrNull(text?: string) {
-  return !text || !text.trim();
+  return !text?.trim();
 }
 
 export function formatPackageManager(pmRaw?: string) {
@@ -43,4 +61,39 @@ export function formatPackageManager(pmRaw?: string) {
     }
     return 'Yarn';
   }
+}
+
+export function formatLintTools(lintTool: LintToolType) {
+  switch (lintTool) {
+    case 'oxlint':
+      return 'Oxlint';
+    case 'oxfmt':
+      return 'Oxfmt';
+    case 'eslint':
+      return 'ESLint';
+    case 'prettier':
+      return 'Prettier';
+    case 'biome':
+      return 'Biome';
+    default:
+      return lintTool;
+  }
+}
+
+export function childrenToText(children: ReactNode): string {
+  return Children.toArray(children)
+    .map(child => {
+      if (typeof child === 'string' || typeof child === 'number') {
+        return String(child);
+      }
+
+      if (isValidElement<PropsWithChildren>(child)) {
+        return childrenToText(child.props.children);
+      }
+
+      return '';
+    })
+    .join('')
+    .replaceAll(/\./g, '')
+    .toLowerCase();
 }

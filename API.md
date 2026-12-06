@@ -9,6 +9,7 @@ This document describes the server-side JSON API exposed by the React Native Dir
 - [`POST /api/libraries/check`](#post-apilibrariescheck) - (deprecated) return metadata for a list of npm package names
 - [`GET /api/libraries/statistic`](#get-apilibrariesstatistic) - aggregated statistics about the directory dataset
 - [`GET /api/library`](#get-apilibrary) - lookup one or more libraries by npm package name (optionally `check` existence only)
+- [`GET /api/library/dependants`](#get-apilibrarydependants) - list directory packages that depend on an npm package
 - [`GET /api/proxy/github-funding`](#get-apiproxygithub-funding) - proxy to https://api.github.com/graphql API with baked query for fetching funding data
 - [`GET /api/proxy/npm-stat`](#get-apiproxynpm-stat) - proxy to https://npm-stat.com download counts API
 - [`GET /api/proxy/unpkg`](#get-apiproxyunpkg) - proxy to https://unpkg.com/ API with redirect handling on server-side
@@ -24,14 +25,16 @@ Return a list of libraries from the dataset. Supports sorting, full-text search,
   - `direction` - `ascending` or `descending` (default: `descending`).
   - `search` - full-text search string (`relevance` sorting is used automatically when searching).
   - `owner` - filter by owner name.
+  - `dependantsOf` - filter to directory packages that depend on the specified npm package.
   - `topic` - filter by topic or tag.
-  - Platform support filters (booleans): `ios`, `android`, `web`, `windows`, `macos`, `expoGo`, `fireos`, `horizon`, `tvos`, `visionos`, `vegaos`.
-  - Feature filters (booleans): `hasExample`, `hasImage`, `hasTypes`, `hasNativeCode`, `configPlugin`.
+  - Platform support filters (booleans): `ios`, `android`, `web`, `windows`, `macos`, `expoGo`, `fireos`, `harmony`, `horizon`, `tvos`, `visionos`, `vegaos`.
+  - Feature filters (booleans): `hasExample`, `hasImage`, `hasTypes`, `hasSwiftPM`, `hasNativeCode`, `configPlugin`.
   - Quality filters (booleans): `isMaintained`, `isPopular`, `wasRecentlyUpdated`.
   - Architecture filters (booleans): `newArchitecture`, `expoModule`, `nitroModule`, `turboModule`.
-  - Skip categories (booleans): `skipLibs`, `skipTools`, `skipTemplates`.
+  - Skip categories (booleans): `skipLibs`, `skipTools`.
   - Numeric filters: `minPopularity`, `minMonthlyDownloads`.
   - `nightlyProgram` - boolean flag for Nightly Program participation.
+  - `dev` - boolean flag to filter out Development Tools only.
   - `bookmarks` - when set, the server reads browser cookie bookmarks and returns only bookmarked libraries (see Notes below).
   - Pagination: `offset` (number, default `0`), `limit` (number, default `20`).
 
@@ -199,39 +202,109 @@ Return aggregated statistics about the library dataset, such as total counts of 
 - Method: GET
 - Path: `/api/libraries/statistic`
 
+### Notes
+
+The response also includes distribution arrays used for statistic page. Each entry has a `label` and the number of libraries in that bucket:
+
+- `scoreBuckets` - Directory Score ranges from `0-10` through `90-100`, lower bounds are inclusive, upper bounds are exclusive except that the final range includes scores of 100.
+- `dependencyBuckets` - dependency counts grouped as `0`, `1-5`, `6-10`, `11-24`, and `25+`.
+- `bundleSizeBuckets` - npm package sizes grouped as `<100 kB`, `100-500 kB`, `500 kB-1 MB`, `1-5 MB`, `5-10 MB`, and `10+ MB`, using decimal units.
+- `licenseBuckets` - libraries grouped by SPDX license identifier, with `Other` for unrecognized licenses and `No license` when no license is available.
+- `topDependedOnPackages` - up to 10 directory packages with the most dependants among other directory packages, ordered by dependant count descending. Each entry has a package-name `label` and a `count`.
+
+`withExamples` is the number of libraries that provide at least one example. Libraries without dependency or package-size data are included in an `Unknown` bucket for the corresponding distribution. Each bucket entry has a `label` and a `count`.
+
+`newArchitecture` counts libraries that support the New Architecture, including libraries that support only the New Architecture. `newArchitectureOnly` counts that latter subset, and `newArchitectureUnknown` counts libraries whose support is untested.
+
 ### Example
 
 - GET `/api/libraries/statistic`
 
   Response:
 
-  ```json
+  ```jsonc
   {
-    "total": 2326,
-    "newArchitecture": 1570,
-    "downloads": 7380762848,
-    "weekDownloads": 1391864468,
-    "unmaintained": 797,
-    "withTypes": 1626,
-    "withNativeCode": 1123,
-    "withConfigPlugin": 243,
-    "ios": 2199,
-    "android": 2188,
-    "web": 506,
-    "expoGo": 972,
-    "windows": 67,
-    "macos": 44,
-    "fireos": 216,
-    "horizon": 3,
-    "tvos": 100,
-    "visionos": 32,
-    "vegaos": 55,
+    "total": 2822,
+    "newArchitecture": 2009,
+    "newArchitectureOnly": 109,
+    "newArchitectureUnknown": 799,
+    "downloads": 16472803107,
+    "weekDownloads": 3339408318,
+    "unmaintained": 908,
+    "withTypes": 2110,
+    "withNativeCode": 1437,
+    "withExamples": 1549,
+    "withConfigPlugin": 375,
+    "ios": 2668,
+    "android": 2654,
+    "web": 590,
+    "expoGo": 1035,
+    "windows": 73,
+    "macos": 55,
+    "fireos": 1105,
+    "harmony": 95,
+    "horizon": 4,
+    "tvos": 108,
+    "visionos": 34,
+    "vegaos": 587,
     "packageManager": {
-      "bun": 85,
-      "pnpm": 132,
-      "npm": 402,
-      "yarn": 1334
-    }
+      "bun": 145,
+      "pnpm": 311,
+      "npm": 544,
+      "yarn": 1391,
+    },
+    "moduleType": {
+      "expo": 329,
+      "nitro": 165,
+      "turbo": 509,
+    },
+    "lintTools": {
+      "oxlint": 158,
+      "oxfmt": 152,
+      "eslint": 1690,
+      "prettier": 1454,
+      "biome": 109,
+      "commitlint": 760,
+    },
+    "swiftPM": {
+      "supported": 53,
+      "unsupported": 1264,
+    },
+    "scoreBuckets": [
+      {
+        "label": "0-10",
+        "count": 1084,
+      },
+      // ...
+    ],
+    "dependencyBuckets": [
+      {
+        "label": "None",
+        "count": 1700,
+      },
+      // ...
+    ],
+    "bundleSizeBuckets": [
+      {
+        "label": "<100 kB",
+        "count": 1099,
+      },
+      // ...
+    ],
+    "licenseBuckets": [
+      {
+        "label": "MIT",
+        "count": 2521,
+      },
+      // ...
+    ],
+    "topDependedOnPackages": [
+      {
+        "label": "expo",
+        "count": 387,
+      },
+      // ...
+    ],
   }
   ```
 
@@ -357,6 +430,31 @@ Endpoint can optionally perform a quick `check` to return existence flag only, o
   ```json
   {
     "uniwind": "1.5.0"
+  }
+  ```
+
+---
+
+## GET /api/library/dependants
+
+Return directory packages whose latest npm release depends on the specified package. Runtime, optional, and peer dependencies are included.
+
+- Method: GET
+- Path: `/api/library/dependants`
+- Query parameters:
+  - `name` - npm package name (required).
+  - `limit` - maximum number of libraries to return (default `6`, maximum `100`).
+
+### Example
+
+- GET `/api/library/dependants?name=react-native-directory-example-no-dependants&limit=2`
+
+  Response:
+
+  ```json
+  {
+    "libraries": [],
+    "total": 0
   }
   ```
 

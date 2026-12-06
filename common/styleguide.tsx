@@ -1,5 +1,5 @@
 import * as HtmlElements from '@expo/html-elements';
-import { type TextProps } from '@expo/html-elements/build/primitives/Text';
+import { type TextProps } from '@expo/html-elements/primitives/Text';
 import Link from 'next/link';
 import { type ComponentType, type PropsWithChildren, type Ref, useState } from 'react';
 import {
@@ -18,6 +18,7 @@ import tw from '~/util/tailwind';
 export function useLayout() {
   const { width } = useWindowDimensions();
   return {
+    isMobileScreen: width < 400,
     isSmallScreen: width < 800,
     isBelowMaxWidth: width < 1200,
   };
@@ -109,6 +110,8 @@ type AProps = PropsWithChildren<{
   hoverStyle?: StyleProp<Style>;
   containerStyle?: Style;
   role?: Role;
+  tabIndex?: number;
+  'aria-hidden'?: boolean;
   ref?: Ref<HTMLAnchorElement>;
 }>;
 

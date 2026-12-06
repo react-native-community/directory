@@ -1,26 +1,35 @@
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { type ComponentRef, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import useSWR from 'swr';
 
 import { P } from '~/common/styleguide';
+import { Button } from '~/components/Button';
 import {
   CCFileIcon,
   ChangelogFileIcon,
   ContributingFileIcon,
+  EditIcon,
   ReadmeFileIcon,
+  RobotIcon,
   SecurityIcon,
 } from '~/components/Icons';
 import CopyButton from '~/components/Package/CopyButton';
 import ThreeDotsLoader from '~/components/Package/ThreeDotsLoader';
-import { type LibraryType, type MarkdownTabsType } from '~/types';
+import { Tooltip } from '~/components/Tooltip';
+import { type LibraryType, type MarkdownTab, type MarkdownTabsType } from '~/types';
 import { TimeRange } from '~/util/datetime';
 import { parseGitHubUrl } from '~/util/parseGitHubUrl';
 import tw from '~/util/tailwind';
 
 import MarkdownContentTab from './MarkdownContentTab';
 import MarkdownRenderer from './MarkdownRenderer';
-import { DEFAULT_MARKDOWN_TAB, MARKDOWN_CONTENT_QUERY_PARAM, parseMarkdownTab } from './utils';
+import {
+  DEFAULT_MARKDOWN_TAB,
+  MARKDOWN_CONTENT_QUERY_PARAM,
+  MARKDOWN_TAB_FILE_NAMES,
+  parseMarkdownTab,
+} from './utils';
 
 type Props = {
   packageName?: string;
@@ -30,15 +39,17 @@ type Props = {
 
 export default function MarkdownContentBox({ packageName, library, loader = false }: Props) {
   const router = useRouter();
+  const markdownContentBoxRef = useRef<ComponentRef<typeof View>>(null);
+  const markdownContentHeaderRef = useRef<ComponentRef<typeof View>>(null);
   const repoUrl = library?.github.urls.repo;
 
-  const contentTabs = [
+  const contentTabs: MarkdownTab[] = [
     ...(packageName
       ? [
           {
             title: 'Readme' as const,
             Icon: ReadmeFileIcon,
-            url: `/api/proxy/unpkg?name=${packageName}&path=README.md`,
+            url: `/api/proxy/unpkg?name=${packageName}&path=${MARKDOWN_TAB_FILE_NAMES.Readme}`,
           },
         ]
       : []),
@@ -47,7 +58,7 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
           {
             title: 'Changelog' as const,
             Icon: ChangelogFileIcon,
-            url: getTabContentUrl(library, 'CHANGELOG.md'),
+            ...getTabContentUrls(library, 'Changelog'),
           },
         ]
       : []),
@@ -56,7 +67,16 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
           {
             title: 'Contributing' as const,
             Icon: ContributingFileIcon,
-            url: getTabContentUrl(library, 'CONTRIBUTING.md'),
+            ...getTabContentUrls(library, 'Contributing'),
+          },
+        ]
+      : []),
+    ...(library?.github?.hasAgents
+      ? [
+          {
+            title: 'Agents' as const,
+            Icon: RobotIcon,
+            ...getTabContentUrls(library, 'Agents'),
           },
         ]
       : []),
@@ -65,7 +85,7 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
           {
             title: 'Code of Conduct' as const,
             Icon: CCFileIcon,
-            url: getTabContentUrl(library, 'CODE_OF_CONDUCT.md'),
+            ...getTabContentUrls(library, 'Code of Conduct'),
           },
         ]
       : []),
@@ -74,7 +94,7 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
           {
             title: 'Security' as const,
             Icon: SecurityIcon,
-            url: getTabContentUrl(library, 'SECURITY.md'),
+            ...getTabContentUrls(library, 'Security'),
           },
         ]
       : []),
@@ -84,17 +104,14 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
   const routeTab = parseMarkdownTab(router.query[MARKDOWN_CONTENT_QUERY_PARAM], availableTabs);
   const [activeTab, setActiveTab] = useState<MarkdownTabsType>(routeTab);
 
-  const { data, error, isLoading } = useSWR(
-    contentTabs.find(({ title }) => title === activeTab)?.url,
-    (url: string) =>
-      fetch(url).then(res => {
-        if (res.status === 404) {
-          return '';
-        } else if (res.status === 200) {
-          return res.text();
-        }
-        return null;
-      }),
+  const activeContentTab = contentTabs.find(({ title }) => title === activeTab);
+  const {
+    data: markdownContent,
+    error,
+    isLoading,
+  } = useSWR(
+    activeContentTab?.url,
+    () => fetchMarkdownContent(activeContentTab?.url, activeContentTab?.fallbackUrl),
     {
       dedupingInterval: TimeRange.MINUTE * 10 * 1000,
       revalidateOnFocus: false,
@@ -103,32 +120,62 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
 
   const readmeFallbackContent = getReadmeFallbackContent(
     activeTab,
-    data,
+    markdownContent?.content,
     isLoading || loader,
     error
   );
-  const noData = (!data && Boolean(readmeFallbackContent)) || !repoUrl;
+  const noData = (!markdownContent?.content && Boolean(readmeFallbackContent)) || !repoUrl;
 
   useEffect(() => {
-    if (!noData && window.location.hash) {
-      const element = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (noData || !window.location.hash) {
+      return;
+    }
 
-      if (element) {
-        const timer = setTimeout(() => {
-          const top = element.getBoundingClientRect().top + window.scrollY - 12;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }, 500);
-        return () => clearTimeout(timer);
-      }
+    const element = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+
+    if (element) {
+      const timer = setTimeout(() => {
+        const top = element.getBoundingClientRect().top + window.scrollY - 12;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }, 500);
+      return () => clearTimeout(timer);
     }
   }, [noData]);
 
+  function scrollContainerToTop(smooth = false) {
+    markdownContentBoxRef.current?.measureInWindow((_x, containerTop) => {
+      window.scrollTo({
+        top: window.scrollY + containerTop,
+        behavior: smooth ? 'smooth' : undefined,
+      });
+    });
+  }
+
   function handleTabChange(nextTab: MarkdownTabsType) {
     if (nextTab === activeTab) {
+      scrollContainerToTop(true);
       return;
     }
 
     setActiveTab(nextTab);
+
+    const header = markdownContentHeaderRef.current;
+    const container = markdownContentBoxRef.current;
+
+    if (header && container) {
+      header.measureInWindow((_x, headerTop, _width, headerHeight) => {
+        container.measureInWindow((_x, containerTop, _width, containerHeight) => {
+          const isHeaderSticky =
+            Math.abs(headerTop) < 1 &&
+            containerTop < headerTop &&
+            containerTop + containerHeight > headerTop + headerHeight;
+
+          if (isHeaderSticky) {
+            scrollContainerToTop();
+          }
+        });
+      });
+    }
 
     const url = new URL(window.location.href);
 
@@ -148,9 +195,12 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
 
   return (
     <View
+      ref={markdownContentBoxRef}
       style={tw`my-2 rounded-xl border border-palette-gray2 text-black dark:border-default dark:text-white`}>
       <View
-        style={tw`flex-row flex-wrap items-center gap-x-2 border-b border-palette-gray2 pl-1.5 pr-4 dark:border-default`}>
+        ref={markdownContentHeaderRef}
+        nativeID="markdownContentHeader"
+        style={tw`flex-row flex-wrap items-center gap-x-2 rounded-t-xl border-b border-palette-gray2 pl-1.5 pr-16 dark:border-default`}>
         {contentTabs.map(tab => (
           <MarkdownContentTab
             tab={tab}
@@ -159,13 +209,29 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
             key={`tab-${tab.title.toLocaleLowerCase()}`}
           />
         ))}
-        {!noData && data && (
-          <CopyButton
-            data={data}
-            tooltip={`Copy ${activeTab}`}
-            label={`Copy ${activeTab} to clipboard`}
-            style={tw`right-4`}
-          />
+        {!noData && markdownContent?.content && (
+          <>
+            <Tooltip
+              sideOffset={2}
+              trigger={
+                <Button
+                  href={getGitHubEditUrl(library, activeTab, markdownContent?.fromRoot ?? false)}
+                  openInNewTab
+                  containerStyle={tw`absolute right-12 top-3`}
+                  style={tw`bg-transparent`}
+                  aria-label="Edit this file on GitHub">
+                  <EditIcon style={[tw`size-5 text-palette-gray4 dark:text-pewter`]} />
+                </Button>
+              }>
+              Edit this file on GitHub
+            </Tooltip>
+            <CopyButton
+              data={markdownContent?.content}
+              tooltip={`Copy ${activeTab}`}
+              label={`Copy ${activeTab} to clipboard`}
+              style={tw`right-4`}
+            />
+          </>
         )}
       </View>
       <View style={tw`p-4 pt-3 font-light`}>
@@ -175,7 +241,7 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
             <P style={tw`text-center`}>{readmeFallbackContent}</P>
           </View>
         ) : (
-          <MarkdownRenderer data={data} repoUrl={repoUrl} />
+          <MarkdownRenderer data={markdownContent?.content} repoUrl={repoUrl} />
         )}
       </View>
     </View>
@@ -198,7 +264,52 @@ function getReadmeFallbackContent(
   return null;
 }
 
-function getTabContentUrl(library: LibraryType, fileName: string) {
+type MarkdownContentResult = {
+  content: string | null;
+  fromRoot: boolean;
+};
+
+async function fetchMarkdownContent(
+  url?: string,
+  fallbackUrl?: string,
+  fromRoot = false
+): Promise<MarkdownContentResult | null> {
+  if (!url) {
+    return null;
+  }
+
+  const response = await fetch(url);
+  if (response.status === 404 && fallbackUrl) {
+    return fetchMarkdownContent(fallbackUrl, undefined, true);
+  } else if (response.status === 404) {
+    return { content: '', fromRoot };
+  } else if (response.status === 200) {
+    return { content: await response.text(), fromRoot };
+  }
+
+  return { content: null, fromRoot };
+}
+
+function getTabContentUrls(library: LibraryType, activeTab: MarkdownTabsType) {
+  const { isMonorepo } = parseGitHubUrl(library.githubUrl);
+  const fileName = MARKDOWN_TAB_FILE_NAMES[activeTab];
+  return {
+    url: getContentUrl(library, fileName, false),
+    fallbackUrl: isMonorepo ? getContentUrl(library, fileName, true) : undefined,
+  };
+}
+
+function getGitHubEditUrl(library: LibraryType, activeTab: MarkdownTabsType, fromRoot: boolean) {
   const { packagePath, branchName } = parseGitHubUrl(library.githubUrl);
-  return `${library.github.urls.repo?.replace('github.com/', 'raw.githubusercontent.com/')}/${branchName ?? 'HEAD'}/${packagePath !== '.' ? `${packagePath}/` : ''}${fileName}`;
+  const packageDirectory = fromRoot || packagePath === '.' ? '' : `${packagePath}/`;
+
+  return `${library.github.urls.repo}/blob/${branchName ?? 'HEAD'}/${packageDirectory}${
+    MARKDOWN_TAB_FILE_NAMES[activeTab]
+  }`;
+}
+
+function getContentUrl(library: LibraryType, fileName: string, fromRoot: boolean) {
+  const { packagePath, branchName } = parseGitHubUrl(library.githubUrl);
+  const contentPath = !fromRoot && packagePath !== '.' ? `${packagePath}/` : '';
+  return `${library.github.urls.repo?.replace('github.com/', 'raw.githubusercontent.com/')}/${branchName ?? 'HEAD'}/${contentPath}${fileName}`;
 }

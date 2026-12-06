@@ -140,6 +140,7 @@
     "newArchitecture": "untested"
   },
   "react-native-tableview-simple": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-localizable": {
@@ -182,14 +183,6 @@
   "react-native-popover-menu": {
     "unmaintained": true,
     "newArchitecture": "untested"
-  },
-  "react-native-face-pile": {
-    "unmaintained": true,
-    "newArchitecture": "supported"
-  },
-  "react-native-asyncstorage": {
-    "unmaintained": true,
-    "newArchitecture": "supported"
   },
   "react-native-shine-button": {
     "unmaintained": true,
@@ -348,6 +341,7 @@
     "newArchitecture": "supported"
   },
   "react-native-modal-datetime-picker": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-universal-picker": {
@@ -471,7 +465,6 @@
     "newArchitecture": "untested"
   },
   "react-native-autolink": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-hyperlink": {
@@ -794,7 +787,7 @@
     "newArchitecture": "untested"
   },
   "react-native-branch": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-social-auth": {
     "unmaintained": true,
@@ -1058,13 +1051,10 @@
     "newArchitecture": "supported"
   },
   "react-native-collapsible": {
-    "newArchitecture": "supported"
-  },
-  "react-native-popover": {
     "unmaintained": true,
     "newArchitecture": "supported"
   },
-  "react-native-form-generator": {
+  "react-native-popover": {
     "unmaintained": true,
     "newArchitecture": "supported"
   },
@@ -1172,9 +1162,6 @@
     "newArchitecture": "supported"
   },
   "@react-native-firebase/messaging": {
-    "newArchitecture": "supported"
-  },
-  "@react-native-firebase/ml": {
     "newArchitecture": "supported"
   },
   "@react-native-firebase/perf": {
@@ -1316,10 +1303,9 @@
     "newArchitecture": "supported"
   },
   "react-native-image-marker": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-walkthrough-tooltip": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-canvas": {
@@ -1362,6 +1348,7 @@
     "newArchitecture": "unsupported"
   },
   "react-native-hotspot": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-text-avatar": {
@@ -1499,9 +1486,6 @@
   "expo-print": {
     "newArchitecture": "supported"
   },
-  "expo-processing": {
-    "newArchitecture": "supported"
-  },
   "expo-secure-store": {
     "newArchitecture": "supported"
   },
@@ -1524,6 +1508,7 @@
     "newArchitecture": "supported"
   },
   "expo-three": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "expo-video-thumbnails": {
@@ -1575,8 +1560,7 @@
     "newArchitecture": "supported"
   },
   "react-native-nested-listview": {
-    "unmaintained": true,
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-wifi-p2p": {
     "newArchitecture": "untested"
@@ -1646,9 +1630,11 @@
     "newArchitecture": "supported"
   },
   "eslint-plugin-react-native-a11y": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "rn-zendesk": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@react-native-community/progress-bar-android": {
@@ -1683,6 +1669,7 @@
     "newArchitecture": "supported"
   },
   "expo-ui-kit": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@grapp/stacks": {
@@ -1765,6 +1752,7 @@
     "newArchitecture": "supported"
   },
   "@react-native-community/blur": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@react-native-async-storage/async-storage": {
@@ -1780,6 +1768,7 @@
     "newArchitecture": "supported"
   },
   "@react-native-masked-view/masked-view": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-linear-gradient": {
@@ -1794,6 +1783,7 @@
     "newArchitecture": "untested"
   },
   "react-native-twilio-video-webrtc": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-callkeep": {
@@ -1828,9 +1818,11 @@
     "newArchitecture": "supported"
   },
   "react-native-render-html": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-gifted-chat": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@shoutem/ui": {
@@ -1859,7 +1851,6 @@
     "newArchitecture": "supported"
   },
   "react-native-modal-selector": {
-    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-svg-charts": {
@@ -1948,6 +1939,7 @@
     "newArchitecture": "supported"
   },
   "react-native-console-time-polyfill": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-change-icon": {
@@ -1962,6 +1954,7 @@
     "newArchitecture": "supported"
   },
   "@react-native-community/geolocation": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@react-native-community/audio-toolkit": {
@@ -2007,6 +2000,7 @@
     "newArchitecture": "supported"
   },
   "react-native-tts": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-config": {
@@ -2048,10 +2042,6 @@
     "unmaintained": true,
     "newArchitecture": "untested"
   },
-  "react-native-wechat": {
-    "unmaintained": true,
-    "newArchitecture": "untested"
-  },
   "react-native-code-push": {
     "unmaintained": true,
     "newArchitecture": "unsupported"
@@ -2077,10 +2067,10 @@
     "newArchitecture": "supported"
   },
   "react-native-flash-message": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-localization": {
-    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-photo-view-ex": {
@@ -2137,7 +2127,6 @@
     "newArchitecture": "supported"
   },
   "react-native-user-avatar": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-shimmer-placeholder": {
@@ -2164,7 +2153,6 @@
     "newArchitecture": "untested"
   },
   "react-native-swipe-list-view": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-platform-stylesheet": {
@@ -2302,10 +2290,6 @@
   "react-native-ux-cam": {
     "newArchitecture": "supported"
   },
-  "react-native-td": {
-    "unmaintained": true,
-    "newArchitecture": "untested"
-  },
   "react-native-flurry-sdk": {
     "unmaintained": true,
     "newArchitecture": "untested"
@@ -2418,6 +2402,7 @@
     "newArchitecture": "supported"
   },
   "rn-tourguide": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@react-native-community/slider": {
@@ -2435,7 +2420,6 @@
     "newArchitecture": "supported"
   },
   "react-native-dotenv": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-selectme": {
@@ -2534,7 +2518,7 @@
     "newArchitecture": "supported"
   },
   "react-native-restart": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "@react-native-community/hooks": {
     "newArchitecture": "supported"
@@ -2638,7 +2622,7 @@
     "newArchitecture": "supported"
   },
   "react-native-nfc-manager": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-watch-connectivity": {
     "newArchitecture": "supported"
@@ -2805,6 +2789,7 @@
     "newArchitecture": "supported"
   },
   "react-native-week-view": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-mmkv-storage": {
@@ -2848,6 +2833,7 @@
     "newArchitecture": "untested"
   },
   "react-native-external-display": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-carplay": {
@@ -2869,13 +2855,13 @@
     "newArchitecture": "untested"
   },
   "redux-persist": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-ios-modal": {
     "newArchitecture": "supported"
   },
   "dripsy": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-sdkx": {
@@ -2887,7 +2873,7 @@
     "newArchitecture": "supported"
   },
   "react-native-nitro-sound": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "rn-swipeable-panel": {
     "unmaintained": true,
@@ -2938,6 +2924,7 @@
     "newArchitecture": "untested"
   },
   "react-native-v8": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-bootstrap-icons": {
@@ -2957,7 +2944,6 @@
     "newArchitecture": "untested"
   },
   "react-native-magnus": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@stream-io/flat-list-mvcp": {
@@ -3014,6 +3000,7 @@
     "newArchitecture": "untested"
   },
   "react-native-xaml": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-blob-courier": {
@@ -3034,7 +3021,7 @@
     "newArchitecture": "supported"
   },
   "react-native-vision-camera": {
-    "newArchitecture": "supported"
+    "newArchitecture": "new-arch-only"
   },
   "react-native-controlled-mentions": {
     "newArchitecture": "supported"
@@ -3065,6 +3052,7 @@
     "newArchitecture": "supported"
   },
   "react-native-awesome-gallery": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-head-tab-view": {
@@ -3131,6 +3119,7 @@
     "newArchitecture": "untested"
   },
   "react-native-aes-gcm-crypto": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-sqlite-2": {
@@ -3162,7 +3151,6 @@
     "newArchitecture": "supported"
   },
   "react-native-lifecycle": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-blob-util": {
@@ -3179,7 +3167,7 @@
     "newArchitecture": "untested"
   },
   "react-native-compass-heading": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "@stripe/stripe-react-native": {
     "newArchitecture": "supported"
@@ -3197,6 +3185,7 @@
     "newArchitecture": "supported"
   },
   "react-native-floating-label-input": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-safe-modules": {
@@ -3221,7 +3210,7 @@
     "newArchitecture": "supported"
   },
   "react-native-system-navigation-bar": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-figma-squircle": {
     "newArchitecture": "supported"
@@ -3284,7 +3273,6 @@
     "newArchitecture": "untested"
   },
   "@gorhom/portal": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-exception-handler": {
@@ -3338,6 +3326,7 @@
     "newArchitecture": "supported"
   },
   "animation-wrapper-view": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@crowdlinker/react-native-pager": {
@@ -3351,6 +3340,7 @@
     "newArchitecture": "supported"
   },
   "react-native-js-tableview": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@arelstone/react-native-email-chip": {
@@ -3455,15 +3445,12 @@
     "newArchitecture": "supported"
   },
   "@th3rdwave/web-image": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-neomorph-shadows": {
     "unmaintained": true,
     "newArchitecture": "untested"
-  },
-  "react-native-idata-scanner": {
-    "unmaintained": true,
-    "newArchitecture": "supported"
   },
   "react-native-headphone-detection": {
     "unmaintained": true,
@@ -3539,6 +3526,7 @@
     "newArchitecture": "untested"
   },
   "@mobile-reality/react-native-select-pro": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-quick-base64": {
@@ -3567,6 +3555,7 @@
     "newArchitecture": "untested"
   },
   "react-native-edge-to-edge": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-sha": {
@@ -3581,7 +3570,7 @@
     "newArchitecture": "untested"
   },
   "@homielab/react-native-auto-scroll": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-recaptcha-that-works": {
     "newArchitecture": "supported"
@@ -3603,9 +3592,6 @@
   "react-native-in-app-review": {
     "newArchitecture": "supported"
   },
-  "@shipt/osmosis": {
-    "newArchitecture": "supported"
-  },
   "react-native-owl": {
     "newArchitecture": "untested"
   },
@@ -3614,6 +3600,7 @@
     "newArchitecture": "supported"
   },
   "react-native-health": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-interactable-reanimated": {
@@ -3650,6 +3637,7 @@
     "newArchitecture": "untested"
   },
   "react-native-ad": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@assembless/react-native-material-you": {
@@ -3706,6 +3694,7 @@
     "newArchitecture": "supported"
   },
   "react-native-media-console": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "rn-status-bar": {
@@ -3729,6 +3718,7 @@
     "newArchitecture": "untested"
   },
   "@dimaportenko/react-native-shadow-view": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-flex-layout": {
@@ -3752,10 +3742,6 @@
   "@forward-software/react-auth": {
     "newArchitecture": "untested"
   },
-  "react-native-wheely": {
-    "unmaintained": true,
-    "newArchitecture": "supported"
-  },
   "react-native-launch-arguments": {
     "newArchitecture": "untested"
   },
@@ -3770,7 +3756,7 @@
     "newArchitecture": "untested"
   },
   "react-native-graph": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-bignumber": {
     "newArchitecture": "supported"
@@ -3782,9 +3768,6 @@
   "react-native-shared-group-preferences": {
     "unmaintained": true,
     "newArchitecture": "untested"
-  },
-  "@shipt/segmented-arc-for-react-native": {
-    "newArchitecture": "supported"
   },
   "react-native-actions-sheet-picker": {
     "unmaintained": true,
@@ -3801,6 +3784,7 @@
     "newArchitecture": "untested"
   },
   "react-native-notificated": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-esbuild": {
@@ -3820,10 +3804,11 @@
     "newArchitecture": "untested"
   },
   "react-native-infinite-pager": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@appandflow/react-navigation-bottom-sheet": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-picky": {
     "unmaintained": true,
@@ -3847,7 +3832,7 @@
   "react-native-get-random-values": {
     "newArchitecture": "supported"
   },
-  "@shopify/react-native-skia": {
+  "react-native-skia": {
     "newArchitecture": "supported"
   },
   "@shopify/flash-list": {
@@ -3876,6 +3861,7 @@
     "newArchitecture": "supported"
   },
   "react-native-react-bridge": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "reanimated-color-picker": {
@@ -3915,6 +3901,7 @@
     "newArchitecture": "untested"
   },
   "react-native-fiesta": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "vision-camera-ocr": {
@@ -3955,7 +3942,6 @@
     "newArchitecture": "untested"
   },
   "react-native-cloud-store": {
-    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-clocks": {
@@ -4016,6 +4002,7 @@
     "newArchitecture": "supported"
   },
   "react-native-style-queries": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-autocomplete-dropdown": {
@@ -4117,6 +4104,7 @@
     "newArchitecture": "untested"
   },
   "react-native-actions-shortcuts": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@kingstinct/react-native-healthkit": {
@@ -4131,7 +4119,6 @@
     "newArchitecture": "untested"
   },
   "react-native-dropdown-picker": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-libsodium": {
@@ -4145,10 +4132,10 @@
     "newArchitecture": "supported"
   },
   "react-native-hyperlinks": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-reanimated-image-viewer": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-unicorn-modals": {
@@ -4185,6 +4172,7 @@
     "newArchitecture": "supported"
   },
   "@splicer97/react-native-osmdroid": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@sparkfabrik/react-native-idfa-aaid": {
@@ -4254,6 +4242,7 @@
     "newArchitecture": "supported"
   },
   "react-fancy-qrcode": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@mutualmobile/react-native-barricade": {
@@ -4268,6 +4257,7 @@
     "newArchitecture": "untested"
   },
   "react-native-is-maestro": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-pdf-renderer": {
@@ -4278,6 +4268,7 @@
     "newArchitecture": "supported"
   },
   "@ahmedrowaihi/react-native-i18n-storage": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-code-highlighter": {
@@ -4362,7 +4353,6 @@
     "newArchitecture": "untested"
   },
   "react-native-cone-slider": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-palette-picker": {
@@ -4378,7 +4368,6 @@
     "newArchitecture": "supported"
   },
   "react-native-squish-button": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-timer-picker": {
@@ -4399,7 +4388,6 @@
     "newArchitecture": "untested"
   },
   "@animatereactnative/stagger": {
-    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@animatereactnative/marquee": {
@@ -4483,6 +4471,7 @@
     "newArchitecture": "supported"
   },
   "react-native-highlighter": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-vercel-ai": {
@@ -4510,6 +4499,7 @@
     "newArchitecture": "supported"
   },
   "react-native-theme-switch-animation": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-drop-shadow": {
@@ -4534,6 +4524,7 @@
     "newArchitecture": "supported"
   },
   "react-native-liquid-gauge": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@azesmway/react-native-unity": {
@@ -4653,6 +4644,7 @@
     "newArchitecture": "untested"
   },
   "react-native-imagemin-asset-plugin": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "expo-custom-assets": {
@@ -4667,6 +4659,7 @@
     "newArchitecture": "untested"
   },
   "react-native-svg-editor": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@expensify/react-native-live-markdown": {
@@ -4684,6 +4677,7 @@
     "newArchitecture": "untested"
   },
   "react-native-reanimated-progress-steps": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-story-view": {
@@ -4728,12 +4722,12 @@
     "newArchitecture": "untested"
   },
   "@kesha-antonov/react-native-action-cable": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "@codeherence/react-native-header": {
     "newArchitecture": "supported"
   },
-  "react-native-uitextview": {
+  "@bsky.app/react-native-uitextview": {
     "newArchitecture": "supported"
   },
   "react-native-sse": {
@@ -4764,9 +4758,11 @@
     "newArchitecture": "untested"
   },
   "react-native-openai": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@candlefinance/haptics": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-skottie": {
@@ -4777,10 +4773,8 @@
     "newArchitecture": "supported"
   },
   "@extrieve_technologies/quickcapture_react_native": {
+    "unmaintained": true,
     "newArchitecture": "untested"
-  },
-  "@sectiontn/otp-input": {
-    "newArchitecture": "supported"
   },
   "react-native-windows-hello": {
     "unmaintained": true,
@@ -4806,6 +4800,7 @@
     "newArchitecture": "supported"
   },
   "@vokhuyet/react-native-messy": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@vokhuyet/react-native-concurrent-sound": {
@@ -4847,6 +4842,7 @@
     "newArchitecture": "supported"
   },
   "react-native-nacl-jsi": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@segment/analytics-react-native": {
@@ -4924,9 +4920,11 @@
     "newArchitecture": "untested"
   },
   "react-native-vision-camera-text-recognition": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-vision-camera-image-labeler": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-filament": {
@@ -4978,9 +4976,10 @@
     "newArchitecture": "supported"
   },
   "rn-float-box": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
-  "react-native-magic-modal": {
+  "magic-modal": {
     "newArchitecture": "untested"
   },
   "expo-quick-actions": {
@@ -5016,9 +5015,11 @@
     "newArchitecture": "supported"
   },
   "react-native-multipurpose-calendar": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "mallaui": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@rnx-kit/align-deps": {
@@ -5028,9 +5029,11 @@
     "newArchitecture": "supported"
   },
   "@wwdrew/expo-android-shared-preferences": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@wwdrew/expo-android-account-manager": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-here-explore": {
@@ -5064,7 +5067,7 @@
     "newArchitecture": "supported"
   },
   "react-native-razorpay": {
-    "newArchitecture": "unsupported"
+    "newArchitecture": "supported"
   },
   "@customerglu/react-native-customerglu": {
     "unmaintained": true,
@@ -5111,6 +5114,7 @@
     "newArchitecture": "supported"
   },
   "expo-barcode": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@swan-io/react-native-browser": {
@@ -5120,6 +5124,7 @@
     "newArchitecture": "supported"
   },
   "react-native-press-and-hold-button": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@jwplayer/jwplayer-react-native": {
@@ -5148,12 +5153,15 @@
     "newArchitecture": "supported"
   },
   "react-native-typing-animated-text": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-custom-animated-accordion": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-animated-flip-card": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-flexible-grid": {
@@ -5178,12 +5186,15 @@
     "newArchitecture": "supported"
   },
   "react-native-animated-tab": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-custom-select": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-lz4": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "multiform-validator": {
@@ -5193,6 +5204,7 @@
     "newArchitecture": "supported"
   },
   "react-native-redux-persist2": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-nitro-totp": {
@@ -5205,6 +5217,7 @@
     "newArchitecture": "supported"
   },
   "@korekoi/react-native-get-random-values": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@adobe/react-native-aepcore": {
@@ -5272,9 +5285,11 @@
     "newArchitecture": "supported"
   },
   "react-native-reactions": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "expo-notifee-plugin": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "rn-scroll-viewport-tracker": {
@@ -5313,9 +5328,6 @@
   "tamagui": {
     "newArchitecture": "supported"
   },
-  "@tamagui/animations-moti": {
-    "newArchitecture": "supported"
-  },
   "@tamagui/animations-react-native": {
     "newArchitecture": "supported"
   },
@@ -5338,6 +5350,7 @@
     "newArchitecture": "supported"
   },
   "@korekoi/react-native-media-controller": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "react-native-ficus-ui": {
@@ -5353,7 +5366,7 @@
     "newArchitecture": "supported"
   },
   "react-native-plaid-link-sdk": {
-    "newArchitecture": "supported"
+    "newArchitecture": "untested"
   },
   "easy-peasy": {
     "newArchitecture": "untested"
@@ -5371,12 +5384,15 @@
     "newArchitecture": "supported"
   },
   "@mustapha-ghlissi/react-native-select-picker": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@mustapha-ghlissi/react-native-otp": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@mustapha-ghlissi/react-native-accordion": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-nitro-sqlite": {
@@ -5429,6 +5445,7 @@
     "newArchitecture": "untested"
   },
   "react-native-infinite-wheel-picker": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-graph-kit": {
@@ -5665,6 +5682,7 @@
     "newArchitecture": "supported"
   },
   "expo-health-connect": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "xior": {
@@ -5701,6 +5719,7 @@
     "newArchitecture": "supported"
   },
   "react-native-fast-io": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@callstack/polygen": {
@@ -5756,6 +5775,7 @@
     "newArchitecture": "supported"
   },
   "@s77rt/react-native-viewshot": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@s77rt/react-native-contacts": {
@@ -5802,7 +5822,7 @@
     "newArchitecture": "supported"
   },
   "react-native-momentum-carousel": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-phone-entry": {
     "newArchitecture": "supported"
@@ -5894,6 +5914,7 @@
     "newArchitecture": "untested"
   },
   "react-native-llm-mediapipe": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-bare-kit": {
@@ -5920,6 +5941,7 @@
     "newArchitecture": "supported"
   },
   "posthog-react-native-session-replay": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "rn-fade-wrapper": {
@@ -6081,7 +6103,7 @@
     "newArchitecture": "supported"
   },
   "@bsky.app/expo-image-crop-tool": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "expo-cached-image": {
     "newArchitecture": "supported"
@@ -6673,12 +6695,13 @@
     "newArchitecture": "untested"
   },
   "react-native-drop-shadow-view": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "expo-liquid-glass-view": {
     "newArchitecture": "untested"
   },
   "react-native-thermal-receipt-printer": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-vosk": {
@@ -6781,7 +6804,7 @@
   "react-native-nitro-audio-manager": {
     "newArchitecture": "supported"
   },
-  "react-native-enriched": {
+  "react-native-enriched-html": {
     "newArchitecture": "supported"
   },
   "@react-native-seoul/masonry-list": {
@@ -6846,7 +6869,7 @@
     "newArchitecture": "supported"
   },
   "react-native-nitro-fetch": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-nitro-text": {
     "newArchitecture": "supported"
@@ -6882,7 +6905,7 @@
     "newArchitecture": "untested"
   },
   "heroui-native": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "@danielsaraldi/react-native-blur-view": {
     "newArchitecture": "supported"
@@ -6898,9 +6921,6 @@
   },
   "react-native-deepgram": {
     "newArchitecture": "supported"
-  },
-  "@nayan-ui/native": {
-    "newArchitecture": "untested"
   },
   "react-native-form0": {
     "newArchitecture": "untested"
@@ -6942,7 +6962,7 @@
     "newArchitecture": "supported"
   },
   "@atproto/oauth-client-expo": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "expo-ios-visual-blur": {
     "newArchitecture": "untested"
@@ -6954,7 +6974,7 @@
     "newArchitecture": "supported"
   },
   "@swmansion/react-native-detour": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "@rn-org/react-native-geofencing": {
     "newArchitecture": "supported"
@@ -7003,7 +7023,6 @@
     "newArchitecture": "untested"
   },
   "react-native-airship": {
-    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "patch-project": {
@@ -7019,6 +7038,7 @@
     "newArchitecture": "supported"
   },
   "react-native-cookie-handler": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-nitro-sfsymbols": {
@@ -7061,17 +7081,14 @@
   "@gluestack-ui/utils": {
     "newArchitecture": "untested"
   },
-  "@gluestack/ui-next-adapter": {
-    "newArchitecture": "untested"
-  },
   "metro": {
     "newArchitecture": "untested"
   },
   "react-native-nitro-image": {
-    "newArchitecture": "untested"
+    "newArchitecture": "new-arch-only"
   },
   "react-native-nitro-web-image": {
-    "newArchitecture": "untested"
+    "newArchitecture": "new-arch-only"
   },
   "react-native-nitro-ark": {
     "newArchitecture": "supported"
@@ -7080,7 +7097,7 @@
     "newArchitecture": "untested"
   },
   "react-native-sportscar": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-nitro-mlx": {
     "newArchitecture": "untested"
@@ -7133,7 +7150,7 @@
   "react-native-files-picker": {
     "newArchitecture": "untested"
   },
-  "@flexsurfer/reflex": {
+  "@ukladjs/core": {
     "newArchitecture": "supported"
   },
   "react-native-audio-agent": {
@@ -7181,7 +7198,7 @@
     "newArchitecture": "untested"
   },
   "@stripe/stripe-terminal-react-native": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-agora": {
     "newArchitecture": "supported"
@@ -7260,7 +7277,7 @@
     "newArchitecture": "supported"
   },
   "react-native-blasted-image": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-authsignal": {
     "newArchitecture": "supported"
@@ -7281,7 +7298,7 @@
     "newArchitecture": "supported"
   },
   "react-native-unmount": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-dev-lens": {
     "newArchitecture": "untested"
@@ -7317,7 +7334,7 @@
     "newArchitecture": "untested"
   },
   "react-native-ll-calendar": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-nitro-http-server": {
     "newArchitecture": "supported"
@@ -7331,7 +7348,7 @@
   "@haroldtran/react-native-pax": {
     "newArchitecture": "supported"
   },
-  "expo-libmpv": {
+  "@snowsuite/expo-libmpv": {
     "newArchitecture": "untested"
   },
   "@exponotify/sdk": {
@@ -7341,9 +7358,6 @@
     "newArchitecture": "supported"
   },
   "rn-hide-home-indicator": {
-    "newArchitecture": "supported"
-  },
-  "react-native-package-checker": {
     "newArchitecture": "supported"
   },
   "expo-stream-audio": {
@@ -7371,9 +7385,10 @@
     "newArchitecture": "supported"
   },
   "@criipto/verify-expo": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "@pagopa/io-app-design-system": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "@hyoper/rn-animated-modal": {
@@ -7434,7 +7449,7 @@
     "newArchitecture": "untested"
   },
   "react-native-expo-braintree": {
-    "newArchitecture": "untested"
+    "newArchitecture": "new-arch-only"
   },
   "react-native-earl-gamepad": {
     "newArchitecture": "supported"
@@ -7491,10 +7506,10 @@
     "newArchitecture": "supported"
   },
   "react-native-puff-pop": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-glitter": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "expo-finance-kit": {
     "newArchitecture": "untested"
@@ -7527,7 +7542,7 @@
     "newArchitecture": "supported"
   },
   "react-native-markdown-stream": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "@bear-block/vision-camera-ocr": {
     "newArchitecture": "supported"
@@ -7545,6 +7560,7 @@
     "newArchitecture": "new-arch-only"
   },
   "expo-gaode-map-search": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "@livekit/components-react": {
@@ -7557,13 +7573,14 @@
     "newArchitecture": "untested"
   },
   "@siteed/react-native-essentia": {
+    "unmaintained": true,
     "newArchitecture": "supported"
   },
   "expo-icloud-storage": {
     "newArchitecture": "untested"
   },
   "react-native-header-motion": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-earl-toastify": {
     "newArchitecture": "supported"
@@ -7581,6 +7598,7 @@
     "newArchitecture": "supported"
   },
   "@gmessier/nitro-speech": {
+    "unmaintained": true,
     "newArchitecture": "new-arch-only"
   },
   "rn-alarm-kit": {
@@ -7622,14 +7640,11 @@
   "@react-native-ai/llama": {
     "newArchitecture": "supported"
   },
-  "@react-native-ai/mlc": {
-    "newArchitecture": "supported"
-  },
   "@react-native-ai/dev-tools": {
     "newArchitecture": "supported"
   },
   "@luciq/react-native": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-chat-typing-indicator": {
     "newArchitecture": "supported"
@@ -7647,7 +7662,7 @@
     "newArchitecture": "untested"
   },
   "@codearcade/expo-markdown": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-nitro-map": {
     "newArchitecture": "new-arch-only"
@@ -7659,7 +7674,7 @@
     "newArchitecture": "supported"
   },
   "sp-react-native-in-app-updates": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-media-view": {
     "newArchitecture": "new-arch-only"
@@ -7709,9 +7724,6 @@
   "@couch-kit/host": {
     "newArchitecture": "supported"
   },
-  "@superfan-app/spotify-auth": {
-    "newArchitecture": "supported"
-  },
   "react-native-a11y": {
     "newArchitecture": "supported"
   },
@@ -7719,9 +7731,6 @@
     "newArchitecture": "supported"
   },
   "react-native-a11y-container": {
-    "newArchitecture": "supported"
-  },
-  "@factorialco/f0-react-native": {
     "newArchitecture": "supported"
   },
   "expo-maps-routes": {
@@ -7733,13 +7742,7 @@
   "expo-lux-sensor": {
     "newArchitecture": "supported"
   },
-  "@xaui/core": {
-    "newArchitecture": "supported"
-  },
   "@xaui/native": {
-    "newArchitecture": "supported"
-  },
-  "@xaui/icons": {
     "newArchitecture": "supported"
   },
   "@native-springs/shaders": {
@@ -7827,6 +7830,7 @@
     "newArchitecture": "supported"
   },
   "react-native-masked-animated-view": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-rich-modal": {
@@ -7882,7 +7886,7 @@
   },
   "react-native-audio-recorder-player": {
     "unmaintained": true,
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "expo-asset-utils": {
     "unmaintained": true,
@@ -7897,7 +7901,6 @@
     "newArchitecture": "untested"
   },
   "react-native-swipe-gestures": {
-    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-wheel-color-picker": {
@@ -7938,22 +7941,23 @@
     "newArchitecture": "untested"
   },
   "react-native-preflight": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-intl-phone-username-input": {
     "newArchitecture": "untested"
   },
   "react-native-effects": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-3d": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-ease-skeleton": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-ease-ticker": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "material-color-react-native": {
     "newArchitecture": "new-arch-only"
@@ -7970,7 +7974,7 @@
   "react-native-perf-monitor-tool": {
     "newArchitecture": "supported"
   },
-  "@platform-blocks/ui": {
+  "@plocks/ui": {
     "newArchitecture": "new-arch-only"
   },
   "react-native-barcode-qr-generator": {
@@ -8037,7 +8041,7 @@
   "metro-mcp": {
     "newArchitecture": "untested"
   },
-  "react-native-ai-devtools": {
+  "execbro": {
     "newArchitecture": "untested"
   },
   "expo-rich-input": {
@@ -8082,7 +8086,7 @@
   "react-native-swipeable-actions": {
     "newArchitecture": "untested"
   },
-  "@oxyhq/bloom": {
+  "@oxy.so/bloom": {
     "newArchitecture": "untested"
   },
   "expo-pretext": {
@@ -8104,19 +8108,19 @@
     "newArchitecture": "supported"
   },
   "react-native-vision-camera-barcode-scanner": {
-    "newArchitecture": "supported"
+    "newArchitecture": "new-arch-only"
   },
   "react-native-vision-camera-location": {
-    "newArchitecture": "supported"
+    "newArchitecture": "new-arch-only"
   },
   "react-native-vision-camera-resizer": {
-    "newArchitecture": "supported"
+    "newArchitecture": "new-arch-only"
   },
   "react-native-vision-camera-skia": {
-    "newArchitecture": "supported"
+    "newArchitecture": "new-arch-only"
   },
   "react-native-vision-camera-worklets": {
-    "newArchitecture": "supported"
+    "newArchitecture": "new-arch-only"
   },
   "expo-ruler": {
     "newArchitecture": "supported"
@@ -8162,13 +8166,13 @@
     "newArchitecture": "supported"
   },
   "react-native-appstack-sdk": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "@siteed/audio-studio": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "rn-mlkit-ocr": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "expo-masonry-layout": {
     "newArchitecture": "untested"
@@ -8309,7 +8313,7 @@
     "newArchitecture": "untested"
   },
   "@edwardloopez/react-native-coachmark": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "@atomicfi/transact-react-native": {
     "newArchitecture": "untested"
@@ -8342,7 +8346,7 @@
     "newArchitecture": "new-arch-only"
   },
   "expo-callkit-telecom": {
-    "newArchitecture": "untested"
+    "newArchitecture": "new-arch-only"
   },
   "@clarionhq/recorder": {
     "newArchitecture": "supported"
@@ -8452,8 +8456,8 @@
   "@ebrimasamba/react-native-prompt": {
     "newArchitecture": "supported"
   },
-  "react-native-enriched-html": {
-    "newArchitecture": "supported"
+  "react-native-nitro-speech": {
+    "newArchitecture": "new-arch-only"
   },
   "@gabriel-sisjr/react-native-background-location": {
     "newArchitecture": "new-arch-only"
@@ -8462,7 +8466,7 @@
     "newArchitecture": "new-arch-only"
   },
   "react-native-livechart": {
-    "newArchitecture": "untested"
+    "newArchitecture": "new-arch-only"
   },
   "react-native-image-stitcher": {
     "newArchitecture": "untested"
@@ -8499,6 +8503,7 @@
     "newArchitecture": "supported"
   },
   "react-native-ping": {
+    "unmaintained": true,
     "newArchitecture": "untested"
   },
   "react-native-iphone-screen-helper": {
@@ -8511,7 +8516,7 @@
   "react-native-nitro-healthkit": {
     "newArchitecture": "untested"
   },
-  "cos-sdk-react-native-plugin": {
+  "react-native-cos-sdk": {
     "newArchitecture": "supported"
   },
   "react-native-qr-decode-image-camera": {
@@ -8533,10 +8538,10 @@
     "newArchitecture": "supported"
   },
   "blaze-navigation": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "react-native-audiosprites": {
-    "newArchitecture": "untested"
+    "newArchitecture": "supported"
   },
   "@kesha-antonov/react-native-chat": {
     "newArchitecture": "supported"
@@ -8566,6 +8571,806 @@
     "newArchitecture": "new-arch-only"
   },
   "expo-paperkit": {
+    "newArchitecture": "supported"
+  },
+  "rn-neo": {
+    "newArchitecture": "supported"
+  },
+  "@super-calendar/native": {
+    "newArchitecture": "untested"
+  },
+  "@the-sheet/the-sheet": {
+    "newArchitecture": "supported"
+  },
+  "@the-sheet/universe-portal": {
+    "newArchitecture": "supported"
+  },
+  "@the-sheet/embedded-stack-navigator": {
+    "newArchitecture": "supported"
+  },
+  "@the-sheet/flash-list-v2": {
+    "newArchitecture": "supported"
+  },
+  "react-native-reanimated-viewer": {
+    "newArchitecture": "untested"
+  },
+  "react-native-collapsible-fluid-tabs": {
+    "newArchitecture": "supported"
+  },
+  "react-native-splash-screen-newarch": {
+    "newArchitecture": "supported"
+  },
+  "uws-react-native": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@ronradtke/react-native-markdown-display": {
+    "newArchitecture": "supported"
+  },
+  "@posthog/react-native-plugin": {
+    "newArchitecture": "supported"
+  },
+  "react-native-image-compression-kit": {
+    "newArchitecture": "supported"
+  },
+  "react-native-ometria": {
+    "newArchitecture": "supported"
+  },
+  "react-native-tenjin": {
+    "newArchitecture": "supported"
+  },
+  "stim": {
+    "newArchitecture": "untested"
+  },
+  "vision-camera-ocr-plugin": {
+    "newArchitecture": "supported"
+  },
+  "react-native-vision-camera-face-detector": {
+    "newArchitecture": "supported"
+  },
+  "tapflow": {
+    "newArchitecture": "untested"
+  },
+  "react-native-quick-filter": {
+    "newArchitecture": "supported"
+  },
+  "react-native-quick-preview": {
+    "newArchitecture": "supported"
+  },
+  "rn-videofeed": {
+    "newArchitecture": "untested"
+  },
+  "@deskbtm/react-native-bottom-sheet": {
+    "newArchitecture": "supported"
+  },
+  "react-native-nitro-google-signin": {
+    "newArchitecture": "supported"
+  },
+  "react-native-turbo-preferences": {
+    "newArchitecture": "supported"
+  },
+  "react-native-nitro-vision-kit": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@wrack/react-native-tour-guide": {
+    "newArchitecture": "supported"
+  },
+  "react-native-liquid-glassmorphism": {
+    "newArchitecture": "supported"
+  },
+  "react-native-age-signals": {
+    "newArchitecture": "supported"
+  },
+  "@codemagic/react-native-patch": {
+    "newArchitecture": "supported"
+  },
+  "use-thunk": {
+    "newArchitecture": "supported"
+  },
+  "react-native-app-inspector": {
+    "newArchitecture": "supported"
+  },
+  "@nexara/nativeflow": {
+    "newArchitecture": "supported"
+  },
+  "@lugg/maps": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-telephone": {
+    "newArchitecture": "untested"
+  },
+  "expo-age-range": {
+    "newArchitecture": "supported"
+  },
+  "@expo/app-integrity": {
+    "newArchitecture": "supported"
+  },
+  "expo-widgets": {
+    "newArchitecture": "supported"
+  },
+  "react-native-device-risk-signals": {
+    "newArchitecture": "new-arch-only"
+  },
+  "expo-cloudflared": {
+    "newArchitecture": "supported"
+  },
+  "react-native-edge-glow": {
+    "newArchitecture": "supported"
+  },
+  "expo-android-pedometer": {
+    "newArchitecture": "untested"
+  },
+  "expo-libghostty": {
+    "newArchitecture": "supported"
+  },
+  "react-native-playback-controls": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-grab": {
+    "newArchitecture": "new-arch-only"
+  },
+  "rozenite": {
+    "newArchitecture": "untested"
+  },
+  "launch-store": {
+    "newArchitecture": "untested"
+  },
+  "react-native-nitro-godot": {
+    "newArchitecture": "supported"
+  },
+  "@doko/react-native-pdf-editor": {
+    "newArchitecture": "supported"
+  },
+  "@softwhere-uz/react-native-myid": {
+    "newArchitecture": "supported"
+  },
+  "@audira/carbon-react-native": {
+    "newArchitecture": "supported"
+  },
+  "@audira/carbon-react-native-elements": {
+    "newArchitecture": "supported"
+  },
+  "@thoughtbot/react-native-social-auth": {
+    "newArchitecture": "supported"
+  },
+  "react-native-permission-gate": {
+    "newArchitecture": "supported"
+  },
+  "@pachun/reanimated-worklet-capture-guard": {
+    "newArchitecture": "untested"
+  },
+  "@d3sm/kalendar": {
+    "newArchitecture": "supported"
+  },
+  "expo-yandex-mapkit": {
+    "newArchitecture": "supported"
+  },
+  "ffmpeg-kit-extended": {
+    "newArchitecture": "supported"
+  },
+  "@softwhere-uz/react-native-emoji-keyboard": {
+    "newArchitecture": "supported"
+  },
+  "react-native-memory-footprint": {
+    "newArchitecture": "supported"
+  },
+  "react-native-cumquat": {
+    "newArchitecture": "supported"
+  },
+  "react-native-drum-picker": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/zyplot": {
+    "newArchitecture": "supported"
+  },
+  "@mindinventory/react-native-nitro-realtime-audio": {
+    "newArchitecture": "supported"
+  },
+  "expo-thinking-orbs": {
+    "newArchitecture": "supported"
+  },
+  "expo-modern-table": {
+    "newArchitecture": "supported"
+  },
+  "@gmisoftware/react-native-pay": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-better-clustering": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-better-maps": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@onramp-sdk/react-native": {
+    "newArchitecture": "supported"
+  },
+  "react-native-omni": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-video-provider": {
+    "newArchitecture": "supported"
+  },
+  "react-native-signal-scorer-lite": {
+    "newArchitecture": "supported"
+  },
+  "react-native-paper-country-picker": {
+    "newArchitecture": "supported"
+  },
+  "expo-targets": {
+    "newArchitecture": "supported"
+  },
+  "react-native-leap": {
+    "unmaintained": true,
+    "newArchitecture": "new-arch-only"
+  },
+  "@gfean/react-native-bundle-drop": {
+    "newArchitecture": "supported"
+  },
+  "@boiboif/react-native-toast": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@vibechess/chessboard-native": {
+    "newArchitecture": "supported"
+  },
+  "insert-affiliate-react-native-sdk": {
+    "newArchitecture": "untested"
+  },
+  "@ladiyusuph/responsive-rn": {
+    "newArchitecture": "supported"
+  },
+  "react-native-number-animation": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-nitro-better-auth-passkey": {
+    "newArchitecture": "supported"
+  },
+  "@pose-tracker/react-native-pose-estimation": {
+    "newArchitecture": "supported"
+  },
+  "@pose-tracker/react-native-pose-estimation-light": {
+    "newArchitecture": "supported"
+  },
+  "rn-typed-assets": {
+    "newArchitecture": "supported"
+  },
+  "rn-newarch-ready": {
+    "newArchitecture": "untested"
+  },
+  "react-native-receipt-scanner": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-step-counter-newarch": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-naver-login-turbo": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@rs-native-kit/version-check": {
+    "newArchitecture": "new-arch-only"
+  },
+  "expo-gradle-properties": {
+    "newArchitecture": "untested"
+  },
+  "react-native-cloud-sync": {
+    "newArchitecture": "supported"
+  },
+  "react-native-body-parts-anatomy": {
+    "newArchitecture": "supported"
+  },
+  "react-native-object-capture": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@pulse-rn/sdk": {
+    "newArchitecture": "untested"
+  },
+  "@rustors/react-native": {
+    "newArchitecture": "supported"
+  },
+  "@linhnguyen96114/react-native-phone-input": {
+    "newArchitecture": "supported"
+  },
+  "react-native-plain-text": {
+    "newArchitecture": "supported"
+  },
+  "react-native-turbo-image-picker": {
+    "unmaintained": true,
+    "newArchitecture": "supported"
+  },
+  "@notchip/expo-panoramic-stitcher": {
+    "newArchitecture": "supported"
+  },
+  "@luas/rn-foreground-service": {
+    "newArchitecture": "supported"
+  },
+  "expo-video-encoder": {
+    "newArchitecture": "supported"
+  },
+  "unified-ble-manager": {
+    "newArchitecture": "supported"
+  },
+  "react-native-password-intelligence": {
+    "newArchitecture": "supported"
+  },
+  "rn-story": {
+    "newArchitecture": "supported"
+  },
+  "expo-tts-file": {
+    "newArchitecture": "supported"
+  },
+  "@ant-design/react-native": {
+    "newArchitecture": "untested"
+  },
+  "@ant-design/icons-react-native": {
+    "newArchitecture": "untested"
+  },
+  "react-native-openwakeword": {
+    "newArchitecture": "supported"
+  },
+  "munim-ffmpeg": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@axonpack/expo-devtools": {
+    "newArchitecture": "supported"
+  },
+  "@afkcodes/timbre-player": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@afkcodes/timbre-media-session": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@afkcodes/timbre-audio-session": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@afkcodes/timbre-cast": {
+    "newArchitecture": "new-arch-only"
+  },
+  "munim-wifi": {
+    "newArchitecture": "new-arch-only"
+  },
+  "munim-pencilkit": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-inapp-inspector": {
+    "newArchitecture": "supported"
+  },
+  "@plocks/charts": {
+    "newArchitecture": "new-arch-only"
+  },
+  "ytdlp-react-native": {
+    "newArchitecture": "supported"
+  },
+  "@pushengage/pushengage-react-native": {
+    "newArchitecture": "supported"
+  },
+  "react-native-continued-task": {
+    "newArchitecture": "supported"
+  },
+  "react-native-callkit-telecom": {
+    "newArchitecture": "supported"
+  },
+  "orn-ui": {
+    "newArchitecture": "supported"
+  },
+  "@dahab-tech/react-native-media-editor": {
+    "newArchitecture": "supported"
+  },
+  "react-native-collapsible-tabs-native": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@amplitude/analytics-react-native": {
+    "newArchitecture": "untested"
+  },
+  "@amplitude/plugin-session-replay-react-native": {
+    "newArchitecture": "untested"
+  },
+  "@amplitude/experiment-react-native-client": {
+    "newArchitecture": "supported"
+  },
+  "@dev-plugins/apollo-client": {
+    "newArchitecture": "untested"
+  },
+  "@dev-plugins/react-navigation": {
+    "newArchitecture": "untested"
+  },
+  "@nikpnevmatikos/html-renderer": {
+    "newArchitecture": "supported"
+  },
+  "react-native-nitro-wakeword": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@impulse-ui-native/toolkit": {
+    "newArchitecture": "supported"
+  },
+  "@phucprime/react-native-image-editor": {
+    "newArchitecture": "supported"
+  },
+  "react-native-live-list": {
+    "newArchitecture": "supported"
+  },
+  "@rollbird/react-native": {
+    "newArchitecture": "untested"
+  },
+  "react-native-nobodywho": {
+    "newArchitecture": "supported"
+  },
+  "@vijeshkr/react-native-biometric-auth": {
+    "newArchitecture": "supported"
+  },
+  "@majornutcracker/react-native-selectable-text": {
+    "newArchitecture": "supported"
+  },
+  "react-native-responsive-hook": {
+    "newArchitecture": "supported"
+  },
+  "react-native-arrangement-view": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-blur-overlay": {
+    "newArchitecture": "supported"
+  },
+  "linktrail-react-native": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-pose-detection": {
+    "newArchitecture": "supported"
+  },
+  "react-native-nitro-sync": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@klor/react": {
+    "newArchitecture": "supported"
+  },
+  "@avasapp/agent-bridge": {
+    "newArchitecture": "supported"
+  },
+  "react-native-masonry-brick-list": {
+    "newArchitecture": "supported"
+  },
+  "react-native-review-prompt": {
+    "newArchitecture": "supported"
+  },
+  "react-native-clamshell": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-magic-tab-bar": {
+    "newArchitecture": "supported"
+  },
+  "expo-inline-video": {
+    "newArchitecture": "untested"
+  },
+  "@devreply/react-native": {
+    "newArchitecture": "supported"
+  },
+  "react-native-pdf-sdk": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@everframe/react-native": {
+    "newArchitecture": "supported"
+  },
+  "react-native-voice-activator": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-device-pulse": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@giabaojs/react-native-app-shortcuts": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-shared-transition": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@giabaojs/react-native-tipkit": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-image-analysis": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-ios-controls": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@fsstudio-org/google-credential-manager": {
+    "newArchitecture": "supported"
+  },
+  "@nguyenduy1412/react-native-blur": {
+    "newArchitecture": "supported"
+  },
+  "react-native-nfc-locator": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@tapapplink/react-native": {
+    "newArchitecture": "untested"
+  },
+  "munim-maps": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@cawrestler/react-native-duo": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-kanban-dnd": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@warplink/react-native": {
+    "newArchitecture": "untested"
+  },
+  "react-native-nitro-biometrics": {
+    "newArchitecture": "supported"
+  },
+  "munim-location": {
+    "newArchitecture": "new-arch-only"
+  },
+  "expo-saf-scan": {
+    "newArchitecture": "untested"
+  },
+  "agentfaces": {
+    "newArchitecture": "supported"
+  },
+  "hermes-intl": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-keys-next": {
+    "newArchitecture": "supported"
+  },
+  "react-native-highlight-text-view": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@tamagui/animations-reanimated": {
+    "newArchitecture": "supported"
+  },
+  "@plocks/emoji-picker": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@plocks/carousel": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@plocks/qrcode": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@plocks/media": {
+    "newArchitecture": "new-arch-only"
+  },
+  "expo-media-control-car": {
+    "newArchitecture": "untested"
+  },
+  "react-native-intl-phone": {
+    "newArchitecture": "supported"
+  },
+  "react-native-intune": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-inkpad": {
+    "newArchitecture": "new-arch-only"
+  },
+  "expo-observe": {
+    "newArchitecture": "supported"
+  },
+  "expo-foldables": {
+    "newArchitecture": "supported"
+  },
+  "expo-hinge": {
+    "newArchitecture": "supported"
+  },
+  "expo-brownfield": {
+    "newArchitecture": "supported"
+  },
+  "expo-app-intents": {
+    "newArchitecture": "supported"
+  },
+  "react-native-use-dom": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-oauth-essentials": {
+    "newArchitecture": "supported"
+  },
+  "react-native-layout-transfarmer": {
+    "newArchitecture": "supported"
+  },
+  "@otfdashkit/ui-native": {
+    "newArchitecture": "untested"
+  },
+  "react-native-reserved-regions": {
+    "newArchitecture": "supported"
+  },
+  "lucide-uniwind": {
+    "newArchitecture": "untested"
+  },
+  "react-native-all-video-player": {
+    "newArchitecture": "supported"
+  },
+  "react-native-esc-tsc-printer": {
+    "newArchitecture": "supported"
+  },
+  "rn-build-doctor": {
+    "newArchitecture": "untested"
+  },
+  "@fourlyn/apple-foundation-models": {
+    "newArchitecture": "supported"
+  },
+  "react-native-image-comparison": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-notify-sphere": {
+    "newArchitecture": "supported"
+  },
+  "expo-flashlight": {
+    "newArchitecture": "untested"
+  },
+  "react-native-asyntai-ai-chatbot": {
+    "newArchitecture": "supported"
+  },
+  "react-native-flash-reels": {
+    "newArchitecture": "supported"
+  },
+  "expo-floating-bubble-overlay": {
+    "newArchitecture": "supported"
+  },
+  "react-native-codepad": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@hzblj/kara-ui": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/expo-app-icons": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/expo-flags-kit": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/expo-native-icons": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/expo-paypal": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/expo-rich-haptics": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/expo-speech": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/expo-translation": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/expo-waveform": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/expo-zoom-transition": {
+    "newArchitecture": "supported"
+  },
+  "@saulzayn/rn-keyboard-form": {
+    "newArchitecture": "supported"
+  },
+  "react-native-nitro-html-to-pdf": {
+    "newArchitecture": "new-arch-only"
+  },
+  "expo-charts": {
+    "newArchitecture": "supported"
+  },
+  "react-native-alarms": {
+    "newArchitecture": "supported"
+  },
+  "@codebymanan/react-native-photo-editor": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-network-lens": {
+    "newArchitecture": "supported"
+  },
+  "react-native-nitro-node": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-media-transformer": {
+    "newArchitecture": "supported"
+  },
+  "@elik56a/react-native-pickers": {
+    "newArchitecture": "supported"
+  },
+  "expo-reanimated-side-menu": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/nitro-crypto": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@hzblj/crypto-vault": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@hzblj/crypto-recovery": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@hzblj/crypto-airgap": {
+    "newArchitecture": "supported"
+  },
+  "react-native-long-ping": {
+    "newArchitecture": "supported"
+  },
+  "react-native-glyph-ocr": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@hzblj/crypto-clear-sign": {
+    "newArchitecture": "supported"
+  },
+  "@hzblj/expo-install-attribution": {
+    "newArchitecture": "supported"
+  },
+  "create-bareship": {
+    "newArchitecture": "new-arch-only"
+  },
+  "apparent-expo": {
+    "newArchitecture": "supported"
+  },
+  "react-native-reload-widget": {
+    "newArchitecture": "supported"
+  },
+  "react-native-media-picker-kit": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@acertijosapps/react-native-fold": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@acertijosapps/react-native-bottom-tab-bar": {
+    "newArchitecture": "supported"
+  },
+  "react-native-otpkit": {
+    "newArchitecture": "supported"
+  },
+  "react-native-alpr": {
+    "newArchitecture": "untested"
+  },
+  "react-native-appy": {
+    "newArchitecture": "untested"
+  },
+  "@rnmapbox/navigation": {
+    "newArchitecture": "new-arch-only"
+  },
+  "react-native-text-stream": {
+    "newArchitecture": "supported"
+  },
+  "react-native-sync-tasks": {
+    "newArchitecture": "supported"
+  },
+  "react-native-columnar": {
+    "newArchitecture": "supported"
+  },
+  "react-native-ultra-base64": {
+    "newArchitecture": "supported"
+  },
+  "react-native-silk-dropdown": {
+    "newArchitecture": "supported"
+  },
+  "@axonpack/preview": {
+    "newArchitecture": "new-arch-only"
+  },
+  "@axonpack/in-app-updates": {
+    "newArchitecture": "supported"
+  },
+  "@axonpack/react-pretty-print": {
+    "newArchitecture": "supported"
+  },
+  "@axonpack/react-native-devtools-tab": {
+    "newArchitecture": "supported"
+  },
+  "whisper.rn": {
+    "newArchitecture": "supported"
+  },
+  "toastiva": {
+    "newArchitecture": "supported"
+  },
+  "@acertijosapps/react-native-md-document": {
+    "newArchitecture": "untested"
+  },
+  "@straitlink/react-native": {
+    "newArchitecture": "untested"
+  },
+  "react-native-offline-game": {
+    "newArchitecture": "supported"
+  },
+  "@bunny.net/stream-react-native": {
+    "newArchitecture": "supported"
+  },
+  "react-native-multicolumn-modal-picker": {
+    "newArchitecture": "supported"
+  },
+  "@hotcodepush/react-native-code-push": {
+    "newArchitecture": "supported"
+  },
+  "@hotcodepush/expo-ota-updates": {
     "newArchitecture": "supported"
   }
 }

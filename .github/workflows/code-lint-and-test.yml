@@ -15,7 +15,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Use Bun
         uses: oven-sh/setup-bun@v2
       - name: Install dependencies
@@ -26,8 +26,10 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: TSC
-        run: bun tsc
+        run: bun check
       - name: Lint
         run: bun lint
+      - name: Test
+        run: bun test
       - name: Build Next app
         run: bun next build --webpack

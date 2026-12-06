@@ -1,4 +1,12 @@
 import { type CodeBrowserTreeDirectory, type UnpkgMeta } from '~/types';
+import {
+  BIOME_CONFIG_FILE_NAMES,
+  COMMITLINT_CONFIG_FILE_NAMES,
+  ESLINT_CONFIG_FILE_NAMES,
+  OXFMT_CONFIG_FILE_NAMES,
+  OXLINT_CONFIG_FILE_NAMES,
+  PRETTIER_CONFIG_FILE_NAMES,
+} from '~/util/github/hasFiles';
 
 export const PREVIEW_DISABLED_FILES = [
   'a',
@@ -40,17 +48,19 @@ export const IMAGE_FILES = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'ico'];
 
 export const FILE_WARNINGS = [
   {
-    message: 'This file should not be part of the bundle and can be safely ignored.',
+    message: 'This file probably should not be part of the bundle and can be safely ignored.',
     fileNames: [
+      '*.apinotes',
       '*.iml',
       '*.keystore',
-      '*.apinotes',
+      '*.lock',
+      '*.log',
+      '*.test.*',
       '_config.yml',
       '.all-contributorsrc',
       '.babelrc',
       '.buckconfig',
       '.clang-format*',
-      '.eslintrc.js',
       '.env',
       '.flowconfig',
       '.gitattributes',
@@ -58,8 +68,6 @@ export const FILE_WARNINGS = [
       '.gitmodules',
       '.licence-config.yaml',
       '.nvmrc',
-      '.prettierignore',
-      '.prettierrc',
       '.project',
       '.prototools',
       '.release-it.json',
@@ -71,7 +79,6 @@ export const FILE_WARNINGS = [
       '.watchmanconfig',
       '.yarnrc.yml',
       'babel.config.js',
-      'eslint.config*.*js',
       'expo-module.config.json',
       'gradle-wrapper.jar',
       'gradlew',
@@ -83,7 +90,6 @@ export const FILE_WARNINGS = [
       'metro.config.js',
       'nitro.json',
       'publish.gradle',
-      '*prettierrc.js',
       'proguard-rules.pro',
       'react-native.config.*js',
       'renovate.json',
@@ -96,6 +102,13 @@ export const FILE_WARNINGS = [
       'tsup.config.ts',
       'turbo.json',
       'typedoc.json',
+      // DEV TOOLS CONFIG FILES
+      ...OXLINT_CONFIG_FILE_NAMES,
+      ...OXFMT_CONFIG_FILE_NAMES,
+      ...PRETTIER_CONFIG_FILE_NAMES,
+      ...ESLINT_CONFIG_FILE_NAMES,
+      ...BIOME_CONFIG_FILE_NAMES,
+      ...COMMITLINT_CONFIG_FILE_NAMES,
       // LOCK FILES
       'yarn.lock',
       'pnpm-lock.yaml',
@@ -109,18 +122,23 @@ export const FILE_WARNINGS = [
 
 export const DIRECTORY_WARNINGS = [
   {
-    message: 'This directory should not be part of the bundle and can be safely ignored.',
+    message: 'This directory probably should not be part of the bundle and can be safely ignored.',
     fileNames: [
       '.github',
-      '.github/workflows',
       '.gradle',
       '.idea',
+      '.settings',
+      '.transforms',
+      '.turbo',
+      '.vs',
       '__tests__',
       '__mocks__',
       'coverage',
       'docs',
       'example',
       'examples',
+      'mocks',
+      'testing',
     ],
   },
 ];
@@ -141,10 +159,11 @@ const SOURCE_MAP_PARENT_EXTENSIONS = new Set([
   'tsx',
 ]);
 
-const DECLARATION_FILE_PARENT_EXTENSIONS = new Map([
-  ['.d.cts', ['cjs']],
-  ['.d.mts', ['mjs']],
+const RELATED_FILE_PARENT_EXTENSIONS = new Map([
+  ['.d.cts', ['js', 'cjs']],
+  ['.d.mts', ['js', 'mjs']],
   ['.d.ts', ['js', 'mjs', 'cjs']],
+  ['.min.js', ['js']],
 ]);
 
 const HASH_FILE_EXTENSIONS = new Set(['md5', 'sha1', 'sha3', 'sha256', 'sha512']);
@@ -160,7 +179,25 @@ export function getDirectoryWarning(directoryName?: string) {
   if (!directoryName) {
     return undefined;
   }
-  return DIRECTORY_WARNINGS.find(warning => warning.fileNames.some(dir => dir === directoryName));
+  return DIRECTORY_WARNINGS.find(warning =>
+    warning.fileNames.some(dir => directoryMatchesWarning(directoryName, dir))
+  );
+}
+
+function directoryMatchesWarning(directoryName: string, warningDirectoryName: string) {
+  const directorySegments = directoryName.split('/').filter(Boolean);
+  const warningSegments = warningDirectoryName.split('/').filter(Boolean);
+
+  if (warningSegments.length === 0 || warningSegments.length > directorySegments.length) {
+    return false;
+  }
+
+  return directorySegments.some((_, startIndex) =>
+    warningSegments.every(
+      (warningSegment, warningSegmentIndex) =>
+        directorySegments[startIndex + warningSegmentIndex] === warningSegment
+    )
+  );
 }
 
 export function getCodeBrowserFilePath(path: string, prefix?: string) {
@@ -170,7 +207,7 @@ export function getCodeBrowserFilePath(path: string, prefix?: string) {
 export function getCodeBrowserNestedFileParentPaths(path: string) {
   const lowerCasedPath = path.toLowerCase();
 
-  for (const [declarationFileSuffix, parentExtensions] of DECLARATION_FILE_PARENT_EXTENSIONS) {
+  for (const [declarationFileSuffix, parentExtensions] of RELATED_FILE_PARENT_EXTENSIONS) {
     if (!lowerCasedPath.endsWith(declarationFileSuffix)) {
       continue;
     }
@@ -294,4 +331,8 @@ function createFileWarningMatcher(pattern: string) {
 
 function escapeRegularExpression(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function getLanguage(path: string) {
+  return path.split('.').at(-1) ?? 'text';
 }

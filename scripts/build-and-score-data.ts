@@ -6,9 +6,14 @@ import debugGithubRepos from '~/debug-github-repos.json';
 import githubRepos from '~/react-native-libraries.json';
 import { fetchNpmRegistryData } from '~/scripts/fetch-npm-registry-data';
 import { fetchNpmStatDataBulk } from '~/scripts/fetch-npm-stat-data';
-import { type DataAssetType, type LibraryDataEntryType, type LibraryType } from '~/types';
-import { createCheckEndpointBlob, fetchLatestData, readLocalDataFile } from '~/util/blob';
-import { DATA_PATH } from '~/util/Constants';
+import { type DependantsDataType, type LibraryDataEntryType, type LibraryType } from '~/types';
+import {
+  BLOB_PREFIX,
+  createCheckEndpointBlob,
+  fetchLatestData,
+  readLocalDataFile,
+} from '~/util/blob';
+import { DATA_PATH, DEPENDANTS_PATH } from '~/util/Constants';
 import { isLaterThan, TimeRange } from '~/util/datetime';
 import { backfillUnpkgReadmeFile } from '~/util/scoring';
 import { isEmptyOrNull } from '~/util/strings';
@@ -16,7 +21,7 @@ import { isEmptyOrNull } from '~/util/strings';
 import { calculateDirectoryScore, calculatePopularityScore } from './calculate-score';
 import { fetchGithubData, fetchGithubRateLimit, loadGitHubLicenses } from './fetch-github-data';
 import { fetchNightlyProgramData } from './fetch-nightly-program-data';
-import { fillNpmName, hasMismatchedPackageData, sleep } from './helpers';
+import { fillNpmDownloads, fillNpmName, hasMismatchedPackageData, sleep } from './helpers';
 
 // Uses debug-github-repos.json instead, so we have less repositories to crunch
 // each time we run the script
@@ -58,10 +63,10 @@ function mergeLibraries(...libraryLists: LibraryType[][]) {
   libraryLists.forEach(list => {
     list.forEach(library => {
       const identityKeys = getLibraryIdentityKeys(library);
-      const existingIndex = identityKeys.find(key => libraryIndexByKey.has(key));
+      const existingKey = identityKeys.find(key => libraryIndexByKey.has(key));
 
-      if (existingIndex) {
-        const index = libraryIndexByKey.get(existingIndex)!;
+      if (existingKey !== undefined) {
+        const index = libraryIndexByKey.get(existingKey)!;
         mergedLibraries[index] = library;
         identityKeys.forEach(key => {
           libraryIndexByKey.set(key, index);
@@ -94,7 +99,7 @@ export async function buildAndScoreData() {
   console.log('🔄️️ Fetching latest data blob from the store');
 
   const localData = readLocalDataFile();
-  const { latestData }: { latestData: DataAssetType } = await fetchLatestData();
+  const { latestData, latestDependants } = await fetchLatestData();
   const baselineLibraries = missingOnly
     ? mergeLibraries(localData.libraries, latestData.libraries)
     : latestData.libraries;
@@ -149,23 +154,28 @@ export async function buildAndScoreData() {
   });
 
   // Assemble and fetch packages data in bulk queries
-  const bulkList = [...Array(Math.ceil(fetchList.length / NPM_STATS_CHUNK_SIZE))].map(() =>
-    fetchList.splice(0, NPM_STATS_CHUNK_SIZE)
-  );
+  const bulkList = chunk(fetchList, NPM_STATS_CHUNK_SIZE);
 
   const downloadsList = await fetchNpmStatDataSequentially(bulkList);
 
-  // Fill npm data from bulk queries
+  // Fill npm data from bulk queries, falling back to the previous download counts when npm-stat
+  // has failed, so that Directory and Trending scores are calculated with the same data we store
+  const downloadsByName = new Map(downloadsList.map(entry => [entry.name, entry.npm]));
+  const previousLibrariesByName = new Map(latestData.libraries.map(lib => [lib.npmPkg, lib]));
+
   data = data.map(project => ({
     ...project,
-    npm: {
-      ...(downloadsList.find(entry => entry.name === project.npmPkg)?.npm ?? project.npm),
-    },
+    npm: fillNpmDownloads(
+      downloadsByName.get(project.npmPkg) ?? project.npm,
+      previousLibrariesByName.get(project.npmPkg)?.npm
+    ),
   }));
 
   console.log('\n⬇🔄 Fetching registry data from npm');
 
-  data = await fetchNpmRegistryDataSequentially(data);
+  const { libraries: registryLibraries, dependencyUpdates } =
+    await fetchNpmRegistryDataSequentially(data);
+  data = registryLibraries;
 
   console.log('\n⬇🔄 Fetching nightly programme information');
 
@@ -250,9 +260,11 @@ export async function buildAndScoreData() {
   console.log('📄️ Preparing data file');
 
   let fileContent;
+  let finalLibraries: LibraryType[];
 
   if (missingOnly) {
     const mergedLibraries = mergeLibraries(baselineLibraries, data);
+    finalLibraries = mergedLibraries;
     const content = {
       libraries: mergedLibraries,
       topics: sortTopics(getTopicCounts(mergedLibraries)),
@@ -264,61 +276,43 @@ export async function buildAndScoreData() {
     const hasEntry = libraries.some(lib => lib.npmPkg === wantedPackageName);
     const newDataEntry = data.find(entry => entry.npmPkg === wantedPackageName);
 
-    const content = hasEntry
-      ? {
-          libraries: libraries.map(library => {
-            if (newDataEntry && library.npmPkg === wantedPackageName) {
-              return newDataEntry;
-            }
-            return library;
-          }),
-          topics: sortTopics(topicCounts),
-        }
-      : {
-          libraries: newDataEntry ? [...libraries, newDataEntry] : libraries,
-          topics: sortTopics(topicCounts),
-        };
+    const updatedLibraries = hasEntry
+      ? libraries.map(library => {
+          if (newDataEntry && library.npmPkg === wantedPackageName) {
+            return newDataEntry;
+          }
+          return library;
+        })
+      : newDataEntry
+        ? [...libraries, newDataEntry]
+        : libraries;
 
+    const content = {
+      libraries: updatedLibraries,
+      topics: sortTopics(getTopicCounts(updatedLibraries)),
+    };
+
+    finalLibraries = content.libraries;
     fileContent = JSON.stringify(content, null, 2);
     createCheckEndpointBlob(content.libraries);
   } else {
     const existingData = libraries.map(lib => lib.npmPkg);
-    const newData = data.map(lib => lib.npmPkg);
-    const missingData = existingData.filter(npmPkg => !newData.includes(npmPkg));
+    const newData = new Set(data.map(lib => lib.npmPkg));
+    const missingData = existingData.filter(npmPkg => !newData.has(npmPkg));
 
-    const existingPackages = (DATASET as LibraryType[]).map(fillNpmName).map(lib => lib.npmPkg);
-    const dataToFill = missingData.filter(npmPkg => !existingPackages.includes(npmPkg));
+    const existingPackages = new Set(
+      (DATASET as LibraryType[]).map(fillNpmName).map(lib => lib.npmPkg)
+    );
+    const dataToFill = new Set(missingData.filter(npmPkg => !existingPackages.has(npmPkg)));
 
-    const currentData = [...libraries.filter(lib => dataToFill.includes(lib.npmPkg)), ...data];
+    const currentData = [...libraries.filter(lib => dataToFill.has(lib.npmPkg)), ...data];
 
-    const dataWithFallback: LibraryType[] = currentData.map(entry => {
-      if (entry.npm?.downloads) {
-        return entry;
-      }
+    const validEntries = new Set(data.map((entry: LibraryDataEntryType) => entry.githubUrl));
+    const finalData = currentData
+      .filter(({ npmPkg }) => existingPackages.has(npmPkg))
+      .filter((entry: LibraryType) => validEntries.has(entry.githubUrl));
 
-      const fallbackData = latestData.libraries.find(
-        (prevEntry: LibraryType) => entry.npmPkg === prevEntry.npmPkg
-      );
-
-      if (!fallbackData) {
-        return entry;
-      }
-
-      return {
-        ...entry,
-        npm: {
-          ...entry.npm,
-          downloads: fallbackData.npm?.downloads,
-          weekDownloads: fallbackData.npm?.weekDownloads,
-        },
-      };
-    });
-
-    const validEntries = data.map((entry: LibraryDataEntryType) => entry.githubUrl);
-    const finalData = dataWithFallback
-      .filter(({ npmPkg }) => existingPackages.includes(npmPkg))
-      .filter((entry: LibraryType) => validEntries.includes(entry.githubUrl));
-
+    finalLibraries = finalData;
     fileContent = JSON.stringify(
       {
         libraries: finalData,
@@ -331,11 +325,60 @@ export async function buildAndScoreData() {
     createCheckEndpointBlob(finalData);
   }
 
+  const dependantsData = updateDependantsData(latestDependants, finalLibraries, dependencyUpdates);
+  const dependantsContent = JSON.stringify(dependantsData, null, 2);
+
   if (!(USE_DEBUG_REPOS || ONLY_WRITE_LOCAL_DATA_FILE)) {
+    await uploadDependantsToStore(dependantsContent);
     await uploadToStore(fileContent);
   }
 
   fs.writeFileSync(DATA_PATH, fileContent);
+  fs.writeFileSync(DEPENDANTS_PATH, dependantsContent);
+}
+
+function updateDependantsData(
+  existingData: DependantsDataType,
+  libraries: LibraryType[],
+  updates: Map<string, string[]>
+): DependantsDataType {
+  const activePackages = new Set(libraries.map(({ npmPkg }) => npmPkg.toLowerCase()));
+  const updatedPackages = new Set(updates.keys());
+  const dependantsByPackage = new Map<string, Set<string>>();
+
+  Object.entries(existingData).forEach(([dependency, dependants]) => {
+    if (!activePackages.has(dependency.toLowerCase())) {
+      return;
+    }
+
+    const activeDependants = dependants.filter(
+      dependant =>
+        activePackages.has(dependant.toLowerCase()) && !updatedPackages.has(dependant.toLowerCase())
+    );
+
+    if (activeDependants.length) {
+      dependantsByPackage.set(dependency.toLowerCase(), new Set(activeDependants));
+    }
+  });
+
+  updates.forEach((dependencies, dependant) => {
+    dependencies.forEach(dependency => {
+      const key = dependency.toLowerCase();
+      if (!activePackages.has(key)) {
+        return;
+      }
+
+      const currentDependants = dependantsByPackage.get(key) ?? new Set<string>();
+      currentDependants.add(dependant);
+      dependantsByPackage.set(key, currentDependants);
+    });
+  });
+
+  return Object.fromEntries(
+    [...dependantsByPackage.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([dependency, dependants]) => [dependency, [...dependants].sort()])
+  );
 }
 
 function sortTopics(topicCounts: Record<string, number>) {
@@ -358,21 +401,21 @@ export async function fetchGithubDataThrottled({
   chunkSize: number;
   staggerMs: number;
 }) {
-  let results: LibraryType[] = [];
+  const results: LibraryType[] = [];
   const chunks = chunk(data, chunkSize);
 
-  for (const chunk of chunks) {
-    if (chunks.indexOf(chunk) > 0) {
+  for (const [chunkIndex, currentChunk] of chunks.entries()) {
+    if (chunkIndex > 0) {
       console.log(`${results.length} of ${data.length} fetched`);
       await sleep(staggerMs);
     }
 
-    const partialResult = await Promise.all(chunk.map(data => fetchGithubData(data)));
-    results = [...results, ...partialResult];
+    const partialResult = await Promise.all(currentChunk.map(data => fetchGithubData(data)));
+    results.push(...partialResult);
 
-    if (partialResult.length !== chunk.length) {
+    if (partialResult.length !== currentChunk.length) {
       throw new Error(
-        `Error in fetching data from GitHub... Expected ${chunk.length} results but only received ${partialResult.length}`
+        `Error in fetching data from GitHub... Expected ${currentChunk.length} results but only received ${partialResult.length}`
       );
     }
   }
@@ -434,7 +477,9 @@ async function loadRepositoryDataAsync(existingLibraries: LibraryType[]): Promis
 
   // Error out if not enough remaining
   if (apiLimitRemaining < data.length * apiLimitCost) {
-    throw new Error('Not enough requests left on GitHub API rate limiting to proceed.');
+    throw new Error(
+      `Not enough requests left on GitHub API rate limiting to proceed. ${apiLimitRemaining} remaining, but need ${data.length * apiLimitCost}.`
+    );
   }
 
   console.info(
@@ -449,7 +494,7 @@ async function loadRepositoryDataAsync(existingLibraries: LibraryType[]): Promis
 async function uploadToStore(fileContent: string) {
   console.log('⬆️ Uploading data blob to the store');
   try {
-    await put('data.json', fileContent, { access: 'public', addRandomSuffix: true });
+    await put(`${BLOB_PREFIX}data.json`, fileContent, { access: 'public', addRandomSuffix: true });
   } catch (error) {
     if (error instanceof BlobAccessError) {
       console.error('❌ Cannot access the blob store, aborting!');
@@ -458,6 +503,14 @@ async function uploadToStore(fileContent: string) {
       throw error;
     }
   }
+}
+
+async function uploadDependantsToStore(fileContent: string) {
+  console.log('⬆️ Uploading package dependency index to the store');
+  await put(`${BLOB_PREFIX}dependants.json`, fileContent, {
+    access: 'public',
+    addRandomSuffix: true,
+  });
 }
 
 async function fetchNpmStatDataSequentially(bulkList: string[][]) {
@@ -477,6 +530,7 @@ async function fetchNpmStatDataSequentially(bulkList: string[][]) {
 
 async function fetchNpmRegistryDataSequentially(list: LibraryType[]) {
   const total = list.length;
+  const dependencyUpdates = new Map<string, string[]>();
 
   for (let i = 0; i < total; i++) {
     const entry = list[i];
@@ -488,16 +542,20 @@ async function fetchNpmRegistryDataSequentially(list: LibraryType[]) {
     await sleep(SLEEP_TIME / 10);
     const shouldLog = i % CHUNK_SIZE === 0 || i + 1 === total;
 
-    const data = await fetchNpmRegistryData(entry);
+    const result = await fetchNpmRegistryData(entry);
     shouldLog &&
       console.log(
         `${CHUNK_SIZE > total && i !== 0 ? total : CHUNK_SIZE * Math.floor(i / CHUNK_SIZE)} of ${total} fetched`
       );
 
-    list[i] = data;
+    list[i] = result.library;
+
+    if (result.dependencyNames) {
+      dependencyUpdates.set(entry.npmPkg.toLowerCase(), result.dependencyNames);
+    }
   }
 
-  return list;
+  return { libraries: list, dependencyUpdates };
 }
 
 await buildAndScoreData();

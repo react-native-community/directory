@@ -1,3 +1,4 @@
+import { startCase } from 'es-toolkit/string';
 import Link from 'next/link';
 import { View, type ViewStyle } from 'react-native';
 
@@ -16,6 +17,8 @@ type Props = {
   style?: ViewStyle;
   noTags?: boolean;
   basePath?: string;
+  shallow?: boolean;
+  hash?: string;
 };
 
 type ArrowButtonProps = {
@@ -23,7 +26,15 @@ type ArrowButtonProps = {
   back?: boolean;
 };
 
-export default function Pagination({ query, total, style, noTags, basePath = '/packages' }: Props) {
+export default function Pagination({
+  query,
+  total,
+  style,
+  noTags,
+  basePath = '/packages',
+  shallow,
+  hash,
+}: Props) {
   const currentOffset = query.offset ? Number.parseInt(query.offset, 10) : 0;
   const currentPage = Math.floor(currentOffset / NUM_PER_PAGE) + 1;
 
@@ -36,12 +47,14 @@ export default function Pagination({ query, total, style, noTags, basePath = '/p
   const forwardDisabled = currentPage >= totalPages;
 
   const pageQuery = getPageQuery(basePath, query);
+  const hashSuffix = hash ? `#${hash}` : '';
 
   return (
     <View style={tw`flex-row justify-between`}>
       {!noTags ? (
         <View>
-          {query.owner && <SearchTag title="Owner" value={query.owner} />}
+          {query.owner && <SearchTag title="Owner" value={startCase(query.owner)} />}
+          {query.dependantsOf && <SearchTag title="Depends on" value={query.dependantsOf} />}
           {query.minPopularity && (
             <SearchTag title="Minimal popularity" value={query.minPopularity} />
           )}
@@ -55,10 +68,11 @@ export default function Pagination({ query, total, style, noTags, basePath = '/p
         ) : (
           <HoverEffect>
             <Link
-              href={urlWithQuery(basePath, {
+              href={`${urlWithQuery(basePath, {
                 ...pageQuery,
                 offset: (currentOffset - NUM_PER_PAGE).toString(),
-              })}
+              })}${hashSuffix}`}
+              shallow={shallow}
               style={tw`rounded`}
               aria-label="Previous page">
               <PaginationArrow back />
@@ -73,10 +87,11 @@ export default function Pagination({ query, total, style, noTags, basePath = '/p
         ) : (
           <HoverEffect>
             <Link
-              href={urlWithQuery(basePath, {
+              href={`${urlWithQuery(basePath, {
                 ...pageQuery,
                 offset: (currentOffset + NUM_PER_PAGE).toString(),
-              })}
+              })}${hashSuffix}`}
+              shallow={shallow}
               style={tw`rounded`}
               aria-label="Next page">
               <PaginationArrow />

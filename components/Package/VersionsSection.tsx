@@ -1,20 +1,26 @@
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
-import { type ColorValue, TextInput, View } from 'react-native';
+import { type ColorValue, TextInput, type TextInputInstance, View } from 'react-native';
 import { useDebouncedCallback } from 'use-debounce';
 
-import { Caption, H6Section, Label, useLayout } from '~/common/styleguide';
-import { Button } from '~/components/Button';
+import { H6Section, Label, useLayout } from '~/common/styleguide';
 import { SearchIcon } from '~/components/Icons';
 import InputKeyHint from '~/components/InputKeyHint';
+import Pagination from '~/components/Pagination';
+import {
+  isSearchShortcutPressed,
+  useSearchInputFocus,
+  useSearchShortcut,
+} from '~/hooks/useSearchInput';
 import { type NpmPerVersionDownloads, type PackageVersionsData } from '~/types';
-import { parseQueryParams, replaceQueryParam } from '~/util/queryParams';
+import { NUM_PER_PAGE } from '~/util/Constants';
+import { parseQueryParams, replaceQueryParams } from '~/util/queryParams';
 import { pluralize } from '~/util/strings';
 import tw from '~/util/tailwind';
 
 import VersionBox from './VersionBox';
 
-const VERSIONS_TO_SHOW = 25;
+const VERSIONS_SECTION_ID = 'versions';
 
 type Props = {
   registryData: PackageVersionsData;
@@ -25,33 +31,36 @@ export default function VersionsSection({ registryData, npmDownloads }: Props) {
   const router = useRouter();
   const { isSmallScreen } = useLayout();
 
-  const [shouldShowAll, setShowAll] = useState(false);
-  const [isInputFocused, setInputFocused] = useState(false);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
+  const isApple = useSearchShortcut(inputRef);
+  const { isInputFocused, handleInputFocus, handleInputBlur } = useSearchInputFocus();
 
-  const routeVersionSearch = parseQueryParams(router.query).versionSearch?.toLowerCase() ?? '';
+  const routeParams = parseQueryParams(router.query);
+  const routeVersionSearch = routeParams.versionSearch?.toLowerCase() ?? '';
   const [versionSearch, setVersionSearch] = useState(routeVersionSearch);
 
   const versions = Object.entries(registryData.versions).sort(
     (a, b) => -registryData.time[a[1].version].localeCompare(registryData.time[b[1].version])
   );
-  const filteredVersions = versionSearch
-    ? versions.filter(([version, versionData]) =>
-        [version, versionData.version].some(value => value.toLowerCase().includes(versionSearch))
-      )
-    : versions;
-  const visibleVersions = filteredVersions.slice(
-    0,
-    shouldShowAll ? filteredVersions.length : VERSIONS_TO_SHOW
+  const filteredVersions = versions.filter(([version, versionData]) =>
+    [version, versionData.version].some(value => value.toLowerCase().includes(versionSearch))
   );
 
-  const updateVersionSearchQuery = useDebouncedCallback((versionSearch: string) => {
-    replaceQueryParam(router, 'versionSearch', versionSearch);
-  }, 200);
+  function replaceVersionSearchQuery(versionSearch: string) {
+    replaceQueryParams(router, { versionSearch, offset: undefined });
+  }
+  const updateVersionSearchQuery = useDebouncedCallback(replaceVersionSearchQuery, 200);
+
+  const offset = routeParams.offset ? Number.parseInt(routeParams.offset, 10) : 0;
+  const visibleVersions = filteredVersions.slice(offset, offset + NUM_PER_PAGE);
+  const versionsQuery = { versionSearch, offset: offset.toString() };
+  const versionsPath = `/package/${registryData.name}/versions`;
 
   return (
     <>
-      <H6Section style={tw`mt-3 flex items-end justify-between text-secondary`}>
+      <H6Section
+        id={VERSIONS_SECTION_ID}
+        style={[tw`mt-3 flex items-end justify-between text-secondary`, { scrollMargin: 16 }]}>
         <span>Versions</span>
         {filteredVersions.length > 0 && (
           <Label style={tw`font-light text-secondary`}>
@@ -77,44 +86,61 @@ export default function VersionsSection({ registryData, npmDownloads }: Props) {
               const normalizedQuery = text.trim();
               setVersionSearch(normalizedQuery);
               updateVersionSearchQuery(normalizedQuery);
-              setShowAll(false);
             }}
             onKeyPress={event => {
-              if ('key' in event) {
-                if (inputRef.current && event.key === 'Escape') {
-                  if (versionSearch) {
-                    event.preventDefault();
-                    inputRef.current.clear();
-                    setVersionSearch('');
-                    setShowAll(true);
-                    replaceQueryParam(router, 'versionSearch', undefined);
-                  } else {
-                    inputRef.current.blur();
-                  }
+              if (!('key' in event)) {
+                return;
+              }
+              if (isSearchShortcutPressed(event)) {
+                event.preventDefault();
+              }
+              if (inputRef.current && event.key === 'Escape') {
+                if (versionSearch) {
+                  event.preventDefault();
+                  inputRef.current.clear();
+                  setVersionSearch('');
+                  replaceVersionSearchQuery('');
+                } else {
+                  inputRef.current.blur();
                 }
               }
             }}
-            onFocus={() => setInputFocused(true)}
-            onBlur={() => setInputFocused(false)}
+            onFocus={handleInputFocus}
+            onBlur={handleInputBlur}
             placeholder="Filter versions…"
             style={tw`h-11 flex-1 rounded-lg bg-palette-gray1 p-3 pl-11 text-base text-black dark:bg-dark dark:text-white`}
             placeholderTextColor={tw`text-palette-gray4`.color as ColorValue}
           />
           {!isSmallScreen && (
             <View style={tw`pointer-events-none absolute right-4 flex-row items-center gap-1`}>
-              {isInputFocused && (
+              {isInputFocused ? (
                 <InputKeyHint
                   content={[
                     { label: 'press' },
                     { key: 'Esc' },
                     { label: `to ${(versionSearch?.length ?? 0) > 0 ? 'clear' : 'blur'}` },
                   ]}
+                  variableTheme
+                />
+              ) : (
+                <InputKeyHint
+                  content={[{ key: isApple ? 'Cmd' : 'Ctrl' }, { label: '+' }, { key: 'K' }]}
+                  variableTheme
                 />
               )}
             </View>
           )}
         </View>
       </View>
+      {filteredVersions.length > NUM_PER_PAGE && (
+        <Pagination
+          query={versionsQuery}
+          total={filteredVersions.length}
+          basePath={versionsPath}
+          hash={VERSIONS_SECTION_ID}
+          shallow
+        />
+      )}
       <View style={tw`gap-2`}>
         {visibleVersions.length ? (
           visibleVersions.map(([version, versionData]) => (
@@ -133,10 +159,15 @@ export default function VersionsSection({ registryData, npmDownloads }: Props) {
           </View>
         )}
       </View>
-      {!shouldShowAll && filteredVersions.length > VERSIONS_TO_SHOW && (
-        <Button onPress={() => setShowAll(true)} style={tw`mx-auto mt-2 px-4 py-2`}>
-          <Caption style={tw`text-white`}>Show all versions</Caption>
-        </Button>
+      {filteredVersions.length > NUM_PER_PAGE && (
+        <Pagination
+          query={versionsQuery}
+          total={filteredVersions.length}
+          basePath={versionsPath}
+          hash={VERSIONS_SECTION_ID}
+          shallow
+          noTags
+        />
       )}
     </>
   );

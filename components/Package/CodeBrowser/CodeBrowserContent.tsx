@@ -6,10 +6,10 @@ import useSWR from 'swr';
 import { Label, P } from '~/common/styleguide';
 import {
   CodeIcon,
-  FileIcon,
   ImageFileIcon,
   MarkdownPreviewIcon,
   TempFileIcon,
+  TextFileIcon,
 } from '~/components/Icons';
 import CopyButton from '~/components/Package/CopyButton';
 import MarkdownRenderer from '~/components/Package/MarkdownContentBox/MarkdownRenderer';
@@ -18,7 +18,7 @@ import { Tooltip } from '~/components/Tooltip';
 import rndDark from '~/styles/shiki/rnd-dark.json';
 import rndLight from '~/styles/shiki/rnd-light.json';
 import { type UnpkgMeta } from '~/types';
-import { IMAGE_FILES, PREVIEW_DISABLED_FILES } from '~/util/codeBrowser';
+import { getLanguage, IMAGE_FILES, PREVIEW_DISABLED_FILES } from '~/util/codeBrowser';
 import { TimeRange } from '~/util/datetime';
 import { formatBytes } from '~/util/formatBytes';
 import { pluralize } from '~/util/strings';
@@ -27,6 +27,7 @@ import tw from '~/util/tailwind';
 import CodeBrowserContentFooter from './CodeBrowserContentFooter';
 import CodeBrowserContentHeader from './CodeBrowserContentHeader';
 import CodeBrowserContentHighlighter from './CodeBrowserContentHighlighter';
+import CodeBrowserSettings, { type CodeBrowserSettingsType } from './CodeBrowserSettings';
 import DisplayModeButton from './DisplayModeButton';
 import DownloadFileButton from './DownloadFileButton';
 
@@ -38,6 +39,8 @@ type Props = {
   repoUrl: string;
   filePath: string;
   fileData?: UnpkgMeta['files'][number];
+  settings: CodeBrowserSettingsType;
+  onSettingsChange: (settings: CodeBrowserSettingsType) => void;
 };
 
 export default function CodeBrowserContent({
@@ -48,6 +51,8 @@ export default function CodeBrowserContent({
   repoUrl,
   filePath,
   fileData,
+  settings,
+  onSettingsChange,
 }: Props) {
   const [rawPreview, setRawPreview] = useState(false);
   const [markdownPreview, setMarkdownPreview] = useState(false);
@@ -55,7 +60,7 @@ export default function CodeBrowserContent({
     SyntheticEvent<HTMLImageElement>['currentTarget'] | null
   >(null);
 
-  const fileExtension = filePath.split('.').at(-1) ?? 'text';
+  const fileExtension = getLanguage(filePath);
   const isTooBig = Boolean(fileData?.size && fileData.size > 1024 * 1024 * 4);
   const isPreviewDisabled = PREVIEW_DISABLED_FILES.includes(fileExtension) || isTooBig;
   const isImageFile = IMAGE_FILES.includes(fileExtension);
@@ -89,15 +94,19 @@ export default function CodeBrowserContent({
     return (
       <>
         <CodeBrowserContentHeader filePath={filePath}>
-          <DisplayModeButton
-            isBrowserMaximized={isBrowserMaximized}
-            toggleMaximized={toggleMaximized}
-          />
+          <View style={tw`flex flex-row gap-3`}>
+            <DisplayModeButton
+              isBrowserMaximized={isBrowserMaximized}
+              toggleMaximized={toggleMaximized}
+            />
+            <CodeBrowserSettings settings={settings} onChange={onSettingsChange} />
+          </View>
         </CodeBrowserContentHeader>
         <View style={tw`flex flex-1 items-center justify-center`}>
           <ThreeDotsLoader />
         </View>
         <CodeBrowserContentFooter
+          isBrowserMaximized={isBrowserMaximized}
           rightSlot={
             fileData && (
               <Label style={tw`font-light text-secondary`}>
@@ -130,7 +139,7 @@ export default function CodeBrowserContent({
                 trigger={
                   <Pressable onPress={() => setMarkdownPreview(previewMode => !previewMode)}>
                     {markdownPreview ? (
-                      <FileIcon style={tw`size-5 text-palette-gray4 dark:text-pewter`} />
+                      <TextFileIcon style={tw`size-5 text-palette-gray4 dark:text-pewter`} />
                     ) : (
                       <MarkdownPreviewIcon style={tw`size-5 text-palette-gray4 dark:text-pewter`} />
                     )}
@@ -150,6 +159,7 @@ export default function CodeBrowserContent({
               isBrowserMaximized={isBrowserMaximized}
               toggleMaximized={toggleMaximized}
             />
+            <CodeBrowserSettings settings={settings} onChange={onSettingsChange} />
           </View>
         </CodeBrowserContentHeader>
         {markdownPreview ? (
@@ -164,12 +174,15 @@ export default function CodeBrowserContent({
         ) : (
           <CodeBrowserContentHighlighter
             code={data}
-            lang={filePath.split('.').at(-1) ?? 'text'}
+            lang={fileExtension}
             theme={(tw.prefixMatch('dark') ? rndDark : rndLight) as Theme}
+            wordWrap={settings.wordWrap}
+            showLineNumbers={settings.showLineNumbers}
           />
         )}
         {!markdownPreview && (
           <CodeBrowserContentFooter
+            isBrowserMaximized={isBrowserMaximized}
             leftSlot={
               <Label style={tw`font-light text-secondary`}>
                 <span style={tw`font-medium`}>{data.split('\n').length}</span>{' '}
@@ -210,6 +223,7 @@ export default function CodeBrowserContent({
             isBrowserMaximized={isBrowserMaximized}
             toggleMaximized={toggleMaximized}
           />
+          <CodeBrowserSettings settings={settings} onChange={onSettingsChange} />
         </View>
       </CodeBrowserContentHeader>
       <View style={tw`flex flex-1 items-center justify-center`}>
@@ -245,6 +259,7 @@ export default function CodeBrowserContent({
         )}
       </View>
       <CodeBrowserContentFooter
+        isBrowserMaximized={isBrowserMaximized}
         leftSlot={
           isImageFile && imageData ? (
             <Label style={tw`font-light text-secondary`}>

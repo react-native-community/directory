@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { View } from 'react-native';
 
-import { type CodeBrowserTreeDirectory, type CodeBrowserTreeFile } from '~/types';
+import { type CodeBrowserTreeDirectory } from '~/types';
 
 import CodeBrowserFileRow from './CodeBrowserFileRow';
 
@@ -12,6 +12,7 @@ type Props = {
   depth?: number;
   isNested?: boolean;
   isSearchActive?: boolean;
+  getFileRightSlot?: (filePath: string) => ReactNode;
 };
 
 export default function CodeBrowserFileTree({
@@ -21,6 +22,7 @@ export default function CodeBrowserFileTree({
   depth = 0,
   isNested = false,
   isSearchActive = false,
+  getFileRightSlot,
 }: Props) {
   const directories = Object.values(tree.directories).sort((a, b) => a.name.localeCompare(b.name));
   const files = tree.files.toSorted((a, b) => a.name.localeCompare(b.name));
@@ -35,6 +37,7 @@ export default function CodeBrowserFileTree({
           onSelectFile={onSelectFile}
           depth={depth}
           isSearchActive={isSearchActive}
+          getFileRightSlot={getFileRightSlot}
         />
       ))}
       {files.map(file => (
@@ -45,6 +48,7 @@ export default function CodeBrowserFileTree({
             onPress={() => onSelectFile(file.path)}
             isActive={file.path === activeFile}
             isNested={isNested}
+            rightSlot={getFileRightSlot?.(file.path)}
           />
           {file.nestedFiles && (
             <CodeBrowserFileTree
@@ -59,6 +63,7 @@ export default function CodeBrowserFileTree({
               depth={depth + 1}
               isNested
               isSearchActive={isSearchActive}
+              getFileRightSlot={getFileRightSlot}
             />
           )}
         </View>
@@ -73,6 +78,7 @@ type CodeBrowserDirectoryRowProps = {
   onSelectFile: (filePath: string) => void;
   depth: number;
   isSearchActive: boolean;
+  getFileRightSlot?: (filePath: string) => ReactNode;
 };
 
 function CodeBrowserDirectoryRow({
@@ -81,13 +87,12 @@ function CodeBrowserDirectoryRow({
   onSelectFile,
   depth,
   isSearchActive,
+  getFileRightSlot,
 }: CodeBrowserDirectoryRowProps) {
   const [userCollapsed, setUserCollapsed] = useState(false);
 
   const collapsedDirectory = getCollapsedDirectory(directory);
-  const shouldForceExpand =
-    isSearchActive || directoryContainsFile(collapsedDirectory.directory, activeFile);
-  const collapsed = userCollapsed && !shouldForceExpand;
+  const collapsed = userCollapsed && !isSearchActive;
 
   return (
     <View>
@@ -105,32 +110,10 @@ function CodeBrowserDirectoryRow({
           onSelectFile={onSelectFile}
           depth={depth + 1}
           isSearchActive={isSearchActive}
+          getFileRightSlot={getFileRightSlot}
         />
       )}
     </View>
-  );
-}
-
-function directoryContainsFile(
-  directory: CodeBrowserTreeDirectory,
-  activeFile: string | null
-): boolean {
-  if (!activeFile) {
-    return false;
-  }
-
-  return (
-    directory.files.some(file => fileContainsPath(file, activeFile)) ||
-    Object.values(directory.directories).some(childDirectory =>
-      directoryContainsFile(childDirectory, activeFile)
-    )
-  );
-}
-
-function fileContainsPath(file: CodeBrowserTreeFile, activeFile: string): boolean {
-  return (
-    file.path === activeFile ||
-    file.nestedFiles?.some(nestedFile => fileContainsPath(nestedFile, activeFile)) === true
   );
 }
 
