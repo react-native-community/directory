@@ -155,15 +155,15 @@ export function handleFilterLibraries({
     let isTopicMatch = false;
     let isSearchMatch = false;
 
-    if (bookmarks && bookmarkedIds && !bookmarkedIds.has(library.npmPkg)) {
+    if (bookmarks === 'true' && bookmarkedIds && !bookmarkedIds.has(library.npmPkg)) {
       return false;
     }
 
-    if (skipLibs && !library.dev) {
+    if (skipLibs === 'true' && !library.dev) {
       return false;
     }
 
-    if (skipTools && library.dev) {
+    if (skipTools === 'true' && library.dev) {
       return false;
     }
 
@@ -180,27 +180,27 @@ export function handleFilterLibraries({
       }
     }
 
-    if (hasExample && !library.examples?.length) {
+    if (hasExample === 'true' && !library.examples?.length) {
       return false;
     }
 
-    if (hasImage && !library.images?.length) {
+    if (hasImage === 'true' && !library.images?.length) {
       return false;
     }
 
-    if (hasTypes && !library.github.hasTypes) {
+    if (hasTypes === 'true' && !library.github.hasTypes) {
       return false;
     }
 
-    if (hasSwiftPM && !getSwiftPMSupport(library)) {
+    if (hasSwiftPM === 'true' && !getSwiftPMSupport(library)) {
       return false;
     }
 
-    if (hasNativeCode && !library.github.hasNativeCode) {
+    if (hasNativeCode === 'true' && !library.github.hasNativeCode) {
       return false;
     }
 
-    if (configPlugin && !(library.configPlugin ?? library.github.configPlugin)) {
+    if (configPlugin === 'true' && !(library.configPlugin ?? library.github.configPlugin)) {
       return false;
     }
 
@@ -247,11 +247,14 @@ export function handleFilterLibraries({
       return false;
     }
 
-    if (isPopular && !library.matchingScoreModifiers.includes('Popular')) {
+    if (isPopular === 'true' && !library.matchingScoreModifiers.includes('Popular')) {
       return false;
     }
 
-    if (wasRecentlyUpdated && !library.matchingScoreModifiers.includes('Recently updated')) {
+    if (
+      wasRecentlyUpdated === 'true' &&
+      !library.matchingScoreModifiers.includes('Recently updated')
+    ) {
       return false;
     }
 
@@ -264,9 +267,9 @@ export function handleFilterLibraries({
     }
 
     const activeModuleTypeFilters = [
-      expoModule && 'expo',
-      nitroModule && 'nitro',
-      turboModule && 'turbo',
+      expoModule === 'true' ? 'expo' : undefined,
+      nitroModule === 'true' ? 'nitro' : undefined,
+      turboModule === 'true' ? 'turbo' : undefined,
     ].filter(Boolean);
 
     if (activeModuleTypeFilters.length > 0) {

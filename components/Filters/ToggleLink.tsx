@@ -18,8 +18,9 @@ type Props = {
 
 export function ToggleLink({ query, filterParam, basePath = '/packages', allowFalse }: Props) {
   const [isHovered, setHovered] = useState(false);
-  const isSelected = !!query[filterParam.param];
-  const isFalsy = allowFalse && query[filterParam.param] === 'false';
+  const value = query[filterParam.param];
+  const isSelected = allowFalse ? !!value : value === 'true';
+  const isFalsy = allowFalse && value === 'false';
 
   return (
     <Link
