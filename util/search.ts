@@ -1,6 +1,7 @@
 import dependants from '~/assets/dependants.json';
 import { FILTER_COMPATIBILITY, FILTER_PLATFORMS } from '~/components/Filters/helpers';
 import { type DependantsDataType, type LibraryType, type Query, type QueryFilters } from '~/types';
+import { parseGitHubUrl } from '~/util/parseGitHubUrl';
 import { getSwiftPMSupport } from '~/util/swiftPMStatus';
 
 import { getNewArchSupportStatus, NewArchSupportStatus } from './newArchStatus';
@@ -113,6 +114,14 @@ function calculateMatchScore(
   } else {
     return matchScore > 0 ? matchScore + score / 2 : matchScore;
   }
+}
+
+function isOwnedBy({ githubUrl, github }: LibraryType, owner: string) {
+  const ownerName = owner.toLowerCase();
+  const { repoOwner } = parseGitHubUrl(githubUrl);
+  const libraryOwners = [repoOwner, github.fullName.split('/')[0]];
+
+  return libraryOwners.some(libraryOwner => libraryOwner.toLowerCase() === ownerName);
 }
 
 export function handleFilterLibraries({
@@ -280,7 +289,7 @@ export function handleFilterLibraries({
       return false;
     }
 
-    if (owner && !library.githubUrl.startsWith(`https://github.com/${owner}`)) {
+    if (owner && !isOwnedBy(library, owner)) {
       return false;
     }
 
