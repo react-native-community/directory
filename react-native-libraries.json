@@ -3272,15 +3272,6 @@
     "fireos": true
   },
   {
-    "githubUrl": "https://github.com/expo/expo/tree/main/packages/expo-video-thumbnails",
-    "examples": ["https://docs.expo.dev/versions/latest/sdk/video-thumbnails/#usage"],
-    "ios": true,
-    "android": true,
-    "tvos": true,
-    "expoGo": true,
-    "newArchitecture": true
-  },
-  {
     "githubUrl": "https://github.com/expo/expo/tree/main/packages/expo-web-browser",
     "examples": ["https://docs.expo.dev/versions/latest/sdk/webbrowser/#usage"],
     "ios": true,
@@ -8456,7 +8447,7 @@
     "ios": true
   },
   {
-    "githubUrl": "https://github.com/Doko-Demo-Doa/react-native-shake",
+    "githubUrl": "https://github.com/Doko-Demo-Doa/react-native-shake/tree/main/packages/react-native-shake",
     "ios": true,
     "android": true
   },
@@ -11605,14 +11596,6 @@
     "configPlugin": true
   },
   {
-    "githubUrl": "https://github.com/rn-elementary/react-native-loader-collection",
-    "images": [
-      "https://raw.githubusercontent.com/rn-elementary/react-native-loader-collection/main/demo/player_GJBbstqXvs.gif"
-    ],
-    "ios": true,
-    "android": true
-  },
-  {
     "githubUrl": "https://github.com/rn-elementary/menu",
     "npmPkg": "@rn-elementary/menu",
     "ios": true,
@@ -12052,7 +12035,7 @@
     "newArchitecture": true
   },
   {
-    "githubUrl": "https://github.com/duguyihou/react-native-turbo-image",
+    "githubUrl": "https://github.com/duguyihou/react-native-turbo-image/tree/main/packages/react-native-turbo-image",
     "images": [
       "https://github.com/duguyihou/react-native-turbo-image/blob/main/example/assets/ios.gif"
     ],
@@ -23454,9 +23437,9 @@
     "newArchitecture": true
   },
   {
-    "githubUrl": "https://github.com/Doko-Demo-Doa/react-native-pdf-editor",
+    "githubUrl": "https://github.com/Doko-Demo-Doa/nitro-pdf-editor/tree/main/packages/react-native-pdf-editor",
     "npmPkg": "@doko/react-native-pdf-editor",
-    "examples": ["https://github.com/Doko-Demo-Doa/react-native-pdf-editor/tree/HEAD/example"],
+    "examples": ["https://github.com/Doko-Demo-Doa/nitro-pdf-editor/tree/main/apps/example-rn"],
     "ios": true,
     "android": true
   },
