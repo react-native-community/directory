@@ -26004,5 +26004,17 @@
     ],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/movekit-dev/muscle-map",
+    "npmPkg": "@movekit-dev/muscle-map",
+    "images": [
+      "https://raw.githubusercontent.com/movekit-dev/muscle-map/main/assets/muscle-map-preview.png"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true,
+    "newArchitecture": true
   }
 ]
