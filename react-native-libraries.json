@@ -25995,5 +25995,14 @@
     ],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/aselsherif/react-native-cardlens/tree/main/packages/react-native-cardlens",
+    "examples": ["https://github.com/aselsherif/react-native-cardlens/tree/main/apps/example"],
+    "images": [
+      "https://raw.githubusercontent.com/aselsherif/react-native-cardlens/main/docs/assets/demo.gif"
+    ],
+    "ios": true,
+    "android": true
   }
 ]
