@@ -26023,5 +26023,21 @@
     "web": true,
     "expoGo": true,
     "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/farisbasha/react-native-push-doctor/tree/main/packages/react-native-push-doctor",
+    "examples": ["https://github.com/farisbasha/react-native-push-doctor/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/farisbasha/react-native-push-doctor/main/design/screens/android-light-problems.png"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/farisbasha/react-native-bg-timer-plus",
+    "examples": ["https://github.com/farisbasha/react-native-bg-timer-plus/tree/main/example"],
+    "ios": true,
+    "android": true
   }
 ]
