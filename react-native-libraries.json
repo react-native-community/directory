@@ -26004,5 +26004,10 @@
     ],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/keeplay20/deep-link-doctor/tree/main/packages/deep-link-doctor",
+    "npmPkg": "deeplink-doctor-cli",
+    "dev": true
   }
 ]
