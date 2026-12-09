@@ -26039,5 +26039,14 @@
     "examples": ["https://github.com/farisbasha/react-native-bg-timer-plus/tree/main/example"],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/Xget7/splatkit/tree/main/packages/react-native-splatkit",
+    "npmPkg": "@splatkit/react-native",
+    "examples": ["https://github.com/Xget7/splatkit/tree/main/apps/react-native"],
+    "images": ["https://raw.githubusercontent.com/Xget7/splatkit/main/docs/media/example-walk.gif"],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
