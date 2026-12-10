@@ -67,7 +67,7 @@ export default function PackageVersionsScene({
   return (
     <>
       <PageMeta
-        title={library.npmPkg}
+        title={`${library.npmPkg} • Versions`}
         description={`See ${library.npmPkg} package published versions information and metadata`}
         path="package"
       />

@@ -1,0 +1,128 @@
+diff --git a/lib/commonjs/lib/resolveAssetUri.web.js b/lib/commonjs/lib/resolveAssetUri.web.js
+index f08af5874b65181bc8a467e8f24a629f43854684..497dfbd4bb079e7521dcb60484e767ad958d5bf3 100644
+--- a/lib/commonjs/lib/resolveAssetUri.web.js
++++ b/lib/commonjs/lib/resolveAssetUri.web.js
+@@ -7,23 +7,7 @@ exports.resolveAssetUri = resolveAssetUri;
+ var _reactNative = _interopRequireWildcard(require("react-native"));
+ var ReactNative = _reactNative;
+ function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+-function getAssetByID(assetId) {
+-  // react-native-web 0.21.4+ exports the registry.
+-  // Use a namespace import: older versions do not have this export, and a
+-  // named import fails the build there.
+-  const publicAssetRegistry = ReactNative.AssetRegistry;
+-  if (publicAssetRegistry != null) {
+-    return publicAssetRegistry.getAssetByID(assetId);
+-  }
+-  // Older react-native-web: fallback to @react-native/assets-registry, as before.
+-  let registry;
+-  try {
+-    registry = require('@react-native/assets-registry/registry');
+-  } catch {
+-    // Not available in this bundle.
+-  }
+-  return registry?.getAssetByID(assetId);
+-}
++
+ const svgDataUriPattern = /^(data:image\/svg\+xml;utf8,)(.*)/;
+
+ // Based on that function: https://github.com/necolas/react-native-web/blob/54c14d64dabd175e8055e1dc92e9196c821f9b7d/packages/react-native-web/src/exports/Image/index.js#L118-L156
+@@ -31,7 +15,7 @@ function resolveAssetUri(source) {
+   let src = {};
+   if (typeof source === 'number') {
+     // get the URI from the packager
+-    const asset = getAssetByID(source);
++    const asset = _reactNative.AssetRegistry.getAssetByID(source);
+     if (asset == null) {
+       throw new Error(`Image: asset with ID "${source}" could not be found. Please check the image source or packager.`);
+     }
+diff --git a/lib/module/lib/resolveAssetUri.web.js b/lib/module/lib/resolveAssetUri.web.js
+index 99eeda681c1b90a5b491f5b7f67d641903947913..b2e09c9786d7f5504352b95f767856499fa949ba 100644
+--- a/lib/module/lib/resolveAssetUri.web.js
++++ b/lib/module/lib/resolveAssetUri.web.js
+@@ -1,22 +1,5 @@
+-import * as ReactNative from 'react-native';
+-import { PixelRatio } from 'react-native';
+-function getAssetByID(assetId) {
+-  // react-native-web 0.21.4+ exports the registry.
+-  // Use a namespace import: older versions do not have this export, and a
+-  // named import fails the build there.
+-  const publicAssetRegistry = ReactNative.AssetRegistry;
+-  if (publicAssetRegistry != null) {
+-    return publicAssetRegistry.getAssetByID(assetId);
+-  }
+-  // Older react-native-web: fallback to @react-native/assets-registry, as before.
+-  let registry;
+-  try {
+-    registry = require('@react-native/assets-registry/registry');
+-  } catch {
+-    // Not available in this bundle.
+-  }
+-  return registry?.getAssetByID(assetId);
+-}
++import { PixelRatio, AssetRegistry } from 'react-native';
++
+ const svgDataUriPattern = /^(data:image\/svg\+xml;utf8,)(.*)/;
+
+ // Based on that function: https://github.com/necolas/react-native-web/blob/54c14d64dabd175e8055e1dc92e9196c821f9b7d/packages/react-native-web/src/exports/Image/index.js#L118-L156
+@@ -24,7 +7,7 @@ export function resolveAssetUri(source) {
+   let src = {};
+   if (typeof source === 'number') {
+     // get the URI from the packager
+-    const asset = getAssetByID(source);
++    const asset = AssetRegistry.getAssetByID(source);
+     if (asset == null) {
+       throw new Error(`Image: asset with ID "${source}" could not be found. Please check the image source or packager.`);
+     }
+diff --git a/src/lib/resolveAssetUri.web.ts b/src/lib/resolveAssetUri.web.ts
+index aa6761cb6cf17734a750140bcb7a6852824437c8..5b29b73e01ab90117eccfc800f399309c4c6e16b 100644
+--- a/src/lib/resolveAssetUri.web.ts
++++ b/src/lib/resolveAssetUri.web.ts
+@@ -2,6 +2,7 @@ import * as ReactNative from 'react-native';
+ import {
+   ImageResolvedAssetSource,
+   PixelRatio,
++  AssetRegistry,
+   type ImageProps as RNImageProps,
+ } from 'react-native';
+
+@@ -17,30 +18,6 @@ export type PackagerAsset = {
+   type: string;
+ };
+
+-type AssetRegistry = {
+-  getAssetByID(assetId: number): PackagerAsset | undefined;
+-};
+-
+-function getAssetByID(assetId: number): PackagerAsset | undefined {
+-  // react-native-web 0.21.4+ exports the registry.
+-  // Use a namespace import: older versions do not have this export, and a
+-  // named import fails the build there.
+-  const publicAssetRegistry = (
+-    ReactNative as unknown as { AssetRegistry?: AssetRegistry }
+-  ).AssetRegistry;
+-  if (publicAssetRegistry != null) {
+-    return publicAssetRegistry.getAssetByID(assetId);
+-  }
+-  // Older react-native-web: fallback to @react-native/assets-registry, as before.
+-  let registry: AssetRegistry | undefined;
+-  try {
+-    registry = require('@react-native/assets-registry/registry');
+-  } catch {
+-    // Not available in this bundle.
+-  }
+-  return registry?.getAssetByID(assetId);
+-}
+-
+ const svgDataUriPattern = /^(data:image\/svg\+xml;utf8,)(.*)/;
+
+ // Based on that function: https://github.com/necolas/react-native-web/blob/54c14d64dabd175e8055e1dc92e9196c821f9b7d/packages/react-native-web/src/exports/Image/index.js#L118-L156
+@@ -52,7 +29,7 @@ export function resolveAssetUri(
+   } = {};
+   if (typeof source === 'number') {
+     // get the URI from the packager
+-    const asset = getAssetByID(source);
++    const asset = AssetRegistry.getAssetByID(source);
+     if (asset == null) {
+       throw new Error(
+         `Image: asset with ID "${source}" could not be found. Please check the image source or packager.`
