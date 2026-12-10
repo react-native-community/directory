@@ -26048,5 +26048,17 @@
     "ios": true,
     "android": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/farisbasha/expo-dynamic-app-icon",
+    "npmPkg": "@howincodes/expo-dynamic-app-icon",
+    "examples": ["https://github.com/farisbasha/expo-dynamic-app-icon/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/farisbasha/expo-dynamic-app-icon/main/.github/assets/screens/picker-light.png"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "newArchitecture": true
   }
 ]
