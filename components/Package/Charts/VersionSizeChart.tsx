@@ -162,9 +162,9 @@ export default function VersionSizeChart({ registryData }: Props) {
 
             return (
               <ChartTooltip>
-                <span style={tw`text-[14px] font-medium tabular-nums`}>{data.label}</span>
+                <span style={tw`mb-0.5 text-[14px] font-medium tabular-nums`}>{data.label}</span>
                 <span>{formatBytes(data.size)} package size</span>
-                <span style={tw`text-palette-gray3 dark:text-secondary`}>
+                <span style={tw`mt-0.5 text-[11px] text-palette-gray3 dark:text-secondary`}>
                   Published {new Date(data.publishedAt).toLocaleDateString('en-US')}
                 </span>
               </ChartTooltip>

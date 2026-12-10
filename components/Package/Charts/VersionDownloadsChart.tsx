@@ -2,6 +2,7 @@ import { LinearGradient } from '@visx/gradient';
 import { useParentSize } from '@visx/responsive';
 import { Axis, BarSeries, Grid, Tooltip, XYChart } from '@visx/xychart';
 import { keyBy } from 'es-toolkit/array';
+import { sumBy } from 'es-toolkit/math';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -62,6 +63,7 @@ export default function VersionDownloadsChart({ npmDownloads, registryData }: Pr
   const seriesByLabel = keyBy(series, item => item.label);
   const leftMargin = getChartLeftMargin(series);
   const downloadsPercentage = getLatestVersionDownloadsPercentage(baseSeries, registryData, mode);
+  const totalDownloads = sumBy(baseSeries, item => item.downloads);
 
   if (!series.length) {
     return (
@@ -234,7 +236,7 @@ export default function VersionDownloadsChart({ npmDownloads, registryData }: Pr
 
             return (
               <ChartTooltip>
-                <span style={tw`text-[14px] font-medium tabular-nums`}>
+                <span style={tw`mb-0.5 text-[14px] font-medium tabular-nums`}>
                   {data.label}
                   {data.distTags?.length && (
                     <span style={tw`text-palette-gray3 dark:text-secondary`}>
@@ -242,15 +244,27 @@ export default function VersionDownloadsChart({ npmDownloads, registryData }: Pr
                     </span>
                   )}
                 </span>
-                <span>{data.downloads.toLocaleString()} downloads last week</span>
+                <span>
+                  <strong>{data.downloads.toLocaleString()}</strong> downloads last week
+                </span>
+                <span>
+                  <strong>{((data.downloads / totalDownloads) * 100).toFixed(2)}%</strong> of total
+                  downloads
+                </span>
                 {isAggregatedKind(data.kind) && data.versionCount && (
-                  <span>{`${data.versionCount} ${pluralize('version', data.versionCount)} included`}</span>
+                  <span>
+                    <strong>{`${data.versionCount}`}</strong>{' '}
+                    {pluralize('version', data.versionCount)} included
+                  </span>
                 )}
                 {data.kind === 'other' && data.versionCount && (
-                  <span>{`${data.versionCount} ${pluralize('version', data.versionCount)} aggregated`}</span>
+                  <span>
+                    <strong>{`${data.versionCount}`}</strong>{' '}
+                    {pluralize('version', data.versionCount)} aggregated
+                  </span>
                 )}
                 {data.publishedAt && data.kind !== 'other' && (
-                  <span style={tw`text-palette-gray3 dark:text-secondary`}>
+                  <span style={tw`mt-0.5 text-[11px] text-palette-gray3 dark:text-secondary`}>
                     {isAggregatedKind(data.kind) ? 'Latest publish' : 'Published'}{' '}
                     {new Date(data.publishedAt).toLocaleDateString('en-US')}
                   </span>
