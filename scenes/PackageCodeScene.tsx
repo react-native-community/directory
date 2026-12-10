@@ -294,7 +294,7 @@ export default function PackageCodeScene({ apiData, packageName }: PackageCodePa
   return (
     <>
       <PageMeta
-        title={library.npmPkg}
+        title={`${library.npmPkg} • Code`}
         description="See package directory score details"
         path="package"
       />

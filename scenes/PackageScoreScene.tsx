@@ -24,7 +24,7 @@ export default function PackageScoreScene({ apiData, packageName }: PackageScore
   return (
     <>
       <PageMeta
-        title={library.npmPkg}
+        title={`${library.npmPkg} • Score`}
         description="See package directory score details"
         path="package"
       />
