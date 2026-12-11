@@ -13,7 +13,6 @@ type Props = {
   query: Query;
   filterParam: FilterParamsType;
   basePath?: string;
-  allowFalse?: boolean;
 };
 
 export function ToggleLink({ query, filterParam, basePath = '/packages' }: Props) {
@@ -22,12 +21,13 @@ export function ToggleLink({ query, filterParam, basePath = '/packages' }: Props
   const value = query[filterParam.param];
   const isSelected = !!value;
   const isFalsy = value === 'false';
+  const nextValue = isFalsy ? undefined : isSelected ? 'false' : 'true';
 
   return (
     <Link
       href={urlWithQuery(basePath, {
         ...query,
-        [filterParam.param]: !isSelected,
+        [filterParam.param]: nextValue,
         offset: null,
       })}
       style={tw`my-1 mr-4 no-underline`}>

@@ -23,7 +23,7 @@ export default function ErrorScene({ statusCode, reason }: Props) {
       <View style={tw`mb-18 mt-12 flex w-full flex-1 items-center justify-center px-6`}>
         <Image
           style={tw`mb-6 mt-12 size-[64px]`}
-          source={require('~/assets/notfound.png')}
+          source={require('~/assets/logo.png')}
           alt="Error"
         />
         <H3>Uh oh, something went wrong ({statusCode})</H3>
