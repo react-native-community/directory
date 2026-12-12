@@ -26062,6 +26062,14 @@
     "newArchitecture": true
   },
   {
+    "githubUrl": "https://github.com/Churtech/react-native-flight-recorder",
+    "npmPkg": "react-native-flight-recorder",
+    "examples": ["https://github.com/Churtech/react-native-flight-recorder/tree/main/example"],
+    "ios": true,
+    "android": true,
+    "expoGo": true
+  },
+  {
     "githubUrl": "https://github.com/wiroai/ReactNative-QuickStart/tree/main/packages/wiro-react-native",
     "npmPkg": "@wiro-ai/wiro-react-native",
     "examples": ["https://github.com/wiroai/ReactNative-QuickStart/tree/main/apps/example"],
