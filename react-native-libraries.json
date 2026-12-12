@@ -1288,6 +1288,11 @@
   },
   {
     "githubUrl": "https://github.com/crazycodeboy/react-native-easy-toast",
+    "examples": ["https://github.com/crazycodeboy/react-native-easy-toast/tree/master/examples"],
+    "images": [
+      "https://raw.githubusercontent.com/crazycodeboy/react-native-easy-toast/master/examples/Screenshots/expo-modal.png",
+      "https://raw.githubusercontent.com/crazycodeboy/react-native-easy-toast/master/examples/Screenshots/expo-positions.png"
+    ],
     "ios": true,
     "android": true,
     "expoGo": true,
