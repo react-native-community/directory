@@ -26068,7 +26068,6 @@
   },
   {
     "githubUrl": "https://github.com/Churtech/react-native-flight-recorder",
-    "npmPkg": "react-native-flight-recorder",
     "examples": ["https://github.com/Churtech/react-native-flight-recorder/tree/main/example"],
     "ios": true,
     "android": true,
@@ -26081,5 +26080,16 @@
     "ios": true,
     "android": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/prateekchachra/react-native-audio-effects",
+    "examples": ["https://github.com/prateekchachra/react-native-audio-effects/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/prateekchachra/react-native-audio-effects/main/assets/scope-chord-1.png"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only",
+    "swiftPM": true
   }
 ]
