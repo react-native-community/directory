@@ -26091,5 +26091,13 @@
     "android": true,
     "newArchitecture": "new-arch-only",
     "swiftPM": true
+  },
+  {
+    "githubUrl": "https://github.com/MaxMB15/Quietmark/tree/main/packages/react-native",
+    "npmPkg": "@quietmark/react-native",
+    "examples": ["https://github.com/MaxMB15/Quietmark/tree/main/packages/react-native/example"],
+    "ios": true,
+    "android": true,
+    "newArchitecture": true
   }
 ]
