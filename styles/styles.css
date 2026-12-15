@@ -916,3 +916,26 @@ select {
 h2[id$='-score'] {
   scroll-margin-top: 12px;
 }
+
+/* ACTIVITY CHART */
+
+.CommitActivityLoadingCell {
+  animation: commit-activity-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes commit-activity-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .CommitActivityLoadingCell {
+    animation: none;
+  }
+}

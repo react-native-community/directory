@@ -22,17 +22,7 @@ const WEEKDAYS = [
   { day: 'Saturday', label: '' },
 ];
 
-const CELL_SIZE = 12;
-const CELL_GAP = 0.5;
-const CELL_ROW_GAP = 2;
-const CELL_STYLE = {
-  aspectRatio: 1,
-  borderRadius: 2,
-  display: 'flex',
-  flexShrink: 0,
-  maxWidth: CELL_SIZE,
-  width: '100%',
-} as const;
+const CELL_STYLE = tw`flex aspect-square w-full max-w-3 flex-shrink-0 rounded-[2px]`;
 
 const ACTIVITY_COLORS = {
   light: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
@@ -51,7 +41,7 @@ function RepositoryCommitActivityChartComponent({ days, isLoading }: ChartProps)
 
   return (
     <View style={tw`mx-auto mt-1 w-full flex-row items-start gap-1`}>
-      <View style={{ width: 25, paddingTop: 16, gap: CELL_ROW_GAP }}>
+      <View style={tw`w-[25px] gap-0.5 pt-4`}>
         {WEEKDAYS.map(({ day, label }) => (
           <Label
             key={day}
@@ -60,10 +50,10 @@ function RepositoryCommitActivityChartComponent({ days, isLoading }: ChartProps)
           </Label>
         ))}
       </View>
-      <View style={{ flex: 1, minWidth: 0 }}>
-        <View style={{ flexDirection: 'row', height: 12, marginBottom: CELL_GAP }}>
+      <View style={tw`min-w-0 flex-1`}>
+        <View style={tw`mb-[0.5px] h-3 flex-row`}>
           {weeks.map(week => (
-            <View key={week.startDate} style={{ flex: 1, minWidth: 0, position: 'relative' }}>
+            <View key={week.startDate} style={tw`relative min-w-0 flex-1`}>
               {!isLoading && week.month ? (
                 <Label
                   style={tw`absolute -top-0.5 left-0 text-[10px] leading-[12px] text-palette-gray4 dark:text-tertiary`}>
@@ -73,19 +63,19 @@ function RepositoryCommitActivityChartComponent({ days, isLoading }: ChartProps)
             </View>
           ))}
         </View>
-        <View style={{ flexDirection: 'row', gap: CELL_GAP }}>
+        <View style={tw`flex-row gap-[0.5px]`}>
           {weeks.map(week => (
-            <View
-              key={week.startDate}
-              style={{ flex: 1, minWidth: 0, flexDirection: 'column', gap: CELL_ROW_GAP }}>
+            <View key={week.startDate} style={tw`min-w-0 flex-1 flex-col gap-0.5`}>
               {isLoading
                 ? Array.from({ length: 7 }, (_, index) => (
-                    <View
+                    <span
                       key={index}
+                      aria-hidden="true"
+                      className="CommitActivityLoadingCell"
                       style={{
-                        backgroundColor: tw.prefixMatch('dark') ? '#2a2e36' : '#f3f3f3',
-                        opacity: 0.5,
+                        ...tw`opacity-50`,
                         ...CELL_STYLE,
+                        backgroundColor: colors[0],
                       }}
                     />
                   ))
@@ -104,6 +94,17 @@ function RepositoryCommitActivityChartComponent({ days, isLoading }: ChartProps)
                       }
                     );
 
+                    if (day.count === 0) {
+                      return (
+                        <span
+                          key={day.date}
+                          role="img"
+                          aria-label={`No contributions on ${dateLabel}`}
+                          style={{ ...CELL_STYLE, backgroundColor: colors[intensity] }}
+                        />
+                      );
+                    }
+
                     return (
                       <Tooltip
                         key={day.date}
@@ -116,10 +117,7 @@ function RepositoryCommitActivityChartComponent({ days, isLoading }: ChartProps)
                                 ? `No contributions on ${dateLabel}`
                                 : `${day.count} ${pluralize('commit', day.count)} on ${dateLabel}`
                             }
-                            style={{
-                              backgroundColor: colors[intensity],
-                              ...CELL_STYLE,
-                            }}
+                            style={{ ...CELL_STYLE, backgroundColor: colors[intensity] }}
                           />
                         }>
                         {day.count === 0 ? (
