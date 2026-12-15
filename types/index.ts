@@ -489,3 +489,9 @@ export type ActivityResponse = {
   days: ActivityDay[];
   total: number;
 };
+
+export type ActivityWeek = {
+  days: ActivityDay[];
+  month?: string;
+  startDate: string;
+};
