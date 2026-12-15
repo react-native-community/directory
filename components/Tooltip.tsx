@@ -1,5 +1,11 @@
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
-import { type PropsWithChildren, type ReactNode, type TransitionEvent, useState } from 'react';
+import {
+  type PropsWithChildren,
+  type ReactNode,
+  type TransitionEvent,
+  useEffect,
+  useState,
+} from 'react';
 
 type TooltipProps = PropsWithChildren<{
   trigger: ReactNode;
@@ -17,6 +23,19 @@ export function Tooltip({
 }: TooltipProps) {
   const [open, setOpen] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
+
+  useEffect(() => {
+    if (!isExiting) {
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setIsExiting(false);
+      setOpen(false);
+    }, 250);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [isExiting]);
 
   function handleOpenChange(nextOpen: boolean) {
     if (nextOpen) {
