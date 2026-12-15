@@ -479,3 +479,13 @@ export type ChangedFile = {
   toFile?: UnpkgMeta['files'][number];
   status: 'added' | 'removed' | 'modified';
 };
+
+export type ActivityDay = {
+  date: string;
+  count: number;
+};
+
+export type ActivityResponse = {
+  days: ActivityDay[];
+  total: number;
+};
