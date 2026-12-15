@@ -11,6 +11,7 @@ This document describes the server-side JSON API exposed by the React Native Dir
 - [`GET /api/library`](#get-apilibrary) - lookup one or more libraries by npm package name (optionally `check` existence only)
 - [`GET /api/library/dependants`](#get-apilibrarydependants) - list directory packages that depend on an npm package
 - [`GET /api/proxy/github-funding`](#get-apiproxygithub-funding) - proxy to https://api.github.com/graphql API with baked query for fetching funding data
+- [`GET /api/proxy/github-commit-activity`](#get-apiproxygithub-commit-activity) - daily commit activity for a repository's default branch
 - [`GET /api/proxy/npm-stat`](#get-apiproxynpm-stat) - proxy to https://npm-stat.com download counts API
 - [`GET /api/proxy/unpkg`](#get-apiproxyunpkg) - proxy to https://unpkg.com/ API with redirect handling on server-side
 
@@ -492,6 +493,38 @@ Proxy to api.github.com/graphql to fetch project funding data. This endpoint use
         "url": "https://buymeacoffee.com/lodev09"
       }
     ]
+  }
+  ```
+
+---
+
+## GET /api/proxy/github-commit-activity
+
+Return daily commit counts for the repository's default branch over the past year. GitHub GraphQL does not provide a repository-wide contribution calendar; this endpoint uses `Repository.defaultBranchRef.target` and `Commit.history(since, until).totalCount` to count commits for each day. For monorepo packages, pass the package directory as `path` to count only commits touching files under that directory.
+
+- Method: GET
+- Path: `/api/proxy/github-commit-activity`
+- Query parameters:
+  - `owner` - GitHub repository owner (required).
+  - `name` - GitHub repository name (required).
+  - `path` - package directory within a monorepo (optional).
+
+### Example
+
+- GET `/api/proxy/github-commit-activity?owner=facebook&name=react`
+- GET `/api/proxy/github-commit-activity?owner=react-navigation&name=react-navigation&path=packages%2Fnative`
+
+  The response includes one entry for every day in the chart window; this example is shortened.
+
+  Response:
+
+  ```json
+  {
+    "days": [
+      { "date": "2025-12-15", "count": 2 },
+      { "date": "2025-12-16", "count": 0 }
+    ],
+    "total": 2
   }
   ```
 
