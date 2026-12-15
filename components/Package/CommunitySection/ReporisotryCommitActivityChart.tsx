@@ -120,10 +120,11 @@ function RepositoryCommitActivityChartComponent({ days, isLoading }: ChartProps)
                               style={{ ...CELL_STYLE, backgroundColor: colors[intensity] }}
                             />
                           }>
-                          <Label style={tw`flex font-light`}>
+                          <Label style={tw`flex font-light text-white`}>
                             {day.count} {pluralize('commit', day.count)}
                           </Label>
-                          <Label style={tw`mt-0.5 flex text-[11px] font-light text-secondary`}>
+                          <Label
+                            style={tw`mt-0.5 flex text-[11px] font-light text-palette-gray3 dark:text-secondary`}>
                             {dateLabel}
                           </Label>
                         </Tooltip>
