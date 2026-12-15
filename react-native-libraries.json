@@ -26097,5 +26097,16 @@
     "examples": ["https://github.com/devsilk-software/react-native-ble-bonded/tree/master/example"],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/nguyenvanphituoc/react-native-cache-video",
+    "examples": [
+      "https://github.com/nguyenvanphituoc/react-native-cache-video/tree/HEAD/example",
+      "https://github.com/nguyenvanphituoc/react-native-cache-video/tree/HEAD/example-expo"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only",
+    "configPlugin": true
   }
 ]
