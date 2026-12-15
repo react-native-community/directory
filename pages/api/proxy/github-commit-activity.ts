@@ -78,11 +78,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return;
   }
 
-  if (!process.env.GITHUB_TOKEN) {
-    res.status(503).json({ error: 'GitHub API access is not configured.' });
-    return;
-  }
-
   const dates = getActivityDates();
   const dateBatches: string[][] = [];
   for (let index = 0; index < dates.length; index += ACTIVITY_QUERY_BATCH_SIZE) {
@@ -95,7 +90,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+          Authorization: `Bearer ${process.env.CLIENT_GITHUB_TOKEN}`,
         },
         body: JSON.stringify({
           query: createCommitActivityQuery(batchDates),
