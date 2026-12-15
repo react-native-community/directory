@@ -12,13 +12,15 @@ import { RepositoryCommitActivityChart } from './ReporisotryCommitActivityChart'
 
 type Props = {
   fullName: string;
+  path?: string;
 };
 
-export default function RepositoryCommitActivity({ fullName }: Props) {
+export default function RepositoryCommitActivity({ fullName, path }: Props) {
   const { isSmallScreen } = useLayout();
   const [owner, name] = fullName.split('/');
+  const pathQuery = path ? `&path=${encodeURIComponent(path)}` : '';
   const { data, error, isLoading } = useSWR<ActivityResponse>(
-    `/api/proxy/github-commit-activity?owner=${encodeURIComponent(owner)}&name=${encodeURIComponent(name)}`,
+    `/api/proxy/github-commit-activity?owner=${encodeURIComponent(owner)}&name=${encodeURIComponent(name)}${pathQuery}`,
     async (url: string) => {
       const response = await fetch(url);
       if (!response.ok) {

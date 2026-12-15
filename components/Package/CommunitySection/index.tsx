@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { H6Section } from '~/common/styleguide';
 import { type LibraryType, type NpmUser } from '~/types';
+import { parseGitHubUrl } from '~/util/parseGitHubUrl';
 import tw from '~/util/tailwind';
 
 import EntityCounter from '../EntityCounter';
@@ -22,11 +23,16 @@ type Props = {
 };
 
 export default function CommunitySection({ library, author, maintainers, compact = false }: Props) {
+  const { packagePath } = parseGitHubUrl(library.githubUrl);
+
   return (
     <>
       <DependantsSection library={library} />
       <MorePackagesSection library={library} />
-      <RepositoryCommitActivity fullName={library.github.fullName} />
+      <RepositoryCommitActivity
+        fullName={library.github.fullName}
+        path={packagePath === '.' ? undefined : packagePath}
+      />
       <FundingSection fullName={library.github.fullName} />
       {!!author && (
         <>

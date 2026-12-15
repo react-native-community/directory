@@ -500,17 +500,19 @@ Proxy to api.github.com/graphql to fetch project funding data. This endpoint use
 
 ## GET /api/proxy/github-commit-activity
 
-Return daily commit counts for the repository's default branch over the past year. GitHub GraphQL does not provide a repository-wide contribution calendar; this endpoint uses `Repository.defaultBranchRef.target` and `Commit.history(since, until).totalCount` to count commits for each day.
+Return daily commit counts for the repository's default branch over the past year. GitHub GraphQL does not provide a repository-wide contribution calendar; this endpoint uses `Repository.defaultBranchRef.target` and `Commit.history(since, until).totalCount` to count commits for each day. For monorepo packages, pass the package directory as `path` to count only commits touching files under that directory.
 
 - Method: GET
 - Path: `/api/proxy/github-commit-activity`
 - Query parameters:
   - `owner` - GitHub repository owner (required).
   - `name` - GitHub repository name (required).
+  - `path` - package directory within a monorepo (optional).
 
 ### Example
 
 - GET `/api/proxy/github-commit-activity?owner=facebook&name=react`
+- GET `/api/proxy/github-commit-activity?owner=react-navigation&name=react-navigation&path=packages%2Fnative`
 
   The response includes one entry for every day in the chart window; this example is shortened.
 
