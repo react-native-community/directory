@@ -26116,5 +26116,13 @@
     "ios": true,
     "android": true,
     "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/agent44-ai/agent44-react-native",
+    "npmPkg": "@agent44/react-native",
+    "examples": ["https://github.com/agent44-ai/agent44-react-native/tree/main/example"],
+    "ios": true,
+    "android": true,
+    "expoGo": true
   }
 ]
