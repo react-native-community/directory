@@ -17,6 +17,25 @@ export const MARKDOWN_TABS = Object.keys(MARKDOWN_TAB_FILE_NAMES) as Array<
   keyof typeof MARKDOWN_TAB_FILE_NAMES
 >;
 
+const FILE_NAME_RE = /^(?:[\w.-]+[\\/])*[\w.-]+\.[\w.-]+$/;
+const COMMENT_RE = /^\s*(?:\/\/|#|<!--|\/\*)\s*(?:filename\s*:\s*)?(.+?)\s*(?:\*\/|-->)?\s*$/i;
+
+export function extractCodeBlockFilename(code: string) {
+  const firstLineEnd = code.indexOf('\n');
+  const firstLine = (firstLineEnd === -1 ? code : code.slice(0, firstLineEnd)).replace(/\r$/, '');
+  const comment = firstLine.match(COMMENT_RE);
+  const filename = comment?.[1];
+
+  if (!filename || /^(?:https?:)?\/\//i.test(filename) || !FILE_NAME_RE.test(filename)) {
+    return { filename: undefined, code };
+  }
+
+  return {
+    filename,
+    code: firstLineEnd === -1 ? '' : code.slice(firstLineEnd + 1),
+  };
+}
+
 export function isValidMarkdownTab(
   value?: string | string[],
   availableTabs: readonly MarkdownTabsType[] = MARKDOWN_TABS
