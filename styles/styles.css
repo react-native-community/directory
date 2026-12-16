@@ -577,6 +577,14 @@ select {
     }
   }
 
+  .readme-code-block.with-header {
+    pre.shiki {
+      margin-top: 0;
+      border-top: 1px solid var(--table-border);
+      border-radius: 0 0 6px 6px;
+    }
+  }
+
   picture {
     display: contents;
   }

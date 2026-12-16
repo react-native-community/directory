@@ -129,7 +129,7 @@ export default function MarkdownRenderer({ data, repoUrl, linkableHeaders = true
               </View>
             );
           },
-          img: ({ src, alt, width, height }: ComponentType<'img'>) => {
+          img: ({ src, alt, width, height, style }: ComponentType<'img'>) => {
             if (!src || typeof src !== 'string') {
               return null;
             }
@@ -153,6 +153,7 @@ export default function MarkdownRenderer({ data, repoUrl, linkableHeaders = true
                 width={width}
                 height="auto"
                 style={{
+                  ...style,
                   ...(baseURL.endsWith('#gh-dark-mode-only')
                     ? isDark
                       ? tw`inline`
