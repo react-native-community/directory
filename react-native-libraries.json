@@ -26129,5 +26129,11 @@
     "githubUrl": "https://github.com/Roshankrsoni/react-native-check-scan-micr",
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/tolinku/react-native-sdk",
+    "npmPkg": "@tolinku/react-native-sdk",
+    "ios": true,
+    "android": true
   }
 ]
