@@ -26135,5 +26135,16 @@
     "npmPkg": "@tolinku/react-native-sdk",
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/benjaminharringtonrose/react-native-learnkit",
+    "examples": [
+      "https://github.com/benjaminharringtonrose/react-native-learnkit/tree/main/example",
+      "https://github.com/benjaminharringtonrose/react-native-learnkit/tree/main/example-expo"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
