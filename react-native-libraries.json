@@ -26146,5 +26146,48 @@
     "android": true,
     "web": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/sbaiahmed1/react-native-modal",
+    "npmPkg": "@sbaiahmed1/react-native-modal",
+    "examples": ["https://github.com/sbaiahmed1/react-native-modal/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/sbaiahmed1/react-native-modal/main/docs/assets/promo.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/sbaiahmed1/expo-ble-kit",
+    "examples": ["https://github.com/sbaiahmed1/expo-ble-kit/tree/main/example"],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/sbaiahmed1/expo-tantivy",
+    "examples": ["https://github.com/sbaiahmed1/expo-tantivy/tree/main/example"],
+    "ios": true,
+    "android": true
+  },
+  {
+    "githubUrl": "https://github.com/sbaiahmed1/rozenite-i18n-devtools/tree/main/packages/rozenite-i18n-devtools",
+    "examples": ["https://github.com/sbaiahmed1/rozenite-i18n-devtools/tree/main/examples/demo"],
+    "images": [
+      "https://raw.githubusercontent.com/sbaiahmed1/rozenite-i18n-devtools/main/docs/screenshots/issues.png"
+    ],
+    "ios": true,
+    "android": true,
+    "dev": true
+  },
+  {
+    "githubUrl": "https://github.com/sbaiahmed1/dockside/tree/main/packages/preview",
+    "npmPkg": "dockside-preview",
+    "ios": true,
+    "android": true,
+    "dev": true
   }
 ]
