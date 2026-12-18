@@ -26146,5 +26146,18 @@
     "android": true,
     "web": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/adrianczuczka/audio-stream-player-rn",
+    "examples": [
+      "https://github.com/adrianczuczka/audio-stream-player-rn/tree/main/example"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/adrianczuczka/audio-stream-player-rn/main/doc/demo.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "newArchitecture": true
   }
 ]
