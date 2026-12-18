@@ -10,6 +10,7 @@ import { type GitHubUser } from '~/types';
 import { TimeRange } from '~/util/datetime';
 import { pluralize } from '~/util/strings';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 type Props = {
   fullName: string;
@@ -20,7 +21,7 @@ const LIMIT = 38;
 export default function RepositoryContributors({ fullName }: Props) {
   const { isSmallScreen } = useLayout();
   const { data, isLoading } = useSWR<GitHubUser[]>(
-    `https://api.github.com/repos/${fullName}/contributors?per_page=${LIMIT}`,
+    urlWithParams(`https://api.github.com/repos/${fullName}/contributors`, { per_page: LIMIT }),
     (url: string) => fetch(url).then(res => res.json()),
     {
       dedupingInterval: TimeRange.HOUR * 1000,

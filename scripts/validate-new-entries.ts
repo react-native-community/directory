@@ -5,6 +5,7 @@ import { isEqual } from 'es-toolkit/compat';
 import { type LibraryDataEntryType } from '~/types';
 import { VALID_ENTRY_KEYS } from '~/util/Constants';
 import { isMissingPackageJsonError } from '~/util/errors';
+import urlWithParams from '~/util/urlWithParams';
 
 import libraries from '../react-native-libraries.json';
 
@@ -25,7 +26,7 @@ async function isLibraryUnmaintained(
   const normalizedNpmPkg = npmPkg.toLowerCase().trim();
   const status =
     unmaintainedStatusCache.get(normalizedNpmPkg) ??
-    fetch(`https://reactnative.directory/api/library?name=${encodeURIComponent(npmPkg)}`).then(
+    fetch(urlWithParams('https://reactnative.directory/api/library', { name: npmPkg })).then(
       async response => {
         if (!response.ok) {
           throw new Error(

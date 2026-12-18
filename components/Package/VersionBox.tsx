@@ -18,6 +18,7 @@ import { type PackageVersionData } from '~/types';
 import { formatBytes } from '~/util/formatBytes';
 import { bigNumberFormatter, pluralize } from '~/util/strings';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 type Props = {
   label?: string;
@@ -50,7 +51,9 @@ export default function VersionBox({ label, time, versionData, downloads = 0 }: 
                 <A
                   style={tw`h-[17px] text-icon`}
                   hoverStyle={tw`text-palette-gray4 dark:text-secondary`}
-                  href={`/package/${versionData.name}/code?selectedVersion=${label ?? versionData.version}`}>
+                  href={urlWithParams(`/package/${versionData.name}/code`, {
+                    selectedVersion: label ?? versionData.version,
+                  })}>
                   <CodeBlockIcon style={tw`mt-px size-4`} />
                 </A>
               </View>

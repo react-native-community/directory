@@ -12,6 +12,7 @@ import SelectorItemHoverEffect from '~/components/Selector/SelectorItemHoverEffe
 import { type PackageVersionsOnlyData } from '~/types';
 import { TimeRange } from '~/util/datetime';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 type Props = {
   packageName: string;
@@ -30,7 +31,7 @@ export default function PackageVersionSelector({
   const inputRef = useRef<TextInputInstance>(null);
 
   const { data, isLoading } = useSWR<PackageVersionsOnlyData>(
-    `/api/proxy/npm-registry-versions?name=${packageName}&versionsOnly=true`,
+    urlWithParams('/api/proxy/npm-registry-versions', { name: packageName, versionsOnly: true }),
     (url: string) => fetch(url).then(res => res.json()),
     {
       dedupingInterval: TimeRange.HOUR * 1000,

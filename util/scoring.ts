@@ -1,4 +1,5 @@
 import { type LibraryType, type ScoringCriterionType } from '~/types';
+import urlWithParams from '~/util/urlWithParams';
 
 export function getCombinedPopularity({ github, npm }: LibraryType) {
   const { forks, stars } = github.stats;
@@ -160,7 +161,10 @@ export function getPopularityGrade(popularity: number) {
 
 export async function backfillUnpkgReadmeFile(lib: LibraryType) {
   const res = await fetch(
-    `https://reactnative.directory/api/proxy/unpkg?name=${lib.npmPkg}&path=README.md`
+    urlWithParams('https://reactnative.directory/api/proxy/unpkg', {
+      name: lib.npmPkg,
+      path: 'README.md',
+    })
   );
   if (res.status === 200) {
     lib.unpkg = { hasReadme: true };

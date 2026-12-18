@@ -7,8 +7,9 @@ import { type ActivityResponse } from '~/types';
 import { TimeRange } from '~/util/datetime';
 import { bigNumberFormatter } from '~/util/strings';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
-import { RepositoryCommitActivityChart } from './ReporisotryCommitActivityChart';
+import { RepositoryCommitActivityChart } from './RepositoryCommitActivityChart';
 
 type Props = {
   fullName: string;
@@ -17,10 +18,11 @@ type Props = {
 
 export default function RepositoryCommitActivity({ fullName, path }: Props) {
   const { isSmallScreen } = useLayout();
+
   const [owner, name] = fullName.split('/');
-  const pathQuery = path ? `&path=${encodeURIComponent(path)}` : '';
+  const commitsUrl = urlWithParams(`https://github.com/${fullName}/commits`, { path });
   const { data, error, isLoading } = useSWR<ActivityResponse>(
-    `/api/proxy/github-commit-activity?owner=${encodeURIComponent(owner)}&name=${encodeURIComponent(name)}${pathQuery}`,
+    urlWithParams('/api/proxy/github-commit-activity', { owner, name, path }),
     async (url: string) => {
       const response = await fetch(url);
       if (!response.ok) {
@@ -39,14 +41,14 @@ export default function RepositoryCommitActivity({ fullName, path }: Props) {
       <H6Section style={[tw`flex gap-1.5`, !isSmallScreen && tw`mt-3`]}>
         Commit activity
         {data && !isLoading && <EntityCounter count={bigNumberFormatter(data.total ?? 0)} />}
-        <A href={`https://github.com/${fullName}/commits`} style={tw`ml-auto`}>
+        <A href={commitsUrl} style={tw`ml-auto`}>
           <Label style={tw`font-light`}>View commits</Label>
         </A>
       </H6Section>
       {!isLoading && (error || !data) ? (
         <View style={tw`flex-row flex-wrap items-baseline gap-1`}>
           <Label>Could not load commit activity.</Label>
-          <A href={`https://github.com/${fullName}/commits`}>
+          <A href={commitsUrl}>
             <Label>View commits on GitHub</Label>
           </A>
         </View>

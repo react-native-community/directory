@@ -9,6 +9,7 @@ import { type APIResponseType, type LibraryType } from '~/types';
 import { TimeRange } from '~/util/datetime';
 import getApiUrl from '~/util/getApiUrl';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 import urlWithQuery from '~/util/urlWithQuery';
 
 import MorePackagesSectionRow from './MorePackagesSectionRow';
@@ -27,7 +28,7 @@ export default function DependantsSection({ library }: Props) {
   });
   const { data, isLoading } = useSWR<APIResponseType>(
     getApiUrl(
-      `/library/dependants?name=${encodeURIComponent(library.npmPkg)}&limit=${LIMIT}`,
+      urlWithParams('/library/dependants', { name: library.npmPkg, limit: LIMIT }),
       {} as NextPageContext
     ),
     (url: string) =>

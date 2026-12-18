@@ -4,6 +4,7 @@ import CollapsibleSection from '~/components/Package/CollapsibleSection';
 import { type PeerDependencyData } from '~/types';
 import { TimeRange } from '~/util/datetime';
 import { swrJSONFetch } from '~/util/fetch';
+import urlWithParams from '~/util/urlWithParams';
 
 import DependencyRow from './DependencyRow';
 
@@ -19,7 +20,10 @@ export default function DependenciesSection({ title, data, checkExistence, check
 
   const { data: checkData } = useSWR(
     checkExistence && !noData
-      ? `/api/library?name=${Object.keys(data).join(',')}&check=${checkVersion ? 'version' : 'true'}`
+      ? urlWithParams('/api/library', {
+          name: Object.keys(data).join(','),
+          check: checkVersion ? 'version' : 'true',
+        })
       : null,
     swrJSONFetch,
     {

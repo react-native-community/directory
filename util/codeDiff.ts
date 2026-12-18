@@ -1,6 +1,7 @@
 import { type ChangedFile, type DiffLine, type UnpkgMeta } from '~/types';
 
 import { getCodeBrowserFilePath, getLanguage, PREVIEW_DISABLED_FILES } from './codeBrowser';
+import urlWithParams from './urlWithParams';
 
 export function getChangedFiles(fromMeta?: UnpkgMeta, toMeta?: UnpkgMeta): ChangedFile[] {
   if (!fromMeta || !toMeta) {
@@ -151,13 +152,11 @@ export function isPreviewable(path: string, size?: number) {
 }
 
 export function getMetaUrl(packageName: string, version: string) {
-  const params = new URLSearchParams({ name: packageName, version, path: '?meta' });
-  return `/api/proxy/unpkg?${params}`;
+  return urlWithParams('/api/proxy/unpkg', { name: packageName, version, path: '?meta' });
 }
 
 export function getFileUrl(packageName: string, version: string, path: string) {
-  const params = new URLSearchParams({ name: packageName, version, path });
-  return `/api/proxy/unpkg?${params}`;
+  return urlWithParams('/api/proxy/unpkg', { name: packageName, version, path });
 }
 
 export function getDiffActiveFileStorageKey(

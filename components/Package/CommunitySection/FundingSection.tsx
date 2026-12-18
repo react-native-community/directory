@@ -7,6 +7,7 @@ import { type LibraryFundingLink } from '~/types';
 import { TimeRange } from '~/util/datetime';
 import { swrJSONFetch } from '~/util/fetch';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 import FundingRow from './FoundingRow';
 
@@ -21,7 +22,7 @@ export default function FundingSection({ fullName }: Props) {
   const repoName = fullName.replace(`${repoOwner}/`, '');
 
   const { data, isLoading } = useSWR(
-    `/api/proxy/github-funding?owner=${repoOwner}&name=${repoName}`,
+    urlWithParams('/api/proxy/github-funding', { owner: repoOwner, name: repoName }),
     swrJSONFetch,
     {
       dedupingInterval: TimeRange.HOUR * 1000,

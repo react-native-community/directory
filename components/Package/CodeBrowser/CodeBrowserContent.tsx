@@ -23,6 +23,7 @@ import { TimeRange } from '~/util/datetime';
 import { formatBytes } from '~/util/formatBytes';
 import { pluralize } from '~/util/strings';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 import CodeBrowserContentFooter from './CodeBrowserContentFooter';
 import CodeBrowserContentHeader from './CodeBrowserContentHeader';
@@ -69,7 +70,11 @@ export default function CodeBrowserContent({
 
   const { data, isLoading } = useSWR<string>(
     !isPreviewDisabled && (!isImageFile || (isImageFile && rawPreview))
-      ? `/api/proxy/unpkg?name=${packageName}&version=${selectedVersion}&path=${filePath.replaceAll('+', '%2B')}`
+      ? urlWithParams('/api/proxy/unpkg', {
+          name: packageName,
+          version: selectedVersion,
+          path: filePath,
+        })
       : undefined,
     (url: string) =>
       fetch(url).then(res => {

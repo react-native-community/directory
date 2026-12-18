@@ -27,12 +27,12 @@ export default function CommunitySection({ library, author, maintainers, compact
 
   return (
     <>
-      <DependantsSection library={library} />
-      <MorePackagesSection library={library} />
       <RepositoryCommitActivity
         fullName={library.github.fullName}
         path={packagePath === '.' ? undefined : packagePath}
       />
+      <DependantsSection library={library} />
+      <MorePackagesSection library={library} />
       <FundingSection fullName={library.github.fullName} />
       {!!author && (
         <>

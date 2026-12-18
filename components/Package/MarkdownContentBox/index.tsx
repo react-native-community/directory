@@ -21,6 +21,7 @@ import { type LibraryType, type MarkdownTab, type MarkdownTabsType } from '~/typ
 import { TimeRange } from '~/util/datetime';
 import { parseGitHubUrl } from '~/util/parseGitHubUrl';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 import MarkdownContentTab from './MarkdownContentTab';
 import MarkdownRenderer from './MarkdownRenderer';
@@ -49,7 +50,10 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
           {
             title: 'Readme' as const,
             Icon: ReadmeFileIcon,
-            url: `/api/proxy/unpkg?name=${packageName}&path=${MARKDOWN_TAB_FILE_NAMES.Readme}`,
+            url: urlWithParams('/api/proxy/unpkg', {
+              name: packageName,
+              path: MARKDOWN_TAB_FILE_NAMES.Readme,
+            }),
           },
         ]
       : []),

@@ -24,6 +24,7 @@ import { TimeRange } from '~/util/datetime';
 import { formatBytes } from '~/util/formatBytes';
 import { pluralize } from '~/util/strings';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 import CodeBrowserContent from './CodeBrowserContent';
 import CodeBrowserContentFooter from './CodeBrowserContentFooter';
@@ -62,7 +63,11 @@ export default function CodeBrowser({
   const [isInputFocused, setInputFocused] = useState(false);
 
   const { data, isLoading } = useSWR<UnpkgMeta>(
-    `/api/proxy/unpkg?name=${library.npmPkg}&version=${selectedVersion}&path=?meta`,
+    urlWithParams('/api/proxy/unpkg', {
+      name: library.npmPkg,
+      version: selectedVersion,
+      path: '?meta',
+    }),
     (url: string) => fetch(url).then(res => res.json()),
     {
       dedupingInterval: TimeRange.HOUR * 1000,

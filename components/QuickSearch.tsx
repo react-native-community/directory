@@ -21,6 +21,7 @@ import {
 } from '~/hooks/useSearchInput';
 import { type APIResponseType } from '~/types';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 import urlWithQuery from '~/util/urlWithQuery';
 
 import { SearchIcon, SpinnerIcon } from './Icons';
@@ -53,7 +54,7 @@ export default function QuickSearch({ focusOnMount = false, style }: Props) {
   }, [focusOnMount]);
 
   const { data, isLoading } = useSWR<APIResponseType | undefined>(
-    search.length ? `/api/libraries?search=${search}&limit=${RESULTS_LIMIT}` : undefined,
+    search.length ? urlWithParams('/api/libraries', { search, limit: RESULTS_LIMIT }) : undefined,
     (url: string) => fetch(url).then(res => res.json()),
     {
       revalidateOnFocus: false,
