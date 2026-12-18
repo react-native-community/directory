@@ -1,5 +1,7 @@
 import Script from 'next/script';
 
+import urlWithParams from '~/util/urlWithParams';
+
 function getAnalyticsScript(id: string) {
   return `
 window.dataLayer = window.dataLayer || [];
@@ -16,7 +18,7 @@ type Props = {
 export default function GoogleAnalytics({ id }: Props) {
   return (
     <>
-      <Script async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />
+      <Script async src={urlWithParams('https://www.googletagmanager.com/gtag/js', { id })} />
       <Script id={id} dangerouslySetInnerHTML={{ __html: getAnalyticsScript(id) }} />
     </>
   );

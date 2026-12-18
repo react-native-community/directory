@@ -1,6 +1,8 @@
 import Head from 'next/head';
 import { type PropsWithChildren } from 'react';
 
+import urlWithParams from '~/util/urlWithParams';
+
 const site = {
   title: 'React Native Directory',
   description: 'An interactive directory to find packages for your React Native apps.',
@@ -28,7 +30,10 @@ export default function PageMeta({
     ? `Search results for keyword: '${parsedSearchQuery}'`
     : description;
 
-  const socialImage = `${BASE_OG_URL}&title=${encodeURIComponent(pageTitle)}&description=${encodeURIComponent(finalDescription)}`;
+  const socialImage = urlWithParams(BASE_OG_URL, {
+    title: pageTitle,
+    description: finalDescription,
+  });
 
   return (
     <Head>

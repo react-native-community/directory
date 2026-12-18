@@ -11,6 +11,7 @@ import ThreeDotsLoader from '~/components/Package/ThreeDotsLoader';
 import { TimeRange } from '~/util/datetime';
 import { swrJSONFetch } from '~/util/fetch';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 type DataMap = Record<string, number>;
 type Point = { date: Date; value: number };
@@ -29,10 +30,14 @@ const DATE_FORMAT = {
 };
 
 export default function DownloadsChart({ packageName, range, height = 48 }: Props) {
-  const { data } = useSWR(`/api/proxy/npm-stat?name=${packageName}&range=${range}`, swrJSONFetch, {
-    dedupingInterval: TimeRange.HOUR * 1000,
-    revalidateOnFocus: false,
-  });
+  const { data } = useSWR(
+    urlWithParams('/api/proxy/npm-stat', { name: packageName, range }),
+    swrJSONFetch,
+    {
+      dedupingInterval: TimeRange.HOUR * 1000,
+      revalidateOnFocus: false,
+    }
+  );
 
   const series =
     data && Object.keys(data).length ? mapData(data[packageName], range === 'year') : null;

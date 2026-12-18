@@ -21,6 +21,7 @@ import PageMeta from '~/components/PageMeta';
 import { type NpmRegistryVersionData, type PeerDependencyData } from '~/types';
 import { type PackageOverviewPageProps } from '~/types/pages';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 const MarkdownContentBoxWithLoading = dynamic(
   () => import('~/components/Package/MarkdownContentBox'),
@@ -115,7 +116,7 @@ export default function PackageOverviewScene({
                 </li>
                 <li>
                   <A
-                    href={`https://npmgraph.js.org/?q=${library.npmPkg}`}
+                    href={urlWithParams('https://npmgraph.js.org/', { q: library.npmPkg })}
                     style={tw`text-[12px] font-light`}>
                     npmgraph
                   </A>

@@ -10,6 +10,7 @@ import { type APIResponseType, type LibraryType } from '~/types';
 import { TimeRange } from '~/util/datetime';
 import getApiUrl from '~/util/getApiUrl';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 import urlWithQuery from '~/util/urlWithQuery';
 
 import MorePackagesSectionRow from './MorePackagesSectionRow';
@@ -54,7 +55,7 @@ export default function MorePackagesSection({ library }: Props) {
           <EntityCounter count={data.total > LIMIT ? data.total : data.total - 1} />
         ) : null}
         {!isSmallScreen && data?.total && data.total > LIMIT && (
-          <A href={`/packages?owner=${encodeURI(owner)}`} style={tw`ml-auto`}>
+          <A href={urlWithParams('/packages', { owner })} style={tw`ml-auto`}>
             <Label style={tw`font-light`}>See all packages</Label>
           </A>
         )}
@@ -72,7 +73,7 @@ export default function MorePackagesSection({ library }: Props) {
               ))}
           </UL>
           {isSmallScreen && data.total > LIMIT && (
-            <A href={`/packages?owner=${encodeURI(owner)}`} style={tw`text-center`}>
+            <A href={urlWithParams('/packages', { owner })} style={tw`text-center`}>
               <Caption style={tw`font-light`}>See all packages</Caption>
             </A>
           )}

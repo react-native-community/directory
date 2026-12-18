@@ -30,6 +30,7 @@ import { formatBytes } from '~/util/formatBytes';
 import { formatLintTools, formatPackageManager, pluralize } from '~/util/strings';
 import { getSwiftPMSupport } from '~/util/swiftPMStatus';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 import { DirectoryScore } from './DirectoryScore';
 
@@ -210,7 +211,9 @@ function generateSecondaryData(library: LibraryType, skipExamples: boolean): Met
           icon: <NightlyTestIcon style={iconColor} />,
           content: (
             <A
-              href={`https://react-native-community.github.io/nightly-tests/?q=${encodeURIComponent(library.npmPkg)}`}
+              href={urlWithParams('https://react-native-community.github.io/nightly-tests/', {
+                q: library.npmPkg,
+              })}
               style={paragraphStyles}
               hoverStyle={hoverStyle}>
               Nightly Program

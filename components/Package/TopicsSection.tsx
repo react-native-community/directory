@@ -5,6 +5,7 @@ import { A, Label } from '~/common/styleguide';
 import { Button } from '~/components/Button';
 import CollapsibleSection from '~/components/Package/CollapsibleSection';
 import tw from '~/util/tailwind';
+import urlWithParams from '~/util/urlWithParams';
 
 type Props = {
   topics?: string[];
@@ -39,7 +40,10 @@ export default function TopicsSection({ topics }: Props) {
       }>
       <View style={tw`flex-row flex-wrap items-start gap-x-2 gap-y-0.5`}>
         {trimmedTopics.map(topic => (
-          <A key={topic} href={`/packages?search=${topic}`} style={tw`text-[12px] font-light`}>
+          <A
+            key={topic}
+            href={urlWithParams('/packages', { search: topic })}
+            style={tw`text-[12px] font-light`}>
             {topic}
           </A>
         ))}
