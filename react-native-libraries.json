@@ -26189,5 +26189,12 @@
     "ios": true,
     "android": true,
     "dev": true
+  },
+  {
+    "githubUrl": "https://github.com/sbaiahmed1/dockside/tree/main/packages/mcp",
+    "npmPkg": "dockside-mcp",
+    "ios": true,
+    "android": true,
+    "dev": true
   }
 ]
