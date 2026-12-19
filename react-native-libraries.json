@@ -26148,6 +26148,91 @@
     "newArchitecture": "new-arch-only"
   },
   {
+    "githubUrl": "https://github.com/rootnative/ui/tree/main/packages/components",
+    "npmPkg": "@rootnative/components",
+    "examples": [
+      "https://github.com/rootnative/ui/tree/main/example",
+      "https://rootnative.org/ui/demo/"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/rootnative/ui/main/assets/docs/screenshots/phone-navigation-bar-light.jpg",
+      "https://raw.githubusercontent.com/rootnative/ui/main/assets/docs/screenshots/web-home-light.jpg"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/rootnative/inertia/tree/main/packages/core",
+    "npmPkg": "@rootnative/inertia",
+    "examples": [
+      "https://github.com/rootnative/inertia/tree/main/example",
+      "https://rootnative.org/inertia/example/"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/rootnative/inertia/main/assets/docs/screenshots/phone-layout.gif",
+      "https://raw.githubusercontent.com/rootnative/inertia/main/assets/docs/screenshots/phone-path-morph.gif",
+      "https://raw.githubusercontent.com/rootnative/inertia/main/assets/docs/screenshots/phone-shared-element.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/rootnative/impulse/tree/main/packages/core",
+    "npmPkg": "@rootnative/impulse",
+    "examples": [
+      "https://github.com/rootnative/impulse/tree/main/example",
+      "https://rootnative.org/impulse/example/"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/rootnative/impulse/main/assets/docs/screenshots/phone-double-tap.gif",
+      "https://raw.githubusercontent.com/rootnative/impulse/main/assets/docs/screenshots/phone-drag.gif",
+      "https://raw.githubusercontent.com/rootnative/impulse/main/assets/docs/screenshots/phone-long-press.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/rootnative/web/tree/main/packages/web",
+    "npmPkg": "@rootnative/web",
+    "examples": [
+      "https://github.com/rootnative/web/tree/main/packages/expo-demo",
+      "https://rootnative.org/ui/demo/"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/rootnative/web/main/assets/docs/demo-in-browser.gif"
+    ],
+    "web": true
+  },
+  {
+    "githubUrl": "https://github.com/rootnative/loupe/tree/main/packages/loupe",
+    "npmPkg": "@rootnative/loupe",
+    "examples": ["https://github.com/rootnative/loupe/tree/main/apps/probe-app"],
+    "images": [
+      "https://raw.githubusercontent.com/rootnative/loupe/main/assets/docs/sweep-contact-sheet.png"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true,
+    "dev": true
+  },
+  {
+    "githubUrl": "https://github.com/OrestLue/react-native-image-encoder",
+    "examples": ["https://github.com/OrestLue/react-native-image-encoder/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/OrestLue/react-native-image-encoder/main/docs/benchmark.png"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
+  },
+  {
     "githubUrl": "https://github.com/adrianczuczka/audio-stream-player-rn",
     "examples": ["https://github.com/adrianczuczka/audio-stream-player-rn/tree/main/example"],
     "images": [
