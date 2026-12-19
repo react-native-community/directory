@@ -26221,5 +26221,15 @@
     "web": true,
     "expoGo": true,
     "dev": true
+  },
+  {
+    "githubUrl": "https://github.com/OrestLue/react-native-image-encoder",
+    "examples": ["https://github.com/OrestLue/react-native-image-encoder/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/OrestLue/react-native-image-encoder/main/docs/benchmark.png"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
