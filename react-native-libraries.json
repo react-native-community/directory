@@ -26208,8 +26208,7 @@
       "https://raw.githubusercontent.com/rootnative/web/main/assets/docs/demo-in-browser.gif"
     ],
     "web": true,
-    "newArchitecture": true,
-    "newArchitectureNote": "No native code: it runs only the web side of an app."
+    "newArchitecture": true
   },
   {
     "githubUrl": "https://github.com/rootnative/loupe/tree/main/packages/loupe",
