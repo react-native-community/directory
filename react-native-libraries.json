@@ -19450,6 +19450,11 @@
   {
     "githubUrl": "https://github.com/wneel/react-native-native-select",
     "examples": ["https://github.com/wneel/react-native-native-select/tree/main/tests"],
+    "images": [
+      "https://raw.githubusercontent.com/wneel/react-native-native-select/main/screenshots/ios-dropdown.gif",
+      "https://raw.githubusercontent.com/wneel/react-native-native-select/main/screenshots/ios-dialog.gif",
+      "https://raw.githubusercontent.com/wneel/react-native-native-select/main/screenshots/android.gif"
+    ],
     "ios": true,
     "android": true,
     "newArchitecture": true,
