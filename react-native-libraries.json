@@ -26207,7 +26207,8 @@
     "images": [
       "https://raw.githubusercontent.com/rootnative/web/main/assets/docs/demo-in-browser.gif"
     ],
-    "web": true
+    "web": true,
+    "newArchitecture": true
   },
   {
     "githubUrl": "https://github.com/rootnative/loupe/tree/main/packages/loupe",
