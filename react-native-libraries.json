@@ -26298,5 +26298,11 @@
     "ios": true,
     "android": true,
     "dev": true
+  },
+  {
+    "githubUrl": "https://github.com/binyamfeyissa/Glacia/tree/main/packages/native",
+    "npmPkg": "glacia-native",
+    "ios": true,
+    "android": true
   }
 ]
