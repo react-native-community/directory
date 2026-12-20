@@ -26304,5 +26304,14 @@
     "npmPkg": "glacia-native",
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/RakaDoank/bcrypt.rn/tree/main/package",
+    "npmPkg": "bcrypt.rn",
+    "examples": ["https://github.com/RakaDoank/bcrypt.rn/tree/main/example"],
+    "android": true,
+    "ios": true,
+    "macos": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
