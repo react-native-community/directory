@@ -26314,5 +26314,17 @@
     "ios": true,
     "macos": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/lumpen-mya/react-native-webview-native-feel",
+    "ios": true,
+    "android": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/lumpen-mya/react-native-safe-area-colors",
+    "ios": true,
+    "android": true,
+    "expoGo": true
   }
 ]
