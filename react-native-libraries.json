@@ -26334,5 +26334,18 @@
     "android": true,
     "newArchitecture": "new-arch-only",
     "dev": true
+  },
+  {
+    "githubUrl": "https://github.com/lumioui/cli",
+    "npmPkg": "@lumioui/cli",
+    "examples": ["https://github.com/lumioui/lumioui/tree/main/apps/playground"],
+    "images": [
+      "https://raw.githubusercontent.com/lumioui/lumioui/main/.github/assets/components.png"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true,
+    "dev": true
   }
 ]
