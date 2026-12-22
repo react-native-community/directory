@@ -26326,5 +26326,13 @@
     "ios": true,
     "android": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/armata99/react-native-code-portal",
+    "examples": ["https://github.com/armata99/react-native-code-portal/tree/main/example"],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only",
+    "dev": true
   }
 ]
