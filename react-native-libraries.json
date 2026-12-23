@@ -25013,7 +25013,7 @@
     "githubUrl": "https://github.com/stainsmjohnson/react-native-network-lens",
     "examples": ["https://github.com/stainsmjohnson/react-native-network-lens/tree/main/example"],
     "images": [
-      "https://raw.githubusercontent.com/stainsmjohnson/react-native-network-lens/main/docs/ios-list.png",
+      "https://raw.githubusercontent.com/stainsmjohnson/react-native-network-lens/main/docs/os-list.png",
       "https://raw.githubusercontent.com/stainsmjohnson/react-native-network-lens/main/docs/ios-tree.png",
       "https://raw.githubusercontent.com/stainsmjohnson/react-native-network-lens/main/docs/android-tree.png"
     ],
@@ -26360,8 +26360,8 @@
     "configPlugin": true
   },
   {
-  "githubUrl": "https://github.com/MohammadUmer526/expo-app-force-update",
-  "ios": true,
-  "android": true
+    "githubUrl": "https://github.com/MohammadUmer526/expo-app-force-update",
+    "ios": true,
+    "android": true
 }
 ]
