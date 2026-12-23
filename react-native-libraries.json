@@ -26427,5 +26427,14 @@
     "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/bot-avatar.gif"],
     "ios": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/Scdales/opuslib",
+    "examples": ["https://github.com/Scdales/opuslib/tree/main/example"],
+    "images": ["https://raw.githubusercontent.com/Scdales/opuslib/main/docs/assets/demo.gif"],
+    "ios": true,
+    "android": true,
+    "newArchitecture": true,
+    "configPlugin": true
   }
 ]
