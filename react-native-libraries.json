@@ -26363,5 +26363,69 @@
     "githubUrl": "https://github.com/MohammadUmer526/expo-app-force-update",
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/shimmer-text",
+    "npmPkg": "@luce-ui/shimmer-text",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/shimmer-text.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/listening-wave",
+    "npmPkg": "@luce-ui/listening-wave",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/listening-wave.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/working-glow",
+    "npmPkg": "@luce-ui/working-glow",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/working-glow.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/stream-text",
+    "npmPkg": "@luce-ui/stream-text",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/stream-text.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/image-generator",
+    "npmPkg": "@luce-ui/image-generator",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/image-generator.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/input-bar",
+    "npmPkg": "@luce-ui/input-bar",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/input-bar.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/magic-lasso",
+    "npmPkg": "@luce-ui/magic-lasso",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/magic-lasso.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/bot-avatar",
+    "npmPkg": "@luce-ui/bot-avatar",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/bot-avatar.gif"],
+    "ios": true,
+    "expoGo": true
   }
 ]
