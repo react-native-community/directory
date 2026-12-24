@@ -134,20 +134,12 @@ export default function MarkdownRenderer({ data, repoUrl, linkableHeaders = true
               return null;
             }
 
-            const baseURL = getReadmeAssetURL(src, repoUrl);
+            const baseURL = getReadmeAssetURL(src, repoUrl, 'HEAD');
             return (
               <img
                 src={baseURL}
                 onError={error => {
-                  const fallbackUrl = getReadmeAssetURL(src, repoUrl, 'HEAD');
-                  const target = error.currentTarget;
-
-                  if (target.src !== fallbackUrl) {
-                    target.onerror = null;
-                    target.src = fallbackUrl;
-                  } else {
-                    target.style.display = 'none';
-                  }
+                  error.currentTarget.style.display = 'none';
                 }}
                 alt={alt ?? ''}
                 width={width}
@@ -176,7 +168,10 @@ export default function MarkdownRenderer({ data, repoUrl, linkableHeaders = true
             return (
               <source
                 {...rest}
-                srcSet={srcSet ? getReadmeAssetURL(srcSet, repoUrl) : undefined}
+                srcSet={srcSet ? getReadmeAssetURL(srcSet, repoUrl, 'HEAD') : undefined}
+                onError={error => {
+                  error.currentTarget.style.display = 'none';
+                }}
                 media={media}
               />
             );
