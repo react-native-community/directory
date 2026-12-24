@@ -26438,5 +26438,12 @@
     "android": true,
     "newArchitecture": true,
     "configPlugin": true
+  },
+  {
+    "githubUrl": "https://github.com/vioku/react-native-escpos",
+    "npmPkg": "@vioku/react-native-escpos",
+    "examples": ["https://github.com/vioku/react-native-escpos/tree/main/example"],
+    "newArchitecture": "new-arch-only",
+    "android": true
   }
 ]
