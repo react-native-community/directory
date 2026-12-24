@@ -26445,5 +26445,14 @@
     "examples": ["https://github.com/vioku/react-native-escpos/tree/main/example"],
     "newArchitecture": "new-arch-only",
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/founden-bot/muscle-map",
+    "examples": ["https://github.com/founden-bot/muscle-map/tree/main/example"],
+    "images": ["https://raw.githubusercontent.com/founden-bot/muscle-map/main/images/flat.jpg"],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
   }
 ]
