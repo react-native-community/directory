@@ -26349,6 +26349,97 @@
     "dev": true
   },
   {
+    "githubUrl": "https://github.com/portone-io/react-native-sdk",
+    "npmPkg": "@portone/react-native-sdk",
+    "examples": [
+      "https://github.com/portone-io/portone-sample/tree/main/react-native",
+      "https://github.com/portone-io/portone-sample/tree/main/react-native-expo"
+    ],
+    "ios": true,
+    "android": true,
+    "configPlugin": true
+  },
+  {
+    "githubUrl": "https://github.com/MohammadUmer526/expo-app-force-update",
+    "ios": true,
+    "android": true,
+    "expoGo": true,
+    "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/shimmer-text",
+    "npmPkg": "@luce-ui/shimmer-text",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/shimmer-text.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/listening-wave",
+    "npmPkg": "@luce-ui/listening-wave",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/listening-wave.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/working-glow",
+    "npmPkg": "@luce-ui/working-glow",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/working-glow.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/stream-text",
+    "npmPkg": "@luce-ui/stream-text",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/stream-text.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/image-generator",
+    "npmPkg": "@luce-ui/image-generator",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/image-generator.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/input-bar",
+    "npmPkg": "@luce-ui/input-bar",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/input-bar.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/magic-lasso",
+    "npmPkg": "@luce-ui/magic-lasso",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/magic-lasso.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/bot-avatar",
+    "npmPkg": "@luce-ui/bot-avatar",
+    "examples": ["https://snack.expo.dev/iQQ_RVUIeTxv2I4U3Idld"],
+    "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/bot-avatar.gif"],
+    "ios": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/Scdales/opuslib",
+    "examples": ["https://github.com/Scdales/opuslib/tree/main/example"],
+    "images": ["https://raw.githubusercontent.com/Scdales/opuslib/main/docs/assets/demo.gif"],
+    "ios": true,
+    "android": true,
+    "newArchitecture": true,
+    "configPlugin": true
+  },
+  {
     "githubUrl": "https://github.com/vioku/react-native-escpos",
     "npmPkg": "@vioku/react-native-escpos",
     "examples": ["https://github.com/vioku/react-native-escpos/tree/main/example"],
