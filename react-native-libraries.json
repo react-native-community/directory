@@ -26445,5 +26445,15 @@
     "examples": ["https://github.com/vioku/react-native-escpos/tree/main/example"],
     "newArchitecture": "new-arch-only",
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/getsettalk/react-native-liveness-detection",
+    "examples": ["https://github.com/getsettalk/react-native-liveness-detection/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/getsettalk/react-native-liveness-detection/main/docs/images/demo.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
