@@ -26362,7 +26362,9 @@
   {
     "githubUrl": "https://github.com/MohammadUmer526/expo-app-force-update",
     "ios": true,
-    "android": true
+    "android": true,
+    "expoGo": true,
+    "newArchitecture": true
   },
   {
     "githubUrl": "https://github.com/arkaf/luce/tree/main/packages/shimmer-text",
@@ -26427,6 +26429,22 @@
     "images": ["https://raw.githubusercontent.com/arkaf/luce/main/media/bot-avatar.gif"],
     "ios": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/Scdales/opuslib",
+    "examples": ["https://github.com/Scdales/opuslib/tree/main/example"],
+    "images": ["https://raw.githubusercontent.com/Scdales/opuslib/main/docs/assets/demo.gif"],
+    "ios": true,
+    "android": true,
+    "newArchitecture": true,
+    "configPlugin": true
+  },
+  {
+    "githubUrl": "https://github.com/vioku/react-native-escpos",
+    "npmPkg": "@vioku/react-native-escpos",
+    "examples": ["https://github.com/vioku/react-native-escpos/tree/main/example"],
+    "newArchitecture": "new-arch-only",
+    "android": true
   },
   {
     "githubUrl": "https://github.com/founden-bot/muscle-map",
