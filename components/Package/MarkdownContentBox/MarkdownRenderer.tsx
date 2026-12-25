@@ -162,7 +162,8 @@ export default function MarkdownRenderer({ data, repoUrl, linkableHeaders = true
             );
           },
           source: ({ srcSet, node, media, ...rest }: ComponentType<'source'>) => {
-            if (media?.includes('prefers-color-scheme: dark') && !isDark) {
+            const [theme, otherTheme] = isDark ? ['dark', 'light'] : ['light', 'dark'];
+            if (media?.includes(`prefers-color-scheme: ${otherTheme}`)) {
               return null;
             }
             return (
@@ -172,7 +173,7 @@ export default function MarkdownRenderer({ data, repoUrl, linkableHeaders = true
                 onError={error => {
                   error.currentTarget.style.display = 'none';
                 }}
-                media={media}
+                media={media?.replace(`(prefers-color-scheme: ${theme})`, '(prefers-color-scheme)')}
               />
             );
           },

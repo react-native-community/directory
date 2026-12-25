@@ -9267,7 +9267,7 @@
     "expoGo": true,
     "vegaos": "@amazon-devices/shopify__flash-list",
     "harmony": "@react-native-ohos/flash-list",
-    "newArchitectureNote": "Compiles and runs, but behavior may not be as expected."
+    "newArchitecture": "new-arch-only"
   },
   {
     "githubUrl": "https://github.com/callstack/reassure/tree/main/packages/reassure",
@@ -26454,5 +26454,28 @@
     "android": true,
     "web": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/Veris-Lab/veris-react-native-capture",
+    "npmPkg": "@verisinfra/react-native-capture",
+    "ios": true,
+    "android": true
+  },
+  {
+    "githubUrl": "https://github.com/Runherald/herald-react-native",
+    "npmPkg": "@runherald/react-native",
+    "examples": ["https://github.com/Runherald/herald-react-native/tree/main/example"],
+    "ios": true,
+    "android": true
+  },
+  {
+    "githubUrl": "https://github.com/getsettalk/react-native-liveness-detection",
+    "examples": ["https://github.com/getsettalk/react-native-liveness-detection/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/getsettalk/react-native-liveness-detection/main/docs/images/demo.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
