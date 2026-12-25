@@ -26477,5 +26477,16 @@
     "ios": true,
     "android": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/clancywist/expo-picture-in-picture/tree/main/packages/expo-picture-in-picture",
+    "npmPkg": "expo-picture-in-picture",
+    "examples": ["https://github.com/clancywist/expo-picture-in-picture/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/clancywist/expo-picture-in-picture/main/docs/demo.gif"
+    ],
+    "ios": true,
+    "newArchitecture": "new-arch-only",
+    "configPlugin": true
   }
 ]
