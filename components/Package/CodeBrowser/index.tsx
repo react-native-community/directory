@@ -267,8 +267,7 @@ export default function CodeBrowser({
         ) : activeFile && activeFileData ? (
           <CodeBrowserContent
             key={activeFile}
-            packageName={library.npmPkg}
-            repoUrl={library.github.urls.repo}
+            library={library}
             selectedVersion={selectedVersion}
             filePath={activeFile}
             fileData={activeFileData}

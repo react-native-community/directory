@@ -245,7 +245,7 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
             <P style={tw`text-center`}>{readmeFallbackContent}</P>
           </View>
         ) : (
-          <MarkdownRenderer data={markdownContent?.content} repoUrl={repoUrl} />
+          <MarkdownRenderer data={markdownContent?.content} library={library} />
         )}
       </View>
     </View>

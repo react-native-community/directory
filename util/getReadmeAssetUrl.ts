@@ -1,6 +1,6 @@
 const FILE_WITH_EXTENSION_REGEX = /\/[^/?#]+\.[^/?#]+(?=(?:\?|#|$))/i;
 
-export function getReadmeAssetURL(src: string, githubUrl: string, defaultBranch = 'main') {
+export function getReadmeAssetURL(src: string, githubUrl: string, defaultBranch = 'HEAD') {
   const isGitHubAssetURL =
     src.includes('github.com') &&
     !src.endsWith('badge.svg') &&

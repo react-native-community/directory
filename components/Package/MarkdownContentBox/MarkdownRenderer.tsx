@@ -21,8 +21,10 @@ import {
 import { createSlugger } from '~/components/Package/MarkdownContentBox/utils';
 import rndDark from '~/styles/shiki/rnd-dark.json';
 import rndLight from '~/styles/shiki/rnd-light.json';
+import { type LibraryType } from '~/types';
 import { extractAndStripBlockquoteType } from '~/util/extractAndStripBlockquoteType';
 import { getReadmeAssetURL } from '~/util/getReadmeAssetUrl';
+import { parseGitHubUrl } from '~/util/parseGitHubUrl';
 import { childrenToText } from '~/util/strings';
 import tw from '~/util/tailwind';
 
@@ -33,7 +35,7 @@ import MarkdownVideoPlayer from './MarkdownVideoPlayer';
 
 type Props = {
   data?: string | null;
-  repoUrl: string;
+  library: LibraryType;
   linkableHeaders?: boolean;
 };
 
@@ -41,7 +43,9 @@ type ComponentType<T extends keyof JSX.IntrinsicElements> = JSX.IntrinsicElement
   node: Element;
 };
 
-export default function MarkdownRenderer({ data, repoUrl, linkableHeaders = true }: Props) {
+export default function MarkdownRenderer({ data, library, linkableHeaders = true }: Props) {
+  const repoUrl = library.github.urls.repo;
+  const { branchName = 'HEAD' } = parseGitHubUrl(library.githubUrl);
   const isDark = tw.prefixMatch('dark');
   const slugger = createSlugger();
   return (
@@ -103,7 +107,7 @@ export default function MarkdownRenderer({ data, repoUrl, linkableHeaders = true
                 return (
                   <A
                     {...props}
-                    href={`${repoUrl}/blob/HEAD/${props.href.startsWith('/') ? props.href.slice(1) : props.href}`}
+                    href={`${repoUrl}/blob/${branchName}/${props.href.startsWith('/') ? props.href.slice(1) : props.href}`}
                   />
                 );
               } else if (isGitHubVideoAssetLink(props.href)) {
@@ -134,12 +138,19 @@ export default function MarkdownRenderer({ data, repoUrl, linkableHeaders = true
               return null;
             }
 
-            const baseURL = getReadmeAssetURL(src, repoUrl, 'HEAD');
+            const baseURL = getReadmeAssetURL(src, repoUrl, branchName);
             return (
               <img
                 src={baseURL}
                 onError={error => {
-                  error.currentTarget.style.display = 'none';
+                  const fallbackUrl = getReadmeAssetURL(src, repoUrl, 'HEAD');
+                  const target = error.currentTarget;
+
+                  if (target.getAttribute('src') !== fallbackUrl) {
+                    target.src = fallbackUrl;
+                  } else {
+                    target.style.display = 'none';
+                  }
                 }}
                 alt={alt ?? ''}
                 width={width}
@@ -169,10 +180,7 @@ export default function MarkdownRenderer({ data, repoUrl, linkableHeaders = true
             return (
               <source
                 {...rest}
-                srcSet={srcSet ? getReadmeAssetURL(srcSet, repoUrl, 'HEAD') : undefined}
-                onError={error => {
-                  error.currentTarget.style.display = 'none';
-                }}
+                srcSet={srcSet ? getReadmeAssetURL(srcSet, repoUrl, branchName) : undefined}
                 media={media?.replace(`(prefers-color-scheme: ${theme})`, '(prefers-color-scheme)')}
               />
             );
