@@ -26454,5 +26454,11 @@
     "android": true,
     "web": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/Veris-Lab/veris-react-native-capture",
+    "npmPkg": "@verisinfra/react-native-capture",
+    "ios": true,
+    "android": true
   }
 ]
