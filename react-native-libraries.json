@@ -26460,5 +26460,12 @@
     "npmPkg": "@verisinfra/react-native-capture",
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/Runherald/herald-react-native",
+    "npmPkg": "@runherald/react-native",
+    "examples": ["https://github.com/Runherald/herald-react-native/tree/main/example"],
+    "ios": true,
+    "android": true
   }
 ]
