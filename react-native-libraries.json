@@ -26447,6 +26447,28 @@
     "android": true
   },
   {
+    "githubUrl": "https://github.com/founden-bot/muscle-map",
+    "examples": ["https://github.com/founden-bot/muscle-map/tree/main/example"],
+    "images": ["https://raw.githubusercontent.com/founden-bot/muscle-map/main/images/flat.jpg"],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/Veris-Lab/veris-react-native-capture",
+    "npmPkg": "@verisinfra/react-native-capture",
+    "ios": true,
+    "android": true
+  },
+  {
+    "githubUrl": "https://github.com/Runherald/herald-react-native",
+    "npmPkg": "@runherald/react-native",
+    "examples": ["https://github.com/Runherald/herald-react-native/tree/main/example"],
+    "ios": true,
+    "android": true
+  },
+  {
     "githubUrl": "https://github.com/getsettalk/react-native-liveness-detection",
     "examples": ["https://github.com/getsettalk/react-native-liveness-detection/tree/main/example"],
     "images": [
