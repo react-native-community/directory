@@ -147,12 +147,11 @@ function getWeeks(days: ActivityDay[]) {
   for (let index = 0; index < days.length; index += 7) {
     const weekDays = days.slice(index, index + 7);
     const firstOfMonth = weekDays.find(day => day.date.endsWith('-01'));
-    const monthDate = firstOfMonth ?? (index === 0 ? weekDays[0] : undefined);
 
     weeks.push({
       days: weekDays,
-      month: monthDate
-        ? new Date(`${monthDate.date}T00:00:00Z`).toLocaleDateString('en-US', {
+      month: firstOfMonth
+        ? new Date(`${firstOfMonth.date}T00:00:00Z`).toLocaleDateString('en-US', {
             month: 'short',
             timeZone: 'UTC',
           })
