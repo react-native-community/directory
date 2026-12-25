@@ -9267,7 +9267,7 @@
     "expoGo": true,
     "vegaos": "@amazon-devices/shopify__flash-list",
     "harmony": "@react-native-ohos/flash-list",
-    "newArchitectureNote": "Compiles and runs, but behavior may not be as expected."
+    "newArchitecture": "new-arch-only"
   },
   {
     "githubUrl": "https://github.com/callstack/reassure/tree/main/packages/reassure",
