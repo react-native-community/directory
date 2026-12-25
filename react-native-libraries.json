@@ -3500,7 +3500,7 @@
     "visionos": true,
     "vegaos": "@amazon-devices/react-native-reanimated",
     "harmony": "@react-native-ohos/react-native-reanimated",
-    "newArchitecture": true
+    "newArchitecture": "new-arch-only"
   },
   {
     "githubUrl": "https://github.com/osdnk/react-native-reanimated-bottom-sheet",
