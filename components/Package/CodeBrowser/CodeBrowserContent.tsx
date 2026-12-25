@@ -17,7 +17,7 @@ import ThreeDotsLoader from '~/components/Package/ThreeDotsLoader';
 import { Tooltip } from '~/components/Tooltip';
 import rndDark from '~/styles/shiki/rnd-dark.json';
 import rndLight from '~/styles/shiki/rnd-light.json';
-import { type UnpkgMeta } from '~/types';
+import { type LibraryType, type UnpkgMeta } from '~/types';
 import { getLanguage, IMAGE_FILES, PREVIEW_DISABLED_FILES } from '~/util/codeBrowser';
 import { TimeRange } from '~/util/datetime';
 import { formatBytes } from '~/util/formatBytes';
@@ -33,11 +33,10 @@ import DisplayModeButton from './DisplayModeButton';
 import DownloadFileButton from './DownloadFileButton';
 
 type Props = {
-  packageName: string;
   isBrowserMaximized: boolean;
   toggleMaximized: () => void;
   selectedVersion: string;
-  repoUrl: string;
+  library: LibraryType;
   filePath: string;
   fileData?: UnpkgMeta['files'][number];
   settings: CodeBrowserSettingsType;
@@ -45,11 +44,10 @@ type Props = {
 };
 
 export default function CodeBrowserContent({
-  packageName,
   isBrowserMaximized,
   toggleMaximized,
   selectedVersion,
-  repoUrl,
+  library,
   filePath,
   fileData,
   settings,
@@ -61,6 +59,7 @@ export default function CodeBrowserContent({
     SyntheticEvent<HTMLImageElement>['currentTarget'] | null
   >(null);
 
+  const packageName = library.npmPkg;
   const fileExtension = getLanguage(filePath);
   const isTooBig = Boolean(fileData?.size && fileData.size > 1024 * 1024 * 4);
   const isPreviewDisabled = PREVIEW_DISABLED_FILES.includes(fileExtension) || isTooBig;
@@ -174,7 +173,7 @@ export default function CodeBrowserContent({
               tw`bg-default px-6 pb-6 pt-4`,
               { overflowY: 'auto', maxHeight: 'calc(100% - 46px)' },
             ]}>
-            <MarkdownRenderer data={data} repoUrl={repoUrl} linkableHeaders={false} />
+            <MarkdownRenderer data={data} library={library} linkableHeaders={false} />
           </View>
         ) : (
           <CodeBrowserContentHighlighter
