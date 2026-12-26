@@ -11150,7 +11150,7 @@
     "android": true,
     "web": true,
     "harmony": "@react-native-ohos/react-native-unistyles",
-    "newArchitecture": true
+    "newArchitecture": "new-arch-only"
   },
   {
     "githubUrl": "https://github.com/WadhahEssam/react-native-theme-switch-animation",
