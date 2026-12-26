@@ -113,6 +113,7 @@ export const FILE_WARNINGS = [
       'bun.lock',
       'bun.lockb',
       'package-lock.json',
+      'npm-shrinkwrap.json',
       'uv.lock',
     ],
   },

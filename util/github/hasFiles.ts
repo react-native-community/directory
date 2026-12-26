@@ -56,7 +56,12 @@ export function detectPackageManager(rootFiles: RootFiles) {
     return 'pnpm';
   } else if (hasMatchingFiles(rootFiles, new Set(['yarn.lock']))) {
     return 'yarn';
-  } else if (hasMatchingFiles(rootFiles, new Set(['package-lock.json', 'shrinkwrap.json']))) {
+  } else if (
+    hasMatchingFiles(
+      rootFiles,
+      new Set(['package-lock.json', 'npm-shrinkwrap.json', 'shrinkwrap.json'])
+    )
+  ) {
     return 'npm';
   }
   // CONFIGS

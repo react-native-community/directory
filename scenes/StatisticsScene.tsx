@@ -7,7 +7,7 @@ import Navigation from '~/components/Navigation';
 import ThreeDotsLoader from '~/components/Package/ThreeDotsLoader';
 import PageMeta from '~/components/PageMeta';
 import StatisticChartHeader from '~/components/Statistics/StatisticChartHeader';
-import { type LintToolType, type StatisticResultType } from '~/types';
+import { type LintToolType, type StatisticEntry, type StatisticResultType } from '~/types';
 import { formatLintTools } from '~/util/strings';
 import tw from '~/util/tailwind';
 
@@ -68,15 +68,8 @@ export default function StatisticsScene({ statistic }: Props) {
     count,
   }));
 
-  const dependencyBuckets = statistic.dependencyBuckets.map(bucket => ({
-    ...bucket,
-    secondary: bucket.label === 'Unknown',
-  }));
-
-  const bundleSizeBuckets = statistic.bundleSizeBuckets.map(bucket => ({
-    ...bucket,
-    secondary: bucket.label === 'Unknown',
-  }));
+  const dependencyBuckets = markUnknownAsSecondary(statistic.dependencyBuckets);
+  const bundleSizeBuckets = markUnknownAsSecondary(statistic.bundleSizeBuckets);
 
   const licenseBuckets = getGroupedLicenseBuckets(statistic.licenseBuckets);
 
@@ -155,14 +148,7 @@ export default function StatisticsScene({ statistic }: Props) {
           large
         />
         <StatisticsBarChart
-          data={[
-            { label: 'Yes', count: statistic.swiftPM.supported },
-            {
-              label: 'No',
-              count: statistic.swiftPM.unsupported,
-              secondary: true,
-            },
-          ]}
+          data={getYesNoEntries(statistic.swiftPM.supported, statistic.swiftPM.unsupported)}
           total={statistic.swiftPM.unsupported + statistic.swiftPM.supported}
         />
         <H2 style={tw`mt-8 text-center`}>Package-based statistics</H2>
@@ -178,14 +164,10 @@ export default function StatisticsScene({ statistic }: Props) {
         <StatisticsBarChart data={moduleTypes} total={statistic.total} />
         <StatisticChartHeader title="Native code used" large />
         <StatisticsBarChart
-          data={[
-            { label: 'Yes', count: statistic.withNativeCode },
-            {
-              label: 'No',
-              count: statistic.total - statistic.withNativeCode,
-              secondary: true,
-            },
-          ]}
+          data={getYesNoEntries(
+            statistic.withNativeCode,
+            statistic.total - statistic.withNativeCode
+          )}
           total={statistic.total}
         />
         <StatisticChartHeader title="Package manager" large />
@@ -203,19 +185,23 @@ export default function StatisticsScene({ statistic }: Props) {
         <StatisticsBarChart data={licenseBuckets} total={statistic.total} />
         <StatisticChartHeader title="Library provides examples" large />
         <StatisticsBarChart
-          data={[
-            { label: 'Yes', count: statistic.withExamples },
-            {
-              label: 'No',
-              count: statistic.total - statistic.withExamples,
-              secondary: true,
-            },
-          ]}
+          data={getYesNoEntries(statistic.withExamples, statistic.total - statistic.withExamples)}
           total={statistic.total}
         />
       </ContentContainer>
     </>
   );
+}
+
+function getYesNoEntries(yesCount: number, noCount: number): StatisticEntry[] {
+  return [
+    { label: 'Yes', count: yesCount },
+    { label: 'No', count: noCount, secondary: true },
+  ];
+}
+
+function markUnknownAsSecondary(entries: StatisticEntry[]) {
+  return entries.map(entry => ({ ...entry, secondary: entry.label === 'Unknown' }));
 }
 
 function getGroupedLicenseBuckets(
