@@ -17560,7 +17560,7 @@
     "vegaos": true
   },
   {
-    "githubUrl": "https://github.com/toss/es-toolkit",
+    "githubUrl": "https://github.com/toss/es-toolkit/tree/main/packages/es-toolkit",
     "ios": true,
     "android": true,
     "web": true,
@@ -21694,13 +21694,6 @@
     "swiftPM": false
   },
   {
-    "githubUrl": "https://github.com/OxyHQ/Bloom",
-    "npmPkg": "@oxy.so/bloom",
-    "ios": true,
-    "android": true,
-    "web": true
-  },
-  {
     "githubUrl": "https://github.com/JubaKitiashvili/expo-pretext",
     "examples": ["https://github.com/JubaKitiashvili/expo-pretext/tree/main/example"],
     "ios": true,
@@ -24385,12 +24378,6 @@
     "expoGo": true
   },
   {
-    "githubUrl": "https://github.com/huextrat/expo-inline-video",
-    "examples": ["https://github.com/huextrat/expo-inline-video/tree/main/example"],
-    "ios": true,
-    "tvos": true
-  },
-  {
     "githubUrl": "https://github.com/Code-Axolot-Team/devreply-react-native",
     "npmPkg": "@devreply/react-native",
     "examples": ["https://github.com/Code-Axolot-Team/devreply-react-native/tree/HEAD/example"],
@@ -25956,12 +25943,6 @@
     "expoGo": true
   },
   {
-    "githubUrl": "https://github.com/MaxMB15/Quietmark/tree/main/packages/expo-quietmark",
-    "examples": ["https://github.com/MaxMB15/Quietmark/tree/main/packages/expo-quietmark/example"],
-    "ios": true,
-    "android": true
-  },
-  {
     "githubUrl": "https://github.com/kapooraryan/react-native-system-contact-picker",
     "npmPkg": "@kapooraryan/react-native-contact-picker",
     "examples": [
@@ -26002,15 +25983,6 @@
     "images": [
       "https://raw.githubusercontent.com/GetStream/stream-video-js/main/sample-apps/react-native/dogfood/fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png",
       "https://raw.githubusercontent.com/GetStream/stream-video-js/main/sample-apps/react-native/dogfood/fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png"
-    ],
-    "ios": true,
-    "android": true
-  },
-  {
-    "githubUrl": "https://github.com/aselsherif/react-native-cardlens/tree/main/packages/react-native-cardlens",
-    "examples": ["https://github.com/aselsherif/react-native-cardlens/tree/main/apps/example"],
-    "images": [
-      "https://raw.githubusercontent.com/aselsherif/react-native-cardlens/main/docs/assets/demo.gif"
     ],
     "ios": true,
     "android": true
@@ -26301,12 +26273,6 @@
     "dev": true
   },
   {
-    "githubUrl": "https://github.com/binyamfeyissa/Glacia/tree/main/packages/native",
-    "npmPkg": "glacia-native",
-    "ios": true,
-    "android": true
-  },
-  {
     "githubUrl": "https://github.com/RakaDoank/bcrypt.rn/tree/main/package",
     "npmPkg": "bcrypt.rn",
     "examples": ["https://github.com/RakaDoank/bcrypt.rn/tree/main/example"],
@@ -26480,7 +26446,6 @@
   },
   {
     "githubUrl": "https://github.com/clancywist/expo-picture-in-picture/tree/main/packages/expo-picture-in-picture",
-    "npmPkg": "expo-picture-in-picture",
     "examples": ["https://github.com/clancywist/expo-picture-in-picture/tree/main/example"],
     "images": [
       "https://raw.githubusercontent.com/clancywist/expo-picture-in-picture/main/docs/demo.gif"
