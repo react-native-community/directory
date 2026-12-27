@@ -26460,5 +26460,19 @@
     "ios": true,
     "android": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/adithyavis/reanimated-tab-view",
+    "examples": ["https://github.com/adithyavis/reanimated-tab-view/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/adithyavis/reanimated-tab-view/main/assets/collapsible_header.gif",
+      "https://raw.githubusercontent.com/adithyavis/reanimated-tab-view/main/assets/dynamic_tab_width.gif",
+      "https://raw.githubusercontent.com/adithyavis/reanimated-tab-view/main/assets/smooth_jump.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
