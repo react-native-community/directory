@@ -26460,5 +26460,13 @@
     "ios": true,
     "android": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/adithyavis/react-native-canvas-kit",
+    "examples": ["https://github.com/adithyavis/react-native-canvas-kit/tree/main/example"],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
