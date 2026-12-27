@@ -26453,5 +26453,21 @@
     "ios": true,
     "newArchitecture": "new-arch-only",
     "configPlugin": true
+  },
+  {
+    "githubUrl": "https://github.com/founden-bot/snapapp-annotate/tree/main/react-native",
+    "npmPkg": "react-native-image-markup",
+    "examples": [
+      "https://github.com/founden-bot/snapapp-annotate/tree/main/examples/expo-photos",
+      "https://snapapp.im/annotate/react-native"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/founden-bot/snapapp-annotate/main/react-native/images/iphone-pair.png"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true,
+    "newArchitecture": true
   }
 ]
