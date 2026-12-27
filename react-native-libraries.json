@@ -26482,5 +26482,15 @@
     "android": true,
     "web": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/syntum/phosphor",
+    "npmPkg": "@syntum/phosphor",
+    "examples": ["https://github.com/syntum/phosphor/tree/main/example"],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true,
+    "newArchitecture": true
   }
 ]
