@@ -134,13 +134,15 @@ export default function StatisticsScene({ statistic }: Props) {
           sortByValue={false}
           reverseOrder
         />
-        <StatisticChartHeader title="Maintenance status" large />
+        <StatisticChartHeader title="Update cadency and maintenance status" large />
         <StatisticsBarChart
-          data={[
-            { label: 'Maintained', count: statistic.total - statistic.unmaintained },
-            { label: 'Unmaintained', count: statistic.unmaintained, secondary: true },
-          ]}
+          data={statistic.updateBuckets.map(bucket => ({
+            ...bucket,
+            secondary: bucket.label === 'Unmaintained',
+          }))}
           total={statistic.total}
+          sortByValue={false}
+          reverseOrder
         />
         <StatisticChartHeader
           title="Swift Package Manager support"
