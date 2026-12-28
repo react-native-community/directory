@@ -26494,6 +26494,19 @@
     "newArchitecture": true
   },
   {
+    "githubUrl": "https://github.com/singh29gurman/react-native-nitro-linear-gradient",
+    "examples": [
+      "https://github.com/singh29gurman/react-native-nitro-linear-gradient/tree/main/example"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/singh29gurman/react-native-nitro-linear-gradient/main/images/example.png",
+      "https://raw.githubusercontent.com/singh29gurman/react-native-nitro-linear-gradient/main/images/example-animated.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
+  },
+  {
     "githubUrl": "https://github.com/patine-ui/patine/tree/master/packages/ui",
     "npmPkg": "patine-ui",
     "examples": ["https://github.com/patine-ui/patine/tree/master/apps/example"],
