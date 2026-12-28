@@ -48,7 +48,7 @@
 - Query params are defined centrally in `types/index.ts` (`Query`, `QueryOrder`).
 - Filtering behavior lives in `util/search.ts`.
 - Filter button definitions and labels live in `components/Filters/helpers.ts`.
-- Query normalization is intentionally minimal in `util/parseQueryParams.ts`.
+- Query normalization is intentionally minimal in `util/queryParams.ts`.
 - If you add, remove, or rename a filter or sort option, update the relevant set together:
   - `types/index.ts`
   - `components/Filters/helpers.ts`

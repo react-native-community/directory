@@ -26455,6 +26455,73 @@
     "configPlugin": true
   },
   {
+    "githubUrl": "https://github.com/l2hyunwoo/nitro-webview",
+    "examples": ["https://github.com/l2hyunwoo/nitro-webview/tree/main/example"],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/adithyavis/reanimated-tab-view",
+    "examples": ["https://github.com/adithyavis/reanimated-tab-view/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/adithyavis/reanimated-tab-view/main/assets/collapsible_header.gif",
+      "https://raw.githubusercontent.com/adithyavis/reanimated-tab-view/main/assets/dynamic_tab_width.gif",
+      "https://raw.githubusercontent.com/adithyavis/reanimated-tab-view/main/assets/smooth_jump.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true,
+    "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/adithyavis/react-native-canvas-kit",
+    "examples": ["https://github.com/adithyavis/react-native-canvas-kit/tree/main/example"],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/syntum/phosphor",
+    "npmPkg": "@syntum/phosphor",
+    "examples": ["https://github.com/syntum/phosphor/tree/main/example"],
+
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true,
+    "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/singh29gurman/react-native-nitro-linear-gradient",
+    "examples": [
+      "https://github.com/singh29gurman/react-native-nitro-linear-gradient/tree/main/example"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/singh29gurman/react-native-nitro-linear-gradient/main/images/example.png",
+      "https://raw.githubusercontent.com/singh29gurman/react-native-nitro-linear-gradient/main/images/example-animated.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/patine-ui/patine/tree/master/packages/ui",
+    "npmPkg": "patine-ui",
+    "examples": ["https://github.com/patine-ui/patine/tree/master/apps/example"],
+    "images": [
+      "https://raw.githubusercontent.com/patine-ui/patine/master/.github/readme/calendar.webp",
+      "https://raw.githubusercontent.com/patine-ui/patine/master/.github/readme/bottom-sheet.webp",
+      "https://raw.githubusercontent.com/patine-ui/patine/master/.github/readme/sortable-list.webp"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
+  },
+  {
     "githubUrl": "https://github.com/founden-bot/snapapp-annotate/tree/main/react-native",
     "npmPkg": "react-native-image-markup",
     "examples": [
