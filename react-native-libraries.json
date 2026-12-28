@@ -26505,5 +26505,19 @@
     "ios": true,
     "android": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/patine-ui/patine/tree/master/packages/ui",
+    "npmPkg": "patine-ui",
+    "examples": ["https://github.com/patine-ui/patine/tree/master/apps/example"],
+    "images": [
+      "https://raw.githubusercontent.com/patine-ui/patine/master/.github/readme/calendar.webp",
+      "https://raw.githubusercontent.com/patine-ui/patine/master/.github/readme/bottom-sheet.webp",
+      "https://raw.githubusercontent.com/patine-ui/patine/master/.github/readme/sortable-list.webp"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
   }
 ]
