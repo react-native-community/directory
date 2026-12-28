@@ -4,6 +4,7 @@ import data from '~/assets/data.json';
 import dependants from '~/assets/dependants.json';
 import { type DataAssetType, type StatisticBucketType, type StatisticResultType } from '~/types';
 import { DEFAULT_RESPONSE_CACHE_HEADER } from '~/util/Constants';
+import { TimeRange } from '~/util/datetime';
 import { getNewArchSupportStatus, NewArchSupportStatus } from '~/util/newArchStatus';
 import { getSwiftPMSupport } from '~/util/swiftPMStatus';
 
@@ -30,6 +31,14 @@ const BUNDLE_SIZE_BUCKETS = [
   { label: '5-10 MB', min: 5_000_000, max: 9_999_999 },
   { label: '10+ MB', min: 10_000_000, max: Number.POSITIVE_INFINITY },
 ];
+const UPDATE_BUCKET_RANGES = [
+  { label: 'Last week', maxDays: 7 },
+  { label: 'Last month', maxDays: 30 },
+  { label: 'Last 6 months', maxDays: 183 },
+  { label: 'Last year', maxDays: 365 },
+  { label: 'Last 2 years', maxDays: 730 },
+];
+const UPDATE_BUCKET_LABELS = [...UPDATE_BUCKET_RANGES.map(({ label }) => label), 'Unmaintained'];
 
 export default function handler(_: NextApiRequest, res: NextApiResponse) {
   const result: StatisticResultType = {
@@ -82,15 +91,18 @@ export default function handler(_: NextApiRequest, res: NextApiResponse) {
     scoreBuckets: createBuckets(SCORE_BUCKET_LABELS),
     dependencyBuckets: createBuckets([...DEPENDENCY_BUCKETS.map(({ label }) => label), 'Unknown']),
     bundleSizeBuckets: createBuckets([...BUNDLE_SIZE_BUCKETS.map(({ label }) => label), 'Unknown']),
+    updateBuckets: createBuckets(UPDATE_BUCKET_LABELS),
     licenseBuckets: [],
     topDependedOnPackages: [],
   };
 
+  const currentTime = Date.now();
   const libraryNames = new Set(DATASET.libraries.map(library => library.npmPkg.toLowerCase()));
 
   DATASET.libraries.forEach(library => {
     result.total++;
     incrementBucket(result.licenseBuckets, getLicenseLabel(library.github.license));
+    incrementUpdateBucket(result.updateBuckets, library.github.stats.updatedAt, currentTime);
     const scoreBucketIndex = Math.min(Math.max(Math.floor(library.score / 10), 0), 9);
     result.scoreBuckets[scoreBucketIndex].count++;
     incrementRangeBucket(
@@ -284,6 +296,25 @@ function incrementRangeBucket(
       ? ranges.findIndex(range => value >= range.min && value <= range.max)
       : -1;
   const bucketIndex = rangeIndex === -1 ? buckets.length - 1 : rangeIndex;
+
+  buckets[bucketIndex].count++;
+}
+
+function incrementUpdateBucket(
+  buckets: StatisticBucketType[],
+  updatedAt: Date | string,
+  currentTime: number
+) {
+  const updatedTime = new Date(updatedAt).getTime();
+
+  if (!Number.isFinite(updatedTime)) {
+    buckets[buckets.length - 1].count++;
+    return;
+  }
+
+  const daysAgo = (currentTime - updatedTime) / (TimeRange.DAY * 1000);
+  const rangeIndex = UPDATE_BUCKET_RANGES.findIndex(range => daysAgo <= range.maxDays);
+  const bucketIndex = rangeIndex === -1 ? UPDATE_BUCKET_RANGES.length : rangeIndex;
 
   buckets[bucketIndex].count++;
 }

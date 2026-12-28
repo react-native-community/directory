@@ -210,6 +210,7 @@ The response also includes distribution arrays used for statistic page. Each ent
 - `scoreBuckets` - Directory Score ranges from `0-10` through `90-100`, lower bounds are inclusive, upper bounds are exclusive except that the final range includes scores of 100.
 - `dependencyBuckets` - dependency counts grouped as `0`, `1-5`, `6-10`, `11-24`, and `25+`.
 - `bundleSizeBuckets` - npm package sizes grouped as `<100 kB`, `100-500 kB`, `500 kB-1 MB`, `1-5 MB`, `5-10 MB`, and `10+ MB`, using decimal units.
+- `updateBuckets` - libraries grouped by age of their last GitHub update: `Last week` (up to 7 days), `Last month` (over 7 up to 30 days), `Last 6 months` (over 30 up to 183 days), `Last year` (over 183 up to 365 days), `Last 2 years` (over 365 up to 730 days), and `Unmaintained` (over 730 days or an invalid update date).
 - `licenseBuckets` - libraries grouped by SPDX license identifier, with `Other` for unrecognized licenses and `No license` when no license is available.
 - `topDependedOnPackages` - up to 10 directory packages with the most dependants among other directory packages, ordered by dependant count descending. Each entry has a package-name `label` and a `count`.
 
@@ -276,6 +277,9 @@ The response also includes distribution arrays used for statistic page. Each ent
         "label": "0-10",
         "count": 1084,
       },
+      // ...
+    ],
+    "updateBuckets": [
       // ...
     ],
     "dependencyBuckets": [

@@ -1,4 +1,7 @@
 {
+  "@amplitude/plugin-session-replay-react-native": [
+    "@amplitude/analytics-react-native"
+  ],
   "@ant-design/icons-react-native": [
     "@ant-design/react-native"
   ],
@@ -63,9 +66,9 @@
     "expo"
   ],
   "@expo/fingerprint": [
+    "@codemagic/react-native-patch",
     "expo",
-    "otago",
-    "stim"
+    "otago"
   ],
   "@expo/html-elements": [
     "@bacons/mdx",
@@ -117,9 +120,7 @@
     "@appandflow/react-navigation-bottom-sheet",
     "@storybook/react-native",
     "@storybook/react-native-ui",
-    "@vokhuyet/react-native-messy",
     "bottom-sheet-stepper",
-    "heroui-native",
     "react-native-bottom-sheet-stack",
     "react-native-ficus-ui",
     "react-native-fintech-kit"
@@ -127,6 +128,7 @@
   "@gorhom/portal": [
     "@gorhom/bottom-sheet",
     "@mobile-reality/react-native-select-pro",
+    "@storybook/react-native",
     "@storybook/react-native-ui",
     "@storybook/react-native-ui-lite",
     "react-native-hold-menu",
@@ -162,7 +164,8 @@
     "react-native-collapsible-fluid-tabs",
     "react-native-legend-ruler-picker",
     "react-native-streaming-message-list",
-    "react-native-zoom-grid"
+    "react-native-zoom-grid",
+    "reanimated-tab-view"
   ],
   "@lingui/core": [
     "@lingui/react"
@@ -182,7 +185,8 @@
   ],
   "@lodev09/react-native-true-sheet": [
     "@hzblj/kara-ui",
-    "@kesha-antonov/react-native-chat"
+    "@kesha-antonov/react-native-chat",
+    "heroui-native"
   ],
   "@miblanchard/react-native-slider": [
     "expo-image-editor"
@@ -218,22 +222,27 @@
     "posthog-react-native"
   ],
   "@react-native-async-storage/async-storage": [
+    "@agent44/react-native",
     "@amplitude/analytics-react-native",
     "@amplitude/experiment-react-native-client",
     "@instantdb/react-native",
     "@kesha-antonov/react-native-chat",
     "@matter/react-native",
+    "@metricraven/react-native",
     "@onramp-sdk/react-native",
     "@plocks/ui",
     "@segment/analytics-react-native",
     "@segment/sovran-react-native",
     "@sendbird/uikit-react-native",
+    "@shotik/react-native",
     "@swmansion/react-native-detour",
     "@tapapplink/react-native",
+    "@tolinku/react-native-sdk",
     "@walletconnect/react-native-compat",
     "apparent-expo",
     "insert-affiliate-react-native-sdk",
     "keychain-synced-storage",
+    "linkhopp-react-native",
     "mixpanel-react-native",
     "posthog-react-native",
     "react-native-apikit",
@@ -265,6 +274,7 @@
     "@kesha-antonov/react-native-chat",
     "@sendbird/uikit-react-native",
     "insert-affiliate-react-native-sdk",
+    "linkhopp-react-native",
     "react-native-inapp-inspector",
     "react-native-netwatch",
     "stream-chat-react-native"
@@ -280,6 +290,7 @@
   ],
   "@react-native-community/datetimepicker": [
     "@shoutem/ui",
+    "@storybook/react-native",
     "react-native-form0",
     "react-native-modal-datetime-picker",
     "react-native-wheel-pick"
@@ -295,10 +306,12 @@
     "@bugsnag/react-native-performance",
     "@instantdb/react-native",
     "@matter/react-native",
-    "@oxy.so/bloom",
+    "@plocks/ui",
     "@reown/appkit-wagmi-react-native",
     "@seenn/react-native",
     "@sendbird/uikit-react-native",
+    "@shotik/react-native",
+    "@stream-io/video-react-native-sdk",
     "@walletconnect/react-native-compat",
     "insert-affiliate-react-native-sdk",
     "react-native-flash-reels",
@@ -311,15 +324,9 @@
   "@react-native-community/push-notification-ios": [
     "react-native-push-notification"
   ],
-  "@react-native-community/slider": [
-    "@flixsrota/player",
-    "expo-video-player",
-    "react-native-ficus-ui",
-    "react-native-kvideo",
-    "react-native-nitro-sound"
-  ],
   "@react-native-documents/picker": [
     "@sendbird/uikit-react-native",
+    "react-native-audio-effects",
     "stream-chat-react-native"
   ],
   "@react-native-drivekit/core": [
@@ -346,6 +353,7 @@
     "@react-native-firebase/perf",
     "@react-native-firebase/remote-config",
     "@react-native-firebase/storage",
+    "@stream-io/video-react-native-sdk",
     "react-native-notify-sphere",
     "react-native-related-digital"
   ],
@@ -357,6 +365,7 @@
   ],
   "@react-native-firebase/messaging": [
     "@sendbird/uikit-react-native",
+    "@stream-io/video-react-native-sdk",
     "react-native-notify-sphere",
     "react-native-related-digital"
   ],
@@ -389,6 +398,7 @@
   ],
   "@react-native/normalize-colors": [
     "@bacons/apple-targets",
+    "@rootnative/web",
     "@tamagui/animations-reanimated",
     "expo-router",
     "expo-system-ui",
@@ -402,6 +412,7 @@
     "react-native-curved-bottom-bar",
     "react-native-magic-tab-bar",
     "react-native-motion-tabs",
+    "react-native-shrinking-tab-bar",
     "rn-wave-bottom-bar"
   ],
   "@react-navigation/core": [
@@ -445,6 +456,7 @@
     "@shopify/react-native-performance-navigation",
     "@shoutem/ui",
     "expo-observe",
+    "expo-stacked-sheets",
     "posthog-react-native",
     "react-native-animated-nav-tab-bar",
     "react-native-animation-catalog",
@@ -463,6 +475,7 @@
     "scandit-react-native-datacapture-barcode"
   ],
   "@react-navigation/native-stack": [
+    "expo-stacked-sheets",
     "react-native-mapa",
     "react-native-marquee",
     "react-native-screen-choreography"
@@ -592,6 +605,9 @@
     "@rnmapbox/navigation",
     "react-native-mapa"
   ],
+  "@rootnative/inertia": [
+    "@rootnative/components"
+  ],
   "@rudderstack/rudder-sdk-react-native": [
     "@rudderstack/rudder-plugin-db-encryption-react-native"
   ],
@@ -602,7 +618,6 @@
     "@codeherence/react-native-header",
     "@fowusu/calendar-kit",
     "@marceloterreiro/flash-calendar",
-    "@oxy.so/bloom",
     "@plocks/ui",
     "@softwhere-uz/react-native-emoji-keyboard",
     "@the-sheet/flash-list-v2",
@@ -616,7 +631,8 @@
     "react-native-infinite-tab-view",
     "react-native-resource-calendar",
     "react-native-story-view",
-    "react-native-tree-multi-select"
+    "react-native-tree-multi-select",
+    "reanimated-tab-view"
   ],
   "@shopify/react-native-performance": [
     "@shopify/react-native-performance-navigation",
@@ -679,11 +695,18 @@
   "@testing-library/react-native": [
     "@pachun/react-native-use-app-lifecycle",
     "@rneui/base",
+    "@rootnative/inertia",
     "expo-router",
     "rn-selector"
   ],
   "@the-sheet/the-sheet": [
     "@the-sheet/flash-list-v2"
+  ],
+  "@use-voltra/android": [
+    "@use-voltra/android-client"
+  ],
+  "@use-voltra/ios": [
+    "@use-voltra/ios-client"
   ],
   "@vokhuyet/react-native-draw-overlay": [
     "@vokhuyet/react-native-draw-overlay"
@@ -799,11 +822,11 @@
   "expo": [
     "@afkcodes/timbre-cast",
     "@afkcodes/timbre-media-session",
+    "@ankhorage/zora",
     "@antardev/react-native-usage-stats",
     "@appandflow/expo-camera-characteristics",
     "@atproto/oauth-client-expo",
     "@avasapp/agent-bridge",
-    "@avasapp/react-native-otp-autofill",
     "@axonpack/expo-devtools",
     "@axonpack/in-app-updates",
     "@axonpack/preview",
@@ -830,7 +853,7 @@
     "@deskbtm/react-native-bottom-sheet",
     "@dev-plugins/apollo-client",
     "@dev-plugins/react-navigation",
-    "@doko/react-native-pdf-editor",
+    "@equationalapplications/expo-two-way-audio",
     "@expo/app-integrity",
     "@expo/dom-webview",
     "@expo/match-media",
@@ -844,8 +867,11 @@
     "@gfean/react-native-bundle-drop",
     "@gmisoftware/react-native-pay",
     "@goliapkg/sentori-expo",
+    "@googlemaps/react-native-navigation-sdk",
+    "@hailbell/react-native",
     "@hortemo/expo-photos",
     "@hotcodepush/expo-ota-updates",
+    "@howincodes/expo-dynamic-app-icon",
     "@hzblj/expo-app-icons",
     "@hzblj/expo-flags-kit",
     "@hzblj/expo-install-attribution",
@@ -861,20 +887,23 @@
     "@iterable/expo-plugin",
     "@kingstinct/react-native-activity-kit",
     "@kishannareshpal/expo-pdf",
+    "@logbrew/react-native",
     "@loqalabs/loqa-audio-bridge",
     "@loqalabs/loqa-expo-dsp",
     "@lugg/maps",
     "@magrinj/expo-quick-look",
     "@majornutcracker/react-native-selectable-text",
     "@maplibre/maplibre-react-native",
+    "@moonetix/react-native-offerwall",
     "@nandorojo/galeria",
     "@native-springs/shaders",
     "@notchip/expo-panoramic-stitcher",
     "@oleg_svetlichnyi/expo-icloud-storage",
     "@orbital-systems/react-native-esp-idf-provisioning",
-    "@oxy.so/bloom",
     "@playerdata/react-native-mcu-manager",
     "@prisma/react-native",
+    "@quietmark/react-native",
+    "@react-native-ai/apple",
     "@react-native-community/datetimepicker",
     "@react-native-firebase/analytics",
     "@react-native-firebase/app",
@@ -892,26 +921,32 @@
     "@roman.sytnyk/blur-app-in-recents",
     "@sbaiahmed1/react-native-biometrics",
     "@sentry/react-native",
+    "@shakebugs/react-native-shake",
     "@siteed/audio-studio",
     "@siteed/audio-ui",
     "@siteed/expo-audio-stream",
     "@situm/react-native",
     "@snowsuite/expo-libmpv",
     "@softwhere-uz/react-native-myid",
+    "@solutionforest/android-health-connect",
     "@stefanmartin/expo-video-compress",
     "@stefanmartin/expo-video-watermark",
+    "@stream-io/video-react-native-sdk",
     "@stripe/stripe-react-native",
     "@survicate/react-native-survicate",
     "@twilio/voice-react-native-sdk",
+    "@use-voltra/android-client",
+    "@use-voltra/ios-client",
     "@vonovak/react-native-theme-control",
     "@wcisco17/react-native-animation-video",
+    "@wiro-ai/wiro-react-native",
     "@wwdrew/expo-android-account-manager",
     "@wwdrew/expo-android-shared-preferences",
     "@wwdrew/expo-spotify-sdk",
-    "@xmtp/react-native-sdk",
     "apple-health",
     "bitmovin-player-react-native",
     "burnt",
+    "expo-accessory-setup",
     "expo-age-range",
     "expo-alikit",
     "expo-aliyun-oss",
@@ -919,6 +954,7 @@
     "expo-alternate-app-icons",
     "expo-android-keyboard-fix",
     "expo-android-pedometer",
+    "expo-app-functions",
     "expo-app-intents",
     "expo-apple-authentication",
     "expo-application",
@@ -936,6 +972,7 @@
     "expo-battery",
     "expo-beacon",
     "expo-better-auth-passkey",
+    "expo-ble-kit",
     "expo-block-store",
     "expo-blur",
     "expo-bonjour",
@@ -995,7 +1032,6 @@
     "expo-image-manipulator",
     "expo-image-picker",
     "expo-in-app-updates",
-    "expo-inline-video",
     "expo-insights",
     "expo-intent-launcher",
     "expo-ios-visual-blur",
@@ -1043,6 +1079,7 @@
     "expo-paste-input",
     "expo-pencilkit-ui",
     "expo-phone-number-hint",
+    "expo-picture-in-picture",
     "expo-pip",
     "expo-playcore-in-app-update",
     "expo-pretext",
@@ -1059,8 +1096,8 @@
     "expo-running-kit",
     "expo-saf-scan",
     "expo-screen-capture",
-    "expo-screen-corner-radius",
     "expo-screen-orientation",
+    "expo-screen-time",
     "expo-secure-store",
     "expo-selectable-text",
     "expo-sensors",
@@ -1085,10 +1122,12 @@
     "expo-svga",
     "expo-symbols",
     "expo-system-ui",
+    "expo-tantivy",
     "expo-targets",
     "expo-task-manager",
     "expo-tencent-trtc",
     "expo-testflight",
+    "expo-text-selectable",
     "expo-three",
     "expo-totp",
     "expo-tracking-transparency",
@@ -1103,7 +1142,6 @@
     "expo-video-encoder",
     "expo-video-metadata",
     "expo-video-player",
-    "expo-video-thumbnails",
     "expo-video-thumbref",
     "expo-watermark",
     "expo-weather-kit",
@@ -1114,8 +1152,10 @@
     "freerasp-react-native",
     "jest-expo",
     "onesignal-expo-plugin",
+    "opuslib",
     "patch-project",
     "react-native-add-calendar-event",
+    "react-native-adjust",
     "react-native-android-widget",
     "react-native-app-clip",
     "react-native-apple-image-playground",
@@ -1124,6 +1164,7 @@
     "react-native-auto-skeleton",
     "react-native-capture-protection",
     "react-native-cloud-storage",
+    "react-native-cloud-sync",
     "react-native-custom-splash",
     "react-native-device-attest",
     "react-native-expo-braintree",
@@ -1142,14 +1183,20 @@
     "react-native-leap",
     "react-native-legal",
     "react-native-litert-lm",
+    "react-native-localize-date",
     "react-native-magic-tab-bar",
     "react-native-media-picker-kit",
+    "react-native-minimal-webview",
     "react-native-moyasar-apple-pay",
     "react-native-nano-icons",
+    "react-native-naver-login-turbo",
     "react-native-navigation-mode",
     "react-native-nitro-auth",
     "react-native-nitro-geolocation",
     "react-native-nitro-google-signin",
+    "react-native-nitro-sound",
+    "react-native-nitro-speech",
+    "react-native-nitro-sqlite",
     "react-native-notify-kit",
     "react-native-nsfw-detector",
     "react-native-ometria",
@@ -1159,11 +1206,15 @@
     "react-native-place-picker",
     "react-native-plaid-link-sdk",
     "react-native-pose-detection",
+    "react-native-push-doctor",
     "react-native-quick-crypto",
     "react-native-screenguard",
     "react-native-splash-screen-newarch",
+    "react-native-spritestudio",
+    "react-native-svg-app-icon",
     "react-native-svg-asset-plugin",
     "react-native-swipeable-actions",
+    "react-native-theme-reveal",
     "react-native-tiktok",
     "react-native-tuner-engine",
     "react-native-twilio-video-webrtc",
@@ -1176,11 +1227,9 @@
     "reanimated-color-picker",
     "rn-alarm-kit",
     "rn-fade-wrapper",
-    "rn-neo",
     "rn-pdf-reader-js",
     "rn-watch-connect",
     "stream-chat-expo",
-    "swiftui-react-native",
     "tinybase",
     "unified-ble-manager",
     "ytdlp-react-native"
@@ -1191,6 +1240,7 @@
   "expo-application": [
     "@axonpack/in-app-updates",
     "@clerk/expo",
+    "@shotik/react-native",
     "@swmansion/react-native-detour",
     "@walletconnect/react-native-compat",
     "apparent-expo",
@@ -1198,9 +1248,12 @@
     "expo-horizon-notifications",
     "expo-notifications",
     "expo-passkey",
-    "posthog-react-native"
+    "linkhopp-react-native",
+    "posthog-react-native",
+    "react-native-store-version"
   ],
   "expo-asset": [
+    "@ankhorage/zora",
     "@appandflow/expo-image-cropping",
     "@wcisco17/react-native-animation-video",
     "expo",
@@ -1218,10 +1271,12 @@
     "expo-three"
   ],
   "expo-audio": [
+    "@ankhorage/zora",
     "@kesha-antonov/react-native-chat",
     "@lodev09/expo-recorder",
     "@plocks/media",
     "@sendbird/uikit-react-native",
+    "react-native-permission-handler",
     "stream-chat-expo"
   ],
   "expo-auth-session": [
@@ -1231,11 +1286,11 @@
     "@sendbird/uikit-react-native",
     "@wcisco17/react-native-animation-video",
     "expo-video-player",
+    "react-native-permission-handler",
     "stream-chat-expo"
   ],
   "expo-blur": [
     "@kesha-antonov/react-native-chat",
-    "@oxy.so/bloom",
     "@wcisco17/react-native-animation-video",
     "expo-onboarding",
     "heroui-native",
@@ -1243,6 +1298,7 @@
     "react-native-hold-menu",
     "react-native-nsfw-detector",
     "react-native-pip-view",
+    "react-native-shrinking-tab-bar",
     "toastiva"
   ],
   "expo-build-properties": [
@@ -1252,8 +1308,12 @@
     "pushy-expo-plugin",
     "react-native-twilio-video-webrtc"
   ],
+  "expo-calendar": [
+    "react-native-permission-handler"
+  ],
   "expo-camera": [
-    "@notchip/expo-panoramic-stitcher"
+    "@notchip/expo-panoramic-stitcher",
+    "react-native-permission-handler"
   ],
   "expo-checkbox": [
     "react-native-custom-select"
@@ -1262,7 +1322,6 @@
     "@axonpack/expo-devtools",
     "@codearcade/expo-markdown",
     "@kesha-antonov/react-native-chat",
-    "@oxy.so/bloom",
     "@plocks/ui",
     "@sendbird/uikit-react-native",
     "@swmansion/react-native-detour",
@@ -1277,6 +1336,7 @@
     "@swmansion/react-native-detour",
     "@wcisco17/react-native-animation-video",
     "expo",
+    "expo-app-force-update",
     "expo-asset",
     "expo-auth-session",
     "expo-azure-blob-storage",
@@ -1292,6 +1352,9 @@
     "react-native-suggester",
     "react-native-version-check-expo",
     "rn-pdf-reader-js"
+  ],
+  "expo-contacts": [
+    "react-native-permission-handler"
   ],
   "expo-crypto": [
     "@clerk/expo",
@@ -1310,6 +1373,7 @@
     "@exponotify/sdk",
     "@kesha-antonov/react-native-chat",
     "@qvac/sdk",
+    "@shotik/react-native",
     "@swmansion/react-native-detour",
     "expo-foreground-actions",
     "expo-passkey",
@@ -1329,11 +1393,13 @@
     "@couch-kit/host",
     "@kesha-antonov/react-native-chat",
     "@notchip/expo-panoramic-stitcher",
+    "@plocks/ui",
     "@pose-tracker/react-native-pose-estimation",
     "@pose-tracker/react-native-pose-estimation-light",
     "@qvac/sdk",
     "@sendbird/uikit-react-native",
     "@tryheliumai/paywall-sdk-react-native",
+    "@wiro-ai/wiro-react-native",
     "expo",
     "expo-asset-utils",
     "expo-azure-blob-storage",
@@ -1344,6 +1410,7 @@
     "expo-video-metadata",
     "posthog-react-native",
     "react-native-appwrite",
+    "rn-easy-ai",
     "rn-pdf-reader-js",
     "stream-chat-expo"
   ],
@@ -1351,7 +1418,6 @@
     "@dahab-tech/react-native-media-editor",
     "@expo/router-server",
     "@expo/vector-icons",
-    "@oxy.so/bloom",
     "expo",
     "expo-asset-utils",
     "expo-reanimated-side-menu",
@@ -1366,13 +1432,13 @@
   ],
   "expo-glass-effect": [
     "expo-router",
-    "react-native-magic-tab-bar"
+    "react-native-magic-tab-bar",
+    "react-native-shrinking-tab-bar"
   ],
   "expo-haptics": [
     "@howljs/calendar-kit",
     "@kesha-antonov/react-native-chat",
     "@notchip/expo-panoramic-stitcher",
-    "@oxy.so/bloom",
     "@plocks/media",
     "@plocks/ui",
     "react-native-hold-menu",
@@ -1387,11 +1453,11 @@
   "expo-image": [
     "@blazejkustra/react-native-onboarding",
     "@hzblj/kara-ui",
-    "@kesha-antonov/react-native-chat",
-    "@oxy.so/bloom"
+    "@kesha-antonov/react-native-chat"
   ],
   "expo-image-manipulator": [
     "@appandflow/expo-image-cropping",
+    "@plocks/ui",
     "@sendbird/uikit-react-native",
     "expo-image-editor",
     "stream-chat-expo"
@@ -1401,8 +1467,13 @@
     "@kesha-antonov/react-native-chat",
     "@react-native-blocks/blocks",
     "@sendbird/uikit-react-native",
+    "@shotik/react-native",
     "expo-azure-blob-storage",
+    "react-native-permission-handler",
     "stream-chat-expo"
+  ],
+  "expo-intent-launcher": [
+    "@clerk/expo"
   ],
   "expo-json-utils": [
     "expo-manifests"
@@ -1434,10 +1505,12 @@
   ],
   "expo-local-authentication": [
     "@clerk/expo",
-    "expo-passkey"
+    "expo-passkey",
+    "react-native-agent-guard"
   ],
   "expo-localization": [
     "@axonpack/in-app-updates",
+    "@shotik/react-native",
     "@swmansion/react-native-detour",
     "apparent-expo",
     "expo-numerator",
@@ -1446,7 +1519,8 @@
   ],
   "expo-location": [
     "@kesha-antonov/react-native-chat",
-    "@teovilla/react-native-web-maps"
+    "@teovilla/react-native-web-maps",
+    "react-native-permission-handler"
   ],
   "expo-manifests": [
     "expo-brownfield",
@@ -1454,6 +1528,7 @@
     "expo-updates"
   ],
   "expo-maps": [
+    "@ankhorage/zora",
     "expo-maps-routes"
   ],
   "expo-media-control": [
@@ -1462,6 +1537,7 @@
   "expo-media-library": [
     "@kesha-antonov/react-native-chat",
     "@sendbird/uikit-react-native",
+    "react-native-permission-handler",
     "stream-chat-expo"
   ],
   "expo-navigation-bar": [
@@ -1469,15 +1545,18 @@
   ],
   "expo-network": [
     "@better-auth/expo",
-    "@couch-kit/host"
+    "@couch-kit/host",
+    "@shotik/react-native"
   ],
   "expo-notifications": [
     "@exponotify/sdk",
     "@pachun/use-expo-push-notifications",
     "@sendbird/uikit-react-native",
+    "@stream-io/video-react-native-sdk",
     "expo-callkit-telecom",
     "native-notify",
-    "react-native-appwrite"
+    "react-native-appwrite",
+    "react-native-permission-handler"
   ],
   "expo-router": [
     "@expo/router-server",
@@ -1485,14 +1564,15 @@
     "@hzblj/kara-ui",
     "@lodev09/react-native-true-sheet",
     "@otfdashkit/ui-native",
-    "@oxy.so/bloom",
     "@sentry/react-native",
+    "@shotik/react-native",
     "apparent-expo",
     "expo-observe",
     "react-native-grab",
     "react-native-magic-tab-bar",
     "react-native-preflight",
-    "react-native-screen-choreography"
+    "react-native-screen-choreography",
+    "react-native-screen-transitions"
   ],
   "expo-screen-orientation": [
     "@appandflow/react-native-magic-scroll",
@@ -1502,6 +1582,7 @@
   "expo-secure-store": [
     "@better-auth/expo",
     "@clerk/expo",
+    "@shotik/react-native",
     "expo-lite-data-store",
     "expo-passkey",
     "react-native-apikit",
@@ -1509,12 +1590,18 @@
   ],
   "expo-sensors": [
     "@notchip/expo-panoramic-stitcher",
+    "@plocks/ui",
     "react-native-accelerometer-parallax",
-    "react-native-mapa"
+    "react-native-mapa",
+    "react-native-permission-handler"
   ],
   "expo-sharing": [
     "@kesha-antonov/react-native-chat",
+    "@plocks/ui",
     "stream-chat-expo"
+  ],
+  "expo-speech-recognition": [
+    "react-native-permission-handler"
   ],
   "expo-sqlite": [
     "@vitrion/expo-state-mcp",
@@ -1542,29 +1629,31 @@
     "expo-horizon-location",
     "expo-location"
   ],
+  "expo-tracking-transparency": [
+    "react-native-permission-handler"
+  ],
   "expo-updates": [
     "@pachun/simple-expo-update",
     "@sentry/react-native",
+    "@shotik/react-native",
     "apparent-expo",
+    "expo-targets",
     "posthog-react-native"
   ],
   "expo-video": [
+    "@ankhorage/zora",
     "@dahab-tech/react-native-media-editor",
     "@kesha-antonov/react-native-chat",
-    "@oxy.so/bloom",
     "@plocks/ui",
     "@sendbird/uikit-react-native",
+    "@stream-io/video-react-native-sdk",
     "rn-story",
     "stream-chat-expo"
-  ],
-  "expo-video-thumbnails": [
-    "@sendbird/uikit-react-native"
   ],
   "expo-web-browser": [
     "@atproto/oauth-client-expo",
     "@better-auth/expo",
     "@clerk/expo",
-    "@oxy.so/bloom",
     "expo-atproto-auth",
     "expo-auth-session"
   ],
@@ -1577,6 +1666,7 @@
     "@react-navigation/core",
     "@react-navigation/devtools",
     "@react-navigation/native",
+    "@storybook/react-native",
     "easy-peasy",
     "react-native-responsive-linechart",
     "supastash"
@@ -1607,7 +1697,8 @@
   "i18next": [
     "react-i18next",
     "react-native-dev-lens",
-    "react-native-moyasar-sdk"
+    "react-native-moyasar-sdk",
+    "rozenite-i18n-devtools"
   ],
   "immer": [
     "@aws-amplify/datastore",
@@ -1634,7 +1725,8 @@
   ],
   "llama.rn": [
     "@react-native-ai/llama",
-    "react-native-audio-agent"
+    "react-native-audio-agent",
+    "rn-easy-ai"
   ],
   "lodash": [
     "@10play/tentap-editor",
@@ -1698,11 +1790,11 @@
   ],
   "lottie-react-native": [
     "@attarchi/react-native-lottie-splash-screen",
-    "@oxy.so/bloom",
     "@rn-toolkit/react-native-lottie-splash-screen",
     "@shoutem/ui"
   ],
   "lucide-react-native": [
+    "@luce-ui/input-bar",
     "expo-modern-table",
     "lucide-uniwind"
   ],
@@ -1714,9 +1806,11 @@
   "metro": [
     "@glyw/react-native-tabbed-section-list",
     "@sentry/react-native",
+    "posthog-react-native",
     "react-native-bundle-discovery",
     "react-native-svg-asset-plugin",
     "react-native-use-dom",
+    "react-native-worklets",
     "uniwind"
   ],
   "metro-bridge": [
@@ -1730,10 +1824,15 @@
   "native-base": [
     "react-native-form0"
   ],
+  "native-liquid-glass": [
+    "native-glass-button",
+    "native-segmented-control",
+    "native-slider",
+    "native-tab-bar"
+  ],
   "nativewind": [
     "@legendapp/motion",
     "@nkzw/stack",
-    "@oxy.so/bloom",
     "react-native-ease"
   ],
   "navigation": [
@@ -1747,9 +1846,6 @@
   ],
   "navigation-react-native": [
     "react-native-ridge-navigation"
-  ],
-  "posthog-react-native-session-replay": [
-    "posthog-react-native"
   ],
   "react-compiler-runtime": [
     "react-native-streaming-message-list",
@@ -1768,6 +1864,7 @@
     "react-native-feedback-reporter"
   ],
   "react-i18next": [
+    "localize-dev",
     "react-native-dev-lens",
     "react-native-moyasar-sdk"
   ],
@@ -1878,9 +1975,6 @@
     "@sendbird/uikit-react-native",
     "react-native-feedback-hub"
   ],
-  "react-native-css": [
-    "@oxy.so/bloom"
-  ],
   "react-native-device-info": [
     "@shoutem/ui",
     "@swmansion/react-native-detour",
@@ -1889,9 +1983,9 @@
     "posthog-react-native",
     "react-native-check-version",
     "react-native-debugger",
-    "react-native-executorch",
     "react-native-notify-sphere",
     "react-native-onyx",
+    "react-native-store-version",
     "sp-react-native-in-app-updates"
   ],
   "react-native-draggable-flatlist": [
@@ -1920,6 +2014,9 @@
   ],
   "react-native-emoji-selector": [
     "@react-native-blocks/blocks"
+  ],
+  "react-native-enriched-html": [
+    "@ankhorage/zora"
   ],
   "react-native-enriched-markdown": [
     "react-native-streamdown"
@@ -1950,6 +2047,7 @@
     "redux-flipper"
   ],
   "react-native-fs": [
+    "@cometchat/chat-uikit-react-native",
     "@pose-tracker/react-native-pose-estimation",
     "@pose-tracker/react-native-pose-estimation-light",
     "react-native-3d-model-view",
@@ -1992,11 +2090,11 @@
     "@lodev09/expo-recorder",
     "@mathnotes/mobile-ink",
     "@mindinventory/react-native-awesome-clock",
+    "@mironlive/react-native-swipe-select",
     "@novev9/react-native-instagram-stories",
     "@openspacelabs/react-native-zoomable-view",
     "@orionarm/react-native-collapse-tabs",
     "@osamaq/drag-select",
-    "@oxy.so/bloom",
     "@pagopa/io-app-design-system",
     "@plocks/carousel",
     "@plocks/ui",
@@ -2005,6 +2103,7 @@
     "@react-native-blocks/core",
     "@react-navigation/drawer",
     "@react-navigation/stack",
+    "@rootnative/impulse",
     "@shopify/react-native-performance-navigation-drawer",
     "@shoutem/ui",
     "@showtime-xyz/tab-view",
@@ -2013,6 +2112,7 @@
     "@splicer97/react-native-switch",
     "@storybook/react-native",
     "@storybook/react-native-ui",
+    "@stream-io/video-react-native-sdk",
     "@super-calendar/native",
     "@the-sheet/flash-list-v2",
     "@the-sheet/the-sheet",
@@ -2025,8 +2125,10 @@
     "expo-modern-table",
     "expo-router",
     "expo-skia-charts",
+    "expo-stacked-sheets",
     "heroui-native",
     "magic-modal",
+    "patine-ui",
     "pressto",
     "react-native-3d",
     "react-native-actions-sheet",
@@ -2036,11 +2138,13 @@
     "react-native-android-liquid-glass-range-slider",
     "react-native-animated-glow",
     "react-native-animation-catalog",
+    "react-native-audio-effects",
     "react-native-awesome-gallery",
     "react-native-awesome-slider",
     "react-native-body-parts-anatomy",
     "react-native-bottom-sheet-stack",
     "react-native-bread",
+    "react-native-canvas-kit",
     "react-native-chatty",
     "react-native-chess-kit",
     "react-native-collapsible-fluid-tabs",
@@ -2066,11 +2170,11 @@
     "react-native-head-tab-view",
     "react-native-header-motion",
     "react-native-hold-menu",
-    "react-native-image-comparison",
     "react-native-image-preview-reanimated",
     "react-native-images-preview",
     "react-native-infinite-pager",
     "react-native-interactable-reanimated",
+    "react-native-kanban",
     "react-native-kanban-dnd",
     "react-native-livechart",
     "react-native-lumen",
@@ -2080,6 +2184,7 @@
     "react-native-notificated",
     "react-native-notifier",
     "react-native-pan-pinch-view",
+    "react-native-peek-menu",
     "react-native-photos-gallery",
     "react-native-pinch-viewer",
     "react-native-pip-view",
@@ -2122,6 +2227,7 @@
     "react-native-zoom-reanimated",
     "reanimated-bottom-sheet",
     "reanimated-color-picker",
+    "reanimated-tab-view",
     "rn-bounceable",
     "rn-float-box",
     "rn-segmented-control",
@@ -2221,7 +2327,6 @@
     "@deskbtm/react-native-bottom-sheet",
     "@impulse-ui-native/toolkit",
     "@kesha-antonov/react-native-chat",
-    "@oxy.so/bloom",
     "@saulzayn/rn-keyboard-form",
     "@vokhuyet/react-native-messy",
     "react-native-bottom-sheet-stack",
@@ -2289,6 +2394,7 @@
   "react-native-mmkv": [
     "@atproto/oauth-client-expo",
     "@sendbird/uikit-react-native",
+    "@shotik/react-native",
     "expo-atproto-auth",
     "react-native-apikit",
     "react-native-nitro-sync",
@@ -2327,9 +2433,6 @@
     "react-native-nitro-http-server",
     "react-native-nitro-net"
   ],
-  "react-native-nitro-http-server": [
-    "@couch-kit/host"
-  ],
   "react-native-nitro-image": [
     "react-native-glyph-ocr",
     "react-native-nitro-web-image",
@@ -2344,12 +2447,12 @@
     "@clarionhq/azure",
     "@clarionhq/recognizer",
     "@clarionhq/recorder",
-    "@couch-kit/host",
     "@dawidzawada/bonjour-zeroconf",
     "@doko/react-native-pdf-editor",
     "@flitzinteractive/react-native-nitro-html-pdf",
     "@gmessier/nitro-speech",
     "@gmisoftware/react-native-pay",
+    "@huymobile/react-native-sms-retriever-nitro-module",
     "@hzblj/crypto-recovery",
     "@hzblj/crypto-vault",
     "@hzblj/nitro-crypto",
@@ -2366,6 +2469,7 @@
     "@rs-native-kit/version-check",
     "@sendbird/uikit-react-native",
     "@thatkid02/react-native-pdf-viewer",
+    "@vioku/react-native-escpos",
     "expo-document-scanner",
     "munim-bluetooth",
     "munim-ffmpeg",
@@ -2373,12 +2477,15 @@
     "munim-maps",
     "munim-pencilkit",
     "munim-wifi",
+    "nitro-webview",
     "react-native-add-calendar",
     "react-native-age-signals",
     "react-native-audio-agent",
     "react-native-audio-recorder-player",
     "react-native-better-clustering",
     "react-native-better-maps",
+    "react-native-better-pdf",
+    "react-native-ble-bonded",
     "react-native-ble-nitro",
     "react-native-bluetooth-state-manager",
     "react-native-cesium",
@@ -2433,6 +2540,7 @@
     "react-native-nitro-inspire-face",
     "react-native-nitro-ios-alarm-kit",
     "react-native-nitro-keyevent",
+    "react-native-nitro-linear-gradient",
     "react-native-nitro-map",
     "react-native-nitro-markdown",
     "react-native-nitro-media-kit",
@@ -2480,9 +2588,13 @@
     "react-native-sensitive-info",
     "react-native-shared-transition",
     "react-native-signal-scorer-lite",
+    "react-native-splash-motion",
     "react-native-sportscar",
+    "react-native-spritestudio",
     "react-native-ssl-manager",
     "react-native-superconfig",
+    "react-native-tgfx",
+    "react-native-tgfx-vision-camera",
     "react-native-ultrastore",
     "react-native-unistyles",
     "react-native-use-dom",
@@ -2492,10 +2604,13 @@
     "react-native-vision-camera-barcode-scanner",
     "react-native-vision-camera-face-detector",
     "react-native-vision-camera-location",
+    "react-native-vision-camera-mrz",
     "react-native-vision-camera-resizer",
     "react-native-vision-camera-worklets",
     "react-native-voice-activator",
+    "rn-easy-ai",
     "rn-nitro-location-enabler",
+    "swiftui-react-native",
     "vision-camera-ocr-plugin"
   ],
   "react-native-nitro-sound": [
@@ -2515,10 +2630,8 @@
   ],
   "react-native-pager-view": [
     "@orionarm/react-native-collapse-tabs",
-    "@oxy.so/bloom",
     "@react-navigation/material-top-tabs",
     "@showtime-xyz/tab-view",
-    "@vokhuyet/react-native-messy",
     "react-native-animation-catalog",
     "react-native-collapsible-tab-view",
     "react-native-ficus-ui",
@@ -2612,6 +2725,7 @@
     "@deskbtm/react-native-bottom-sheet",
     "@draftbit/ui",
     "@edwardloopez/react-native-coachmark",
+    "@flare-engine/react",
     "@georstat/react-native-image-cache",
     "@gorhom/bottom-sheet",
     "@gorhom/paper-onboarding",
@@ -2625,10 +2739,19 @@
     "@likashefqet/react-native-image-zoom",
     "@lodev09/expo-recorder",
     "@lodev09/react-native-true-sheet",
+    "@luce-ui/bot-avatar",
+    "@luce-ui/image-generator",
+    "@luce-ui/input-bar",
+    "@luce-ui/listening-wave",
+    "@luce-ui/magic-lasso",
+    "@luce-ui/shimmer-text",
+    "@luce-ui/stream-text",
+    "@luce-ui/working-glow",
     "@mathnotes/mobile-ink",
     "@mindinventory/react-native-awesome-clock",
     "@mindinventory/react-native-card-animation",
     "@mindinventory/react-native-tab-bar-interaction",
+    "@mironlive/react-native-swipe-select",
     "@mustapha-ghlissi/react-native-accordion",
     "@mustapha-ghlissi/react-native-select-picker",
     "@novev9/react-native-instagram-stories",
@@ -2636,7 +2759,6 @@
     "@orionarm/react-native-collapse-tabs",
     "@osamaq/drag-select",
     "@otfdashkit/ui-native",
-    "@oxy.so/bloom",
     "@pachun/reanimated-worklet-capture-guard",
     "@pagopa/io-app-design-system",
     "@plocks/carousel",
@@ -2645,6 +2767,9 @@
     "@rainbow-me/animated-charts",
     "@react-native-blocks/core",
     "@react-navigation/drawer",
+    "@rootnative/components",
+    "@rootnative/impulse",
+    "@rootnative/inertia",
     "@saulzayn/rn-keyboard-form",
     "@shopify/react-native-performance-navigation-drawer",
     "@showtime-xyz/tab-view",
@@ -2653,6 +2778,7 @@
     "@splicer97/react-native-switch",
     "@storybook/react-native",
     "@storybook/react-native-ui",
+    "@stream-io/video-react-native-sdk",
     "@super-calendar/native",
     "@tamagui/animations-reanimated",
     "@the-sheet/embedded-stack-navigator",
@@ -2674,6 +2800,8 @@
     "expo-router",
     "expo-skeleton-loading",
     "expo-skia-charts",
+    "expo-stacked-sheets",
+    "expo-styles",
     "expo-thinking-orbs",
     "heart-switch-react-native",
     "heroui-native",
@@ -2681,6 +2809,7 @@
     "moti",
     "motion-on-native",
     "number-flow-react-native",
+    "patine-ui",
     "pressto",
     "react-native-accelerometer-parallax",
     "react-native-actions-sheet",
@@ -2694,12 +2823,14 @@
     "react-native-animated-rolling-numbers",
     "react-native-animated-stopwatch-timer",
     "react-native-animation-catalog",
+    "react-native-audio-effects",
     "react-native-awesome-gallery",
     "react-native-awesome-slider",
     "react-native-better-clustering",
     "react-native-body-parts-anatomy",
     "react-native-bottom-sheet-stack",
     "react-native-bread",
+    "react-native-canvas-kit",
     "react-native-chat-typing-indicator",
     "react-native-chatty",
     "react-native-checkbox-reanimated",
@@ -2731,13 +2862,11 @@
     "react-native-gallery-toolkit",
     "react-native-gesture-image-viewer",
     "react-native-gifted-chat",
-    "react-native-graph",
     "react-native-halo-menu",
     "react-native-head-tab-view",
     "react-native-header-motion",
     "react-native-highlight-overlay",
     "react-native-hold-menu",
-    "react-native-image-comparison",
     "react-native-image-preview-reanimated",
     "react-native-images-preview",
     "react-native-infinite-material-tab",
@@ -2746,11 +2875,11 @@
     "react-native-inner-shadow",
     "react-native-interactable-reanimated",
     "react-native-irano",
+    "react-native-kanban",
     "react-native-kanban-dnd",
     "react-native-keyboard-controller",
     "react-native-liquid-gauge",
     "react-native-livechart",
-    "react-native-loader-collection",
     "react-native-lumen",
     "react-native-magic-tab-bar",
     "react-native-metrify",
@@ -2762,6 +2891,7 @@
     "react-native-ocr-fast",
     "react-native-pan-pinch-view",
     "react-native-paper-autocomplete",
+    "react-native-peek-menu",
     "react-native-photos-gallery",
     "react-native-pinch-viewer",
     "react-native-pip-view",
@@ -2789,6 +2919,7 @@
     "react-native-sheet-transitions",
     "react-native-shimmer-text",
     "react-native-shine",
+    "react-native-shrinking-tab-bar",
     "react-native-silk-dropdown",
     "react-native-simple-line-chart",
     "react-native-simple-map",
@@ -2801,6 +2932,7 @@
     "react-native-smooth-collapse",
     "react-native-snowfall",
     "react-native-sortables",
+    "react-native-spritestudio",
     "react-native-sticky-parallax-header",
     "react-native-sticky-table",
     "react-native-story-view",
@@ -2811,6 +2943,7 @@
     "react-native-swipe-calendar",
     "react-native-swipe-list-view",
     "react-native-tab-view-viewpager-adapter",
+    "react-native-tgfx",
     "react-native-ticker",
     "react-native-tooltiplize",
     "react-native-trays",
@@ -2828,6 +2961,7 @@
     "reanimated-bottom-sheet",
     "reanimated-collapsible-helpers",
     "reanimated-color-picker",
+    "reanimated-tab-view",
     "rn-bounceable",
     "rn-float-box",
     "rn-floating-input",
@@ -2879,8 +3013,10 @@
   ],
   "react-native-safe-area-context": [
     "@acertijosapps/react-native-bottom-tab-bar",
+    "@agent44/react-native",
     "@ahmat-2000/react-native-onboarding",
     "@ankhorage/zora",
+    "@ant-design/react-native",
     "@appandflow/expo-image-cropping",
     "@appandflow/react-native-magic-scroll",
     "@appandflow/react-navigation-bottom-sheet",
@@ -2892,6 +3028,7 @@
     "@dahab-tech/react-native-media-editor",
     "@deskbtm/react-native-bottom-sheet",
     "@fast-base/native",
+    "@flare-engine/react",
     "@flyerhq/react-native-keyboard-accessory-view",
     "@gluestack-ui/core",
     "@helpkit/helpkit-help-center-react-native",
@@ -2903,7 +3040,6 @@
     "@linhnguyen96114/react-native-phone-input",
     "@notchip/expo-panoramic-stitcher",
     "@novev9/react-native-instagram-stories",
-    "@oxy.so/bloom",
     "@pagopa/io-app-design-system",
     "@plocks/ui",
     "@react-navigation/bottom-tabs",
@@ -2914,9 +3050,11 @@
     "@react-navigation/stack",
     "@rn-vui/base",
     "@rneui/base",
+    "@rootnative/components",
     "@saulzayn/rn-keyboard-form",
     "@sendbird/uikit-react-native",
     "@sherlo/react-native-storybook",
+    "@shotik/react-native",
     "@shoutem/ui",
     "@softwhere-uz/react-native-emoji-keyboard",
     "@storybook/react-native",
@@ -2930,8 +3068,10 @@
     "expo-gaode-map-navigation",
     "expo-reanimated-side-menu",
     "expo-router",
+    "expo-stacked-sheets",
     "galio-framework",
     "heroui-native",
+    "melta-app",
     "native-base",
     "orn-ui",
     "posthog-react-native",
@@ -2948,11 +3088,14 @@
     "react-native-earl-toastify",
     "react-native-emoji-chooser",
     "react-native-error-boundary",
+    "react-native-feather-toast",
     "react-native-fintech-kit",
     "react-native-gallery-preview",
     "react-native-gifted-chat",
     "react-native-halo-menu",
+    "react-native-image-markup",
     "react-native-image-stitcher",
+    "react-native-image-viewing",
     "react-native-input-select",
     "react-native-magic-tab-bar",
     "react-native-mapa",
@@ -2962,19 +3105,23 @@
     "react-native-nitro-fs",
     "react-native-paper",
     "react-native-paper-dates",
+    "react-native-push-doctor",
     "react-native-quick-filter",
     "react-native-quick-preview",
     "react-native-responsive-scalability",
     "react-native-rooster",
     "react-native-root-toast",
+    "react-native-safe-area-colors",
     "react-native-safe-area-view",
     "react-native-screen-transitions",
+    "react-native-shrinking-tab-bar",
     "react-native-silk-dropdown",
     "react-native-sticky-parallax-header",
     "react-native-svg-editor",
     "react-native-toastify-expo",
     "react-native-trays",
     "react-native-ui-lib",
+    "react-native-webview-native-feel",
     "react-native-xenon",
     "react-navigation-header-buttons",
     "rn-international-phone-number",
@@ -2988,13 +3135,13 @@
     "@appandflow/react-navigation-bottom-sheet",
     "@hzblj/expo-zoom-transition",
     "@hzblj/kara-ui",
-    "@oxy.so/bloom",
     "@react-navigation/bottom-tabs",
     "@react-navigation/drawer",
     "@react-navigation/native-stack",
     "@react-navigation/stack",
     "blaze-navigation",
     "expo-router",
+    "expo-stacked-sheets",
     "heroui-native",
     "magic-modal",
     "react-native-animated-nav-tab-bar",
@@ -3031,6 +3178,9 @@
     "react-native-lock-screen"
   ],
   "react-native-skia": [
+    "@impulse-ui-native/toolkit",
+    "react-native-simple-line-chart",
+    "react-native-spritestudio",
     "victory-native"
   ],
   "react-native-slider": [
@@ -3045,6 +3195,9 @@
   ],
   "react-native-spinkit": [
     "react-native-button-component"
+  ],
+  "react-native-spritestudio": [
+    "react-native-spritestudio-ui"
   ],
   "react-native-sqlite-storage": [
     "supastash",
@@ -3077,21 +3230,26 @@
     "@impulse-ui-native/toolkit",
     "@kesha-antonov/react-native-chat",
     "@kichiyaki/react-native-barcode-generator",
+    "@luce-ui/input-bar",
     "@mindinventory/react-native-awesome-clock",
     "@mindinventory/react-native-speed-view",
     "@mindinventory/react-native-tab-bar-interaction",
     "@mosmmy/mo-icon-react-native",
+    "@movekit-dev/muscle-map",
     "@novev9/react-native-instagram-stories",
     "@otfdashkit/ui-native",
-    "@oxy.so/bloom",
     "@pagopa/io-app-design-system",
     "@plocks/charts",
     "@plocks/qrcode",
     "@plocks/ui",
     "@rainbow-me/animated-charts",
+    "@rootnative/components",
+    "@shotik/react-native",
     "@shoutem/ui",
     "@storybook/react-native-ui",
+    "@stream-io/video-react-native-sdk",
     "@svgr-iconkit/core",
+    "@syntum/phosphor",
     "@thoughtbot/react-native-social-auth",
     "@vega-ui/react-native",
     "@vibechess/chessboard-native",
@@ -3106,10 +3264,13 @@
     "iconoir-react-native",
     "lucide-react-native",
     "lucide-uniwind",
+    "melta-app",
+    "muscle-map",
     "native-base",
     "phosphor-react-native",
     "posthog-react-native",
     "react-fancy-qrcode",
+    "react-native-audio-effects",
     "react-native-autocomplete-dropdown",
     "react-native-barcode-qr-generator",
     "react-native-body-highlighter",
@@ -3140,7 +3301,6 @@
     "react-native-highlight-overlay",
     "react-native-inapp-inspector",
     "react-native-irano",
-    "react-native-loader-collection",
     "react-native-lock-screen",
     "react-native-lumen",
     "react-native-marked",
@@ -3155,6 +3315,7 @@
     "react-native-pip-view",
     "react-native-press-and-hold-button",
     "react-native-progress",
+    "react-native-push-doctor",
     "react-native-pushdown-alert",
     "react-native-qrcode-styled",
     "react-native-qrcode-svg",
@@ -3175,6 +3336,7 @@
     "react-native-svg-editor",
     "react-native-svg-transformer",
     "react-native-svg-uri",
+    "react-native-text-avatar",
     "react-native-ultimate-icons",
     "react-native-video-provider",
     "react-native-weather-chart",
@@ -3204,7 +3366,6 @@
     "@expo/ex-navigation",
     "@react-navigation/material-top-tabs",
     "@showtime-xyz/tab-view",
-    "@vokhuyet/react-native-messy",
     "react-native-animation-catalog",
     "react-native-ficus-ui",
     "react-native-tab-view-viewpager-adapter"
@@ -3224,6 +3385,9 @@
   ],
   "react-native-text-size": [
     "react-native-see-more-inline"
+  ],
+  "react-native-tgfx": [
+    "react-native-tgfx-vision-camera"
   ],
   "react-native-toast-message": [
     "@shoutem/ui",
@@ -3248,6 +3412,7 @@
     "@prisma/react-native",
     "@react-native-firebase/firestore",
     "@storybook/react-native",
+    "@stream-io/video-react-native-sdk",
     "@walletconnect/react-native-compat",
     "react-native-agent",
     "react-native-moyasar-sdk",
@@ -3270,6 +3435,7 @@
   "react-native-video": [
     "@cometchat/chat-uikit-react-native",
     "@sendbird/uikit-react-native",
+    "@stream-io/video-react-native-sdk",
     "react-native-flash-reels",
     "react-native-insta-story",
     "react-native-kvideo",
@@ -3279,6 +3445,7 @@
     "stream-chat-react-native"
   ],
   "react-native-view-shot": [
+    "@shotik/react-native",
     "react-native-feedback-hub",
     "react-native-screenshot-test",
     "react-native-shine",
@@ -3296,9 +3463,11 @@
     "react-native-image-stitcher",
     "react-native-nitro-pose-exercises",
     "react-native-ocr-fast",
+    "react-native-tgfx-vision-camera",
     "react-native-vision-camera-barcode-scanner",
     "react-native-vision-camera-face-detector",
     "react-native-vision-camera-location",
+    "react-native-vision-camera-mrz",
     "react-native-vision-camera-resizer",
     "react-native-vision-camera-skia",
     "react-native-vision-camera-worklets",
@@ -3318,6 +3487,7 @@
   "react-native-vision-camera-worklets": [
     "react-native-glyph-ocr",
     "react-native-nitro-pose-exercises",
+    "react-native-vision-camera-mrz",
     "react-native-vision-camera-skia",
     "vision-camera-cropper"
   ],
@@ -3329,8 +3499,10 @@
   ],
   "react-native-webview": [
     "@10play/tentap-editor",
+    "@agent44/react-native",
     "@avasapp/agent-bridge",
     "@axonpack/expo-devtools",
+    "@clerk/expo",
     "@codearcade/expo-markdown",
     "@epubjs-react-native/core",
     "@flixsrota/player",
@@ -3339,8 +3511,8 @@
     "@majornutcracker/react-native-selectable-text",
     "@netizen-teknologi/react-native-maps-leaflet",
     "@openlv/react-native",
-    "@oxy.so/bloom",
     "@plocks/media",
+    "@portone/react-native-sdk",
     "@pose-tracker/react-native-pose-estimation",
     "@pose-tracker/react-native-pose-estimation-light",
     "@sdcx/nested-scroll-webview",
@@ -3351,7 +3523,6 @@
     "@xterio-sdk/rn-auth",
     "easyqrcode-react-native",
     "expo",
-    "react-native-animated-blur-view",
     "react-native-asyntai-ai-chatbot",
     "react-native-autoheight-webview",
     "react-native-canvas",
@@ -3359,6 +3530,7 @@
     "react-native-cn-quill",
     "react-native-earl-gamepad",
     "react-native-fusioncharts",
+    "react-native-image-markup",
     "react-native-instagram-login",
     "react-native-interception-webview",
     "react-native-maplibre-gl-js",
@@ -3375,10 +3547,12 @@
     "react-native-vimeo-bridge",
     "react-native-vimeo-iframe",
     "react-native-vis-network",
+    "react-native-webview-native-feel",
     "react-native-youtube-bridge",
     "react-native-youtube-iframe",
     "rn-pdf-reader-js",
-    "rn-rich-text-editor"
+    "rn-rich-text-editor",
+    "stork-live-react-native"
   ],
   "react-native-wheel-color-picker": [
     "react-native-svg-editor"
@@ -3386,19 +3560,26 @@
   "react-native-worklets": [
     "@ahmat-2000/react-native-onboarding",
     "@ankhorage/zora",
+    "@ant-design/react-native",
     "@azzapp/react-native-skia-video",
     "@codeherence/react-native-header",
     "@dahab-tech/react-native-media-editor",
     "@deskbtm/react-native-bottom-sheet",
     "@expensify/react-native-live-markdown",
+    "@flare-engine/react",
     "@hzblj/kara-ui",
     "@impulse-ui-native/toolkit",
+    "@kolking/react-native-parallax-swiper",
     "@lodev09/expo-recorder",
     "@lodev09/react-native-true-sheet",
     "@mathnotes/mobile-ink",
     "@pagopa/io-app-design-system",
     "@plocks/ui",
     "@react-native-blocks/core",
+    "@rootnative/components",
+    "@rootnative/impulse",
+    "@rootnative/inertia",
+    "@rootnative/web",
     "@siteed/audio-ui",
     "@super-calendar/native",
     "@the-sheet/embedded-stack-navigator",
@@ -3408,6 +3589,7 @@
     "@xaui/native",
     "expo-hinge",
     "expo-router",
+    "expo-stacked-sheets",
     "expo-thinking-orbs",
     "heart-switch-react-native",
     "hermes-intl",
@@ -3417,9 +3599,11 @@
     "react-native-3d",
     "react-native-actions-sheet",
     "react-native-alright-gallery",
+    "react-native-audio-effects",
     "react-native-background-workers",
     "react-native-bottom-sheet-stack",
     "react-native-bread",
+    "react-native-canvas-kit",
     "react-native-clamshell",
     "react-native-collapsible-fluid-tabs",
     "react-native-cycle-text",
@@ -3431,12 +3615,13 @@
     "react-native-fintech-kit",
     "react-native-flash-reels",
     "react-native-fluid-bottom-bar",
+    "react-native-flume",
     "react-native-gallery-preview",
     "react-native-gesture-image-viewer",
     "react-native-glyph-ocr",
     "react-native-halo-menu",
     "react-native-header-motion",
-    "react-native-image-comparison",
+    "react-native-kanban",
     "react-native-kanban-dnd",
     "react-native-list",
     "react-native-livechart",
@@ -3445,6 +3630,7 @@
     "react-native-multi-resource-timeline",
     "react-native-nitro-fetch",
     "react-native-nitro-pose-exercises",
+    "react-native-peek-menu",
     "react-native-pip-view",
     "react-native-pulsar",
     "react-native-reanimated",
@@ -3461,11 +3647,14 @@
     "react-native-skia",
     "react-native-streamdown",
     "react-native-submit-button",
+    "react-native-tgfx",
     "react-native-transformer-text-input",
+    "react-native-vision-camera-mrz",
     "react-native-vision-camera-skia",
     "react-native-vision-camera-worklets",
     "react-native-webgpu",
     "react-native-webgpu-worklets",
+    "reanimated-tab-view",
     "rn-floating-input",
     "rn-neo",
     "rn-scroll-viewport-tracker",
@@ -3573,17 +3762,17 @@
     "@expo/fingerprint",
     "@gfean/react-native-bundle-drop",
     "@glyw/react-native-tabbed-section-list",
+    "@lumioui/cli",
+    "@mehul214/rn-build-doctor",
     "@qvac/sdk",
     "detox",
     "expo-build-properties",
     "expo-share-extension",
     "otago",
-    "react-native-audio-api",
     "react-native-bootsplash",
     "react-native-code-push",
     "react-native-reanimated",
     "react-native-search-header",
-    "react-native-ui-lib",
     "react-native-v8",
     "react-native-version",
     "react-native-version-check",
@@ -3634,10 +3823,6 @@
     "@appandflow/react-native-google-autocomplete",
     "@codeherence/react-native-header"
   ],
-  "victory-native": [
-    "stream-chat-expo",
-    "stream-chat-react-native"
-  ],
   "whisper.rn": [
     "react-native-audio-agent",
     "react-native-voice-activator"
@@ -3653,16 +3838,20 @@
   "zod": [
     "@better-auth/expo",
     "@everframe/react-native",
+    "@expo/explore",
     "@fourlyn/apple-foundation-models",
     "@hookform/resolvers",
     "@json-render/react-native",
+    "@lumioui/cli",
     "@mattermost/react-native-network-client",
     "@qvac/sdk",
     "@react-native-ai/apple",
     "@react-native-ai/llama",
+    "@rootnative/loupe",
     "@vitrion/expo-state-mcp",
     "better-auth",
     "bna-ui",
+    "deeplink-doctor-cli",
     "drizzle-zod",
     "execbro",
     "expo-passkey",
@@ -3670,7 +3859,7 @@
     "metro-mcp",
     "nitrogen",
     "react-native-agent",
-    "react-native-executorch",
+    "react-native-agent-guard",
     "react-native-leap",
     "react-native-nitro-mlx",
     "react-native-node-api",

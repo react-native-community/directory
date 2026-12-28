@@ -280,6 +280,7 @@ export type StatisticResultType = {
   scoreBuckets: StatisticBucketType[];
   dependencyBuckets: StatisticBucketType[];
   bundleSizeBuckets: StatisticBucketType[];
+  updateBuckets: StatisticBucketType[];
   licenseBuckets: StatisticBucketType[];
   topDependedOnPackages: StatisticBucketType[];
 };
