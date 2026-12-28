@@ -26545,5 +26545,10 @@
     "web": true,
     "expoGo": true,
     "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/kapilpau/expo-onnx-asr",
+    "ios": true,
+    "android": true
   }
 ]
