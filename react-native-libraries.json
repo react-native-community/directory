@@ -26535,5 +26535,14 @@
     "web": true,
     "expoGo": true,
     "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/isaaholic/ioon-rn/tree/main/dynamicInput",
+    "npmPkg": "ioon-rn-dynamicinput",
+    "examples": ["https://github.com/isaaholic/ioon-rn/tree/main/dynamicInput/example"],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
   }
 ]
