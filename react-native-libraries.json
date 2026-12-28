@@ -26527,7 +26527,9 @@
       "https://github.com/founden-bot/snapapp-annotate/tree/main/examples/expo-photos",
       "https://snack.expo.dev/?name=Photo+report&platform=web&supportedPlatforms=ios%2Candroid%2Cweb&dependencies=react-native-image-markup%2Creact-native-webview%2Creact-native-safe-area-context%2Cexpo-image-picker&files=%7B%22App.tsx%22%3A%7B%22type%22%3A%22CODE%22%2C%22url%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2Ffounden-bot%2Fsnapapp-annotate%2Fmain%2Fexamples%2Fexpo-photos%2FApp.tsx%22%7D%7D"
     ],
-    "images": ["https://raw.githubusercontent.com/founden-bot/snapapp-annotate/main/react-native/images/iphone.png"],
+    "images": [
+      "https://raw.githubusercontent.com/founden-bot/snapapp-annotate/main/react-native/images/iphone.png"
+    ],
     "ios": true,
     "android": true,
     "web": true,
