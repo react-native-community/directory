@@ -26557,5 +26557,10 @@
     "ios": true,
     "android": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/kapilpau/expo-onnx-asr",
+    "ios": true,
+    "android": true
   }
 ]
