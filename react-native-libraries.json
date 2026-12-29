@@ -26545,5 +26545,10 @@
     "web": true,
     "expoGo": true,
     "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/finogeeks/react-native-mopsdk",
+    "ios": true,
+    "android": true
   }
 ]
