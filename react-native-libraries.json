@@ -26569,5 +26569,12 @@
     "githubUrl": "https://github.com/kapilpau/expo-onnx-asr",
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/crumbsdk/crumb/tree/main/packages/react-native",
+    "npmPkg": "@crumbsdk/react-native",
+    "examples": ["https://github.com/crumbsdk/crumb/tree/main/examples/react-native"],
+    "ios": true,
+    "android": true
   }
 ]
