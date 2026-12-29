@@ -26547,6 +26547,11 @@
     "newArchitecture": true
   },
   {
+    "githubUrl": "https://github.com/finogeeks/react-native-mopsdk",
+    "ios": true,
+    "android": true
+  },
+  {
     "githubUrl": "https://github.com/ainovaty/react-native-foldable-layout",
     "examples": ["https://github.com/ainovaty/react-native-foldable-layout/tree/main/example"],
     "ios": true,
