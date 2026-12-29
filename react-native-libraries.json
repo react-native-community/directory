@@ -26576,5 +26576,19 @@
     "examples": ["https://github.com/crumbsdk/crumb/tree/main/examples/react-native"],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/AnkushDhimanVashist/react-native-live-marker",
+    "examples": [
+      "https://github.com/AnkushDhimanVashist/react-native-live-marker/tree/main/example"
+    ],
+    "images": [
+      "https://raw.githubusercontent.com/AnkushDhimanVashist/react-native-live-marker/main/docs/media/demo.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "expoGo": true,
+    "newArchitecture": true,
+    "newArchitectureNote": "JavaScript only, with no native code. Tested on the New Architecture."
   }
 ]
