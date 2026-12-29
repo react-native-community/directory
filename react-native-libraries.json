@@ -7800,13 +7800,20 @@
   {
     "githubUrl": "https://github.com/ReactVision/viro",
     "npmPkg": "@reactvision/react-viro",
-    "examples": ["https://github.com/ReactVision/expo-starter-kit-typescript"],
+    "examples": [
+      "https://github.com/ReactVision/expo-starter-kit-typescript",
+      "https://github.com/ReactVision/viro/tree/main/examples/visionos-sweep"
+    ],
     "images": [
       "https://raw.githubusercontent.com/viromedia/viro/master/code-samples/js/ARCarDemo/viro_car_marker_demo.gif",
       "https://raw.githubusercontent.com/viromedia/viro/master/code-samples/js/ARPosterDemo/viro_black_panther_marker_demo.gif"
     ],
     "ios": true,
     "android": true,
+    "web": true,
+    "visionos": true,
+    "horizon": true,
+    "newArchitecture": "new-arch-only",
     "configPlugin": true
   },
   {
