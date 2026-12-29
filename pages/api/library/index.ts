@@ -10,7 +10,13 @@ const DATASET = data as DataAssetType;
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
   const { name, check } = parseQueryParams(req.query);
 
-  const packageNames = name ? name.toString().toLowerCase().trim().split(',') : undefined;
+  const packageNames = name
+    ? name
+        .toLowerCase()
+        .split(',')
+        .map(packageName => packageName.trim())
+        .filter(Boolean)
+    : undefined;
   const libraries = DATASET.libraries.filter(library =>
     packageNames?.includes(library.npmPkg.toLowerCase())
   );
