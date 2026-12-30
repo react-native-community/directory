@@ -415,6 +415,11 @@ select {
   backdrop-filter: blur(6px);
 }
 
+#markdownHeadersDropdown {
+  background-color: color-mix(in srgb, var(--background), transparent 8%);
+  backdrop-filter: blur(6px);
+}
+
 /* MARKDOWN CONTENT WRAPPER */
 
 #markdownContentContainer {
@@ -848,6 +853,14 @@ select {
 #dropdown-list {
   scrollbar-color: var(--icon) var(--background);
   scrollbar-gutter: stable;
+}
+
+#markdownHeadersList {
+  scrollbar-color: var(--icon) var(--background);
+}
+
+#markdownHeadersList a > span {
+  display: block;
 }
 
 /* CODE BROWSER */

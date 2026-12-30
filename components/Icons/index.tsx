@@ -1477,3 +1477,21 @@ export function PackageDiffExpandIcon({ style }: IconProps) {
     </Svg>
   );
 }
+
+export function TableOfContentsIcon({ style }: IconProps) {
+  return (
+    <Svg
+      viewBox="0 0 256 256"
+      style={[tw`size-5`, style]}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="18">
+      <Line x1="88" y1="64" x2="216" y2="64" fill="none" stroke="currentColor" />
+      <Line x1="88" y1="128" x2="216" y2="128" fill="none" stroke="currentColor" />
+      <Line x1="88" y1="192" x2="216" y2="192" fill="none" stroke="currentColor" />
+      <Circle cx="44" cy="64" r="12" fill="currentColor" />
+      <Circle cx="44" cy="128" r="12" fill="currentColor" />
+      <Circle cx="44" cy="192" r="12" fill="currentColor" />
+    </Svg>
+  );
+}
