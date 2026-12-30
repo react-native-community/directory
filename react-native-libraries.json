@@ -26590,5 +26590,13 @@
     "expoGo": true,
     "newArchitecture": true,
     "newArchitectureNote": "JavaScript only, with no native code. Tested on the New Architecture."
+  },
+  {
+    "githubUrl": "https://github.com/uxderrick/navii/tree/main/packages/react-native",
+    "npmPkg": "@usenavii/react-native",
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only",
+    "newArchitectureNote": "Version 0.34.1 requires React Native 0.87–0.89, Reanimated 4.8.x and Worklets 0.14.x, even for static avatars."
   }
 ]
