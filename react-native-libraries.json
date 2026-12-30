@@ -26604,5 +26604,12 @@
     "ios": true,
     "android": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/bipopush/react-native",
+    "npmPkg": "@bipopush/react-native",
+    "ios": true,
+    "android": true,
+    "newArchitecture": true
   }
 ]
