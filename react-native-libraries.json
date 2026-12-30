@@ -26590,5 +26590,12 @@
     "expoGo": true,
     "newArchitecture": true,
     "newArchitectureNote": "JavaScript only, with no native code. Tested on the New Architecture."
+  },
+  {
+    "githubUrl": "https://github.com/uxderrick/navii/tree/main/packages/react-native",
+    "npmPkg": "@usenavii/react-native",
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
