@@ -56,7 +56,7 @@ export default function MarkdownHeadersDropdown() {
         Show headings
       </Tooltip>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={6} style={{ zIndex: 50 }}>
+        <Popover.Content align="end" sideOffset={6} style={tw`z-50`}>
           <View
             nativeID="markdownHeadersDropdown"
             style={tw`min-w-64 max-w-64 overflow-hidden rounded-lg border-2 border-palette-gray2 pb-0.5 shadow-lg dark:border-default`}>
@@ -84,7 +84,7 @@ function MarkdownHeadersList({ headers }: { headers: MarkdownHeader[] }) {
       keyExtractor={getMarkdownHeaderKey}
       renderItem={renderMarkdownHeader}
       id="markdownHeadersList"
-      style={[tw`max-h-88`, { flexGrow: 0 }]}
+      style={tw`max-h-88 flex-grow-0`}
       contentContainerStyle={tw`pt-0.5`}
     />
   );
