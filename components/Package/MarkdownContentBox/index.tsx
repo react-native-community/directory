@@ -24,6 +24,7 @@ import tw from '~/util/tailwind';
 import urlWithParams from '~/util/urlWithParams';
 
 import MarkdownContentTab from './MarkdownContentTab';
+import MarkdownHeadersDropdown from './MarkdownHeadersDropdown';
 import MarkdownRenderer from './MarkdownRenderer';
 import {
   DEFAULT_MARKDOWN_TAB,
@@ -204,7 +205,7 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
       <View
         ref={markdownContentHeaderRef}
         nativeID="markdownContentHeader"
-        style={tw`flex-row flex-wrap items-center gap-x-2 rounded-t-xl border-b border-palette-gray2 pl-1.5 pr-16 dark:border-default`}>
+        style={tw`flex-row flex-wrap items-center gap-x-2 rounded-t-xl border-b border-palette-gray2 pl-1.5 pr-28 dark:border-default`}>
         {contentTabs.map(tab => (
           <MarkdownContentTab
             tab={tab}
@@ -221,7 +222,7 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
                 <Button
                   href={getGitHubEditUrl(library, activeTab, markdownContent?.fromRoot ?? false)}
                   openInNewTab
-                  containerStyle={tw`absolute right-12 top-3`}
+                  containerStyle={tw`absolute right-20 top-3`}
                   style={tw`bg-transparent`}
                   aria-label="Edit this file on GitHub">
                   <EditIcon style={[tw`size-5 text-palette-gray4 dark:text-pewter`]} />
@@ -229,6 +230,7 @@ export default function MarkdownContentBox({ packageName, library, loader = fals
               }>
               Edit this file on GitHub
             </Tooltip>
+            <MarkdownHeadersDropdown key={activeTab} />
             <CopyButton
               data={markdownContent?.content}
               tooltip={`Copy ${activeTab}`}
