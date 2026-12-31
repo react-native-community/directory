@@ -4,7 +4,7 @@ import { type LibraryType } from '~/types';
 import { generateLibrariesRss } from '~/util/rss';
 
 function createLibrary(npmPkg: string) {
-  return { npmPkg, github: {} } as LibraryType;
+  return { npmPkg, github: { stats: { updatedAt: '2026-12-29T12:00:00Z' } } } as LibraryType;
 }
 
 function getGuids(npmPkgs: string[]) {
@@ -26,5 +26,12 @@ describe('generateLibrariesRss', () => {
     expect(getGuids(['@scope/library-b'])).toEqual([
       'https://reactnative.directory/package/@scope/library-b',
     ]);
+  });
+
+  test('leaves "Just Updated" items with a date and no guid', () => {
+    const feed = generateLibrariesRss('Just Updated', '', [createLibrary('library-a')]);
+
+    expect(feed).toContain('<pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>');
+    expect(feed).not.toContain('<guid>');
   });
 });
