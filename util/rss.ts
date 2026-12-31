@@ -9,7 +9,7 @@ export function generateLibrariesRss(title: string, description: string, librari
     <description>${description}</description>
     ${libraries
       .map(
-        (lib, i) => `
+        lib => `
       <item>
         <title>${lib.npmPkg}</title>
         <description><![CDATA[${lib.github.description}]]></description>
@@ -22,7 +22,7 @@ export function generateLibrariesRss(title: string, description: string, librari
                 .join('')
             : ''
         }
-        ${title === 'Just Updated' ? `<pubDate>${new Date(lib.github.stats.updatedAt).toUTCString()}</pubDate>` : `<guid>${i}-${lib.npmPkg}</guid>`}
+        ${title === 'Just Updated' ? `<pubDate>${new Date(lib.github.stats.updatedAt).toUTCString()}</pubDate>` : `<guid>https://reactnative.directory/package/${lib.npmPkg}</guid>`}
       </item>`
       )
       .join('')}
