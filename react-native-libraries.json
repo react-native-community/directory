@@ -26656,5 +26656,10 @@
     ],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/AnaArsonist/ruido/tree/main/packages/ruido",
+    "npmPkg": "@anaarsonist/ruido",
+    "web": true
   }
 ]
