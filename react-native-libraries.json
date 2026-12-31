@@ -26656,5 +26656,12 @@
     ],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/kantiai/kanti-sdk/tree/main/phones/react-native",
+    "npmPkg": "@kantiai/react-native-kanti-tts",
+    "examples": ["https://github.com/kantiai/kanti-sdk/tree/main/phones/react-native/example"],
+    "ios": true,
+    "android": true
   }
 ]
