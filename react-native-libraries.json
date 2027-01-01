@@ -26703,5 +26703,17 @@
     "android": true,
     "web": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/Kirt22/SwipeUI/tree/main/packages/cli",
+    "npmPkg": "@swipeui/cli",
+    "images": [
+      "https://raw.githubusercontent.com/Kirt22/SwipeUI/main/.github/assets/showcase/slide-to-confirm-light.webp",
+      "https://raw.githubusercontent.com/Kirt22/SwipeUI/main/.github/assets/showcase/calendar-light.webp"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only",
+    "dev": true
   }
 ]
