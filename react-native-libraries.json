@@ -26656,5 +26656,16 @@
     ],
     "ios": true,
     "android": true
+  },
+  {
+    "githubUrl": "https://github.com/kubacienciala/react-native-photo-crop/tree/main/package",
+    "npmPkg": "react-native-photo-crop",
+    "examples": ["https://github.com/kubacienciala/react-native-photo-crop/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/kubacienciala/react-native-photo-crop/main/docs/demo.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
