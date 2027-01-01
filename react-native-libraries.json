@@ -26701,6 +26701,7 @@
     "npmPkg": "@anaarsonist/ruido",
     "ios": true,
     "android": true,
-    "web": true
+    "web": true,
+    "newArchitecture": "new-arch-only"
   }
 ]
