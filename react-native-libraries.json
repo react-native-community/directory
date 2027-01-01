@@ -2437,8 +2437,7 @@
   {
     "githubUrl": "https://github.com/ronak301/react-native-submit-button",
     "ios": true,
-    "android": true,
-    "unmaintained": true
+    "android": true
   },
   {
     "githubUrl": "https://github.com/mockingbot/react-native-zip-archive",
@@ -4323,9 +4322,7 @@
     "fireos": true,
     "vegaos": "@amazon-devices/react-native-fast-image",
     "harmony": "@react-native-ohos/react-native-fast-image",
-    "newArchitecture": false,
-    "unmaintained": true,
-    "alternatives": ["expo-image"]
+    "newArchitecture": true
   },
   {
     "githubUrl": "https://github.com/ascoders/react-native-image-viewer",
@@ -9083,14 +9080,8 @@
     "configPlugin": true
   },
   {
-    "githubUrl": "https://github.com/margelo/react-native-graph/tree/main/package",
-    "npmPkg": "react-native-graph",
-    "examples": ["https://github.com/margelo/react-native-graph/tree/main/example"],
-    "images": [
-      "https://raw.githubusercontent.com/margelo/react-native-graph/main/img/demo.gif",
-      "https://raw.githubusercontent.com/margelo/react-native-graph/main/img/change.gif",
-      "https://raw.githubusercontent.com/margelo/react-native-graph/main/img/pan.gif"
-    ],
+    "githubUrl": "https://github.com/margelo/graph/tree/main/packages/react-native-graph",
+    "examples": ["https://github.com/margelo/graph/tree/main/examples/react-native"],
     "ios": true,
     "android": true,
     "fireos": true
@@ -23912,7 +23903,8 @@
     "githubUrl": "https://github.com/Usomnia/react-native-turbo-image-picker",
     "newArchitecture": true,
     "ios": true,
-    "android": true
+    "android": true,
+    "alternatives": ["react-native-attachment-kit"]
   },
   {
     "githubUrl": "https://github.com/notchip/expo-panoramic-stitcher",
@@ -26715,5 +26707,22 @@
     "android": true,
     "newArchitecture": "new-arch-only",
     "dev": true
+  },
+  {
+    "githubUrl": "https://github.com/Usomnia/react-native-attachment-kit",
+    "ios": true,
+    "android": true,
+    "newArchitecture": true
+  },
+  {
+    "githubUrl": "https://github.com/margelo/graph/tree/main/packages/react-native-graph-tgfx",
+    "examples": ["https://github.com/margelo/graph/tree/main/examples/react-native"],
+    "ios": true,
+    "android": true
+  },
+  {
+    "githubUrl": "https://github.com/margelo/graph/tree/main/packages/react-native-graph-skia",
+    "ios": true,
+    "android": true
   }
 ]
