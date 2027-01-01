@@ -98,8 +98,10 @@ export default function PackageAuthor({ author, compact }: Props) {
               />
             }>
             <View>
-              <Caption style={labelStyle}>{author.name}</Caption>
-              <span style={sublabelStyle}>{potentialHref}</span>
+              <Caption style={[labelStyle, tw`text-white`]}>{author.name}</Caption>
+              <span style={tw`text-[11px] font-light text-palette-gray3 dark:text-secondary`}>
+                {potentialHref}
+              </span>
             </View>
           </Tooltip>
         </View>

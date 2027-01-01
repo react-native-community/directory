@@ -91,8 +91,8 @@ export default function RepositoryContributors({ fullName }: Props) {
                 </View>
               }>
               <View>
-                <Label style={tw`text-[13px] leading-[18px]`}>{contributor.login}</Label>
-                <span style={tw`text-[11px] font-light text-palette-gray4 dark:text-secondary`}>
+                <Label style={tw`text-[13px] leading-[18px] text-white`}>{contributor.login}</Label>
+                <span style={tw`text-[11px] font-light text-palette-gray3 dark:text-secondary`}>
                   {contributor.contributions} {pluralize('contribution', contributor.contributions)}
                 </span>
               </View>
