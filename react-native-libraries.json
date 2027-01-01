@@ -26613,6 +26613,51 @@
     "newArchitecture": true
   },
   {
+    "githubUrl": "https://github.com/Amir9eng/expo-contacts-picker",
+    "examples": ["https://github.com/Amir9eng/expo-contacts-picker/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/Amir9eng/expo-contacts-picker/main/docs/android-system-picker.png"
+    ],
+    "ios": true,
+    "android": true
+  },
+  {
+    "githubUrl": "https://github.com/Amir9eng/expo-audio-route",
+    "examples": ["https://github.com/Amir9eng/expo-audio-route/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/Amir9eng/expo-audio-route/main/docs/ios-example.png"
+    ],
+    "ios": true,
+    "android": true
+  },
+  {
+    "githubUrl": "https://github.com/Amir9eng/expo-embedded-photo-picker",
+    "examples": ["https://github.com/Amir9eng/expo-embedded-photo-picker/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/Amir9eng/expo-embedded-photo-picker/main/docs/android-multi.png"
+    ],
+    "ios": true,
+    "android": true
+  },
+  {
+    "githubUrl": "https://github.com/Amir9eng/expo-now-playing",
+    "examples": ["https://github.com/Amir9eng/expo-now-playing/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/Amir9eng/expo-now-playing/main/docs/lock-screen.png"
+    ],
+    "ios": true,
+    "android": true
+  },
+  {
+    "githubUrl": "https://github.com/Amir9eng/expo-vision-documents",
+    "examples": ["https://github.com/Amir9eng/expo-vision-documents/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/Amir9eng/expo-vision-documents/main/docs/overlay.png"
+    ],
+    "ios": true,
+    "android": true
+  },
+  {
     "githubUrl": "https://github.com/kubacienciala/react-native-photo-crop/tree/main/package",
     "npmPkg": "react-native-photo-crop",
     "examples": ["https://github.com/kubacienciala/react-native-photo-crop/tree/main/example"],
