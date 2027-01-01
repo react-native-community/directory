@@ -26703,5 +26703,17 @@
     "android": true,
     "web": true,
     "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/NativeAnimation/react-native-skia-backgrounds",
+    "images": [
+      "https://raw.githubusercontent.com/NativeAnimation/react-native-animations/main/media/background-aurora-veil.webp",
+      "https://raw.githubusercontent.com/NativeAnimation/react-native-animations/main/media/background-ribbon-waves.webp",
+      "https://raw.githubusercontent.com/NativeAnimation/react-native-animations/main/media/background-topo-lines.webp"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
   }
 ]
