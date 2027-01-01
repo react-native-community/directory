@@ -24,109 +24,86 @@ export function getNpmAttestationsUrl(
   version: string,
   url?: string
 ): string | null {
-  if (typeof url !== 'string') {
+  const parsed = httpsUrl(url, 'registry.npmjs.org');
+  if (!parsed?.pathname.startsWith(NPM_ATTESTATIONS_PATH)) {
     return null;
   }
 
   try {
-    const parsedUrl = new URL(url);
-    const packageVersion = decodeURIComponent(
-      parsedUrl.pathname.slice(NPM_ATTESTATIONS_PATH.length)
-    );
-
-    if (
-      parsedUrl.protocol !== 'https:' ||
-      parsedUrl.hostname !== 'registry.npmjs.org' ||
-      parsedUrl.port ||
-      parsedUrl.username ||
-      parsedUrl.password ||
-      parsedUrl.search ||
-      parsedUrl.hash ||
-      !parsedUrl.pathname.startsWith(NPM_ATTESTATIONS_PATH) ||
-      packageVersion !== `${packageName}@${version}`
-    ) {
-      return null;
-    }
-
-    return parsedUrl.href;
+    const suffix = parsed.pathname.slice(NPM_ATTESTATIONS_PATH.length);
+    return decodeURIComponent(suffix) === `${packageName}@${version}` ? parsed.href : null;
   } catch {
     return null;
   }
 }
 
 export function parseNpmProvenance(data?: NpmAttestationsData): ProvenanceDetails | null {
-  if (!isRecord(data) || !Array.isArray(data.attestations)) {
+  const attestations = record(data)?.attestations;
+  if (!Array.isArray(attestations)) {
     return null;
   }
 
-  for (const attestation of data.attestations as JsonValue[]) {
-    if (!isRecord(attestation) || attestation.predicateType !== SLSA_PROVENANCE_PREDICATE_TYPE) {
+  for (const value of attestations) {
+    const attestation = record(value);
+    if (attestation?.predicateType !== SLSA_PROVENANCE_PREDICATE_TYPE) {
       continue;
     }
 
-    const bundle = attestation.bundle;
-    const dsseEnvelope =
-      isRecord(bundle) && isRecord(bundle.dsseEnvelope) ? bundle.dsseEnvelope : null;
-
-    if (!dsseEnvelope || typeof dsseEnvelope.payload !== 'string') {
+    const bundle = record(attestation.bundle);
+    const payload = record(bundle?.dsseEnvelope)?.payload;
+    const predicate = record(decodeStatement(payload)?.predicate);
+    const build = record(predicate?.buildDefinition);
+    if (!build) {
       continue;
     }
 
-    const statement = decodeStatement(dsseEnvelope.payload);
-
-    if (!isRecord(statement) || !isRecord(statement.predicate)) {
-      continue;
-    }
-
-    const predicate = statement.predicate;
-    const buildDefinition = predicate.buildDefinition;
-
-    if (!isRecord(buildDefinition)) {
-      continue;
-    }
-
-    const workflow = getWorkflow(buildDefinition);
-    const repositoryUrl = workflow && getGithubRepositoryUrl(workflow.repository);
-    const workflowPath = workflow && getSafeWorkflowPath(workflow.path);
-    const workflowRef = workflow && getSafeWorkflowRef(workflow.ref);
-    const sourceCommit = getSourceCommit(buildDefinition.resolvedDependencies);
+    const workflow = record(record(build.externalParameters)?.workflow);
+    const repositoryUrl = githubRepository(workflow?.repository);
+    const path = workflow?.path;
+    const rawRef = workflow?.ref;
+    const ref =
+      typeof rawRef === 'string' ? rawRef.replace(/^refs\/(?:heads|tags)\//, '') : undefined;
+    const run = record(predicate?.runDetails);
+    const builder = record(run?.builder)?.id;
+    const source = sourceCommit(build.resolvedDependencies);
     const details: ProvenanceDetails = {};
-    const provider = getBuilderName(predicate.runDetails);
 
-    if (provider) {
-      details.provider = provider;
+    if (
+      builder === 'https://github.com/actions/runner' ||
+      builder === 'https://github.com/actions/runner/github-hosted'
+    ) {
+      details.provider = 'GitHub Actions';
     }
 
     if (repositoryUrl) {
       details.repositoryUrl = repositoryUrl;
     }
 
-    if (sourceCommit) {
-      details.commit = sourceCommit.commit;
-
-      if (repositoryUrl && sourceCommit.repositoryUrl === repositoryUrl) {
-        details.commitUrl = `${repositoryUrl}/commit/${sourceCommit.commit}`;
+    if (source) {
+      details.commit = source.commit;
+      if (repositoryUrl && source.repositoryUrl === repositoryUrl) {
+        details.commitUrl = `${repositoryUrl}/commit/${source.commit}`;
       }
     }
 
-    if (workflowPath) {
-      details.workflowPath = workflowPath;
-
-      if (repositoryUrl && workflowRef) {
-        details.workflowUrl = `${repositoryUrl}/blob/${encodePath(workflowRef)}/${encodePath(workflowPath)}`;
+    if (safePath(path, /^[A-Za-z\d_.@/-]+$/) && path.startsWith('.github/workflows/')) {
+      details.workflowPath = path;
+      if (repositoryUrl && safePath(ref, /^[A-Za-z\d_./-]+$/)) {
+        const blobPath = `${ref}/${path}`.split('/').map(encodeURIComponent).join('/');
+        details.workflowUrl = `${repositoryUrl}/blob/${blobPath}`;
       }
     }
 
-    const buildUrl = getGithubActionsRunUrl(repositoryUrl, predicate.runDetails);
-
+    const invocationId = record(run?.metadata)?.invocationId;
+    const buildUrl = githubRunUrl(repositoryUrl, invocationId);
     if (buildUrl) {
       details.buildUrl = buildUrl;
     }
 
-    const transparencyLogUrl = getTransparencyLogUrl(bundle);
-
-    if (transparencyLogUrl) {
-      details.transparencyLogUrl = transparencyLogUrl;
+    const entries = record(bundle?.verificationMaterial)?.tlogEntries;
+    const logIndex = firstLogIndex(entries);
+    if (logIndex !== undefined) {
+      details.transparencyLogUrl = `https://search.sigstore.dev/?logIndex=${logIndex}`;
     }
 
     return details;
@@ -135,229 +112,133 @@ export function parseNpmProvenance(data?: NpmAttestationsData): ProvenanceDetail
   return null;
 }
 
-function decodeStatement(payload: string): JsonValue {
-  try {
-    const base64 = payload.replaceAll('-', '+').replaceAll('_', '/');
-
-    if (!/^[A-Za-z\d+/]*={0,2}$/.test(base64)) {
-      return null;
-    }
-
-    const decoded = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '='));
-    const bytes = Uint8Array.from(decoded, character => character.charCodeAt(0));
-    return JSON.parse(new TextDecoder().decode(bytes)) as JsonValue;
-  } catch {
-    return null;
-  }
+function record(value?: JsonValue): JsonObject | undefined {
+  return value && typeof value === 'object' && !Array.isArray(value) ? value : undefined;
 }
 
-function getWorkflow(buildDefinition: JsonObject): JsonObject | null {
-  const externalParameters = buildDefinition.externalParameters;
-
-  if (!isRecord(externalParameters) || !isRecord(externalParameters.workflow)) {
-    return null;
-  }
-
-  return externalParameters.workflow;
-}
-
-function getGithubRepositoryUrl(value?: JsonValue): string | null {
+function httpsUrl(value: JsonValue | undefined, hostname: string): URL | null {
   if (typeof value !== 'string') {
     return null;
   }
 
   try {
     const url = new URL(value);
-    const path = decodeURIComponent(url.pathname);
-    const segments = path.split('/').filter(Boolean);
-
-    if (
-      url.protocol !== 'https:' ||
-      url.hostname !== 'github.com' ||
-      url.port ||
-      url.username ||
-      url.password ||
-      url.search ||
-      url.hash ||
-      segments.length !== 2
-    ) {
-      return null;
-    }
-
-    const [owner, repository] = segments;
-    const normalizedRepository = repository.replace(/\.git$/i, '');
-
-    if (
-      !/^[A-Za-z\d_.-]+$/.test(owner) ||
-      !/^[A-Za-z\d_.-]+$/.test(normalizedRepository) ||
-      owner === '.' ||
-      owner === '..' ||
-      normalizedRepository === '.' ||
-      normalizedRepository === '..'
-    ) {
-      return null;
-    }
-
-    return `https://github.com/${owner}/${normalizedRepository}`;
+    return url.protocol === 'https:' &&
+      url.hostname === hostname &&
+      !url.port &&
+      !url.username &&
+      !url.password &&
+      !url.search &&
+      !url.hash
+      ? url
+      : null;
   } catch {
     return null;
   }
 }
 
-function getSafeWorkflowPath(value?: JsonValue): string | null {
-  if (
-    typeof value !== 'string' ||
-    !value.startsWith('.github/workflows/') ||
-    !/^[A-Za-z\d_.@/-]+$/.test(value) ||
-    value.split('/').some(segment => !segment || segment === '.' || segment === '..')
-  ) {
-    return null;
+function decodeStatement(payload?: JsonValue): JsonObject | undefined {
+  if (typeof payload !== 'string') {
+    return undefined;
   }
 
-  return value;
-}
-
-function getSafeWorkflowRef(value?: JsonValue): string | null {
-  if (typeof value !== 'string') {
-    return null;
-  }
-
-  const ref = value.replace(/^refs\/(?:heads|tags)\//, '');
-
-  if (
-    !ref ||
-    !/^[A-Za-z\d_./-]+$/.test(ref) ||
-    ref.split('/').some(segment => !segment || segment === '.' || segment === '..')
-  ) {
-    return null;
-  }
-
-  return ref;
-}
-
-function encodePath(path: string): string {
-  return path
-    .split('/')
-    .map(segment => encodeURIComponent(segment))
-    .join('/');
-}
-
-function getSourceCommit(
-  value?: JsonValue
-): { commit: string; repositoryUrl: string | null } | null {
-  if (!Array.isArray(value)) {
-    return null;
-  }
-
-  for (const dependency of value as JsonValue[]) {
-    if (!isRecord(dependency) || !isRecord(dependency.digest)) {
-      continue;
+  try {
+    const base64 = payload.replaceAll('-', '+').replaceAll('_', '/');
+    if (!/^[A-Za-z\d+/]*={0,2}$/.test(base64)) {
+      return undefined;
     }
 
-    const commit = dependency.digest.gitCommit;
-
-    if (typeof commit !== 'string' || !GITHUB_COMMIT_PATTERN.test(commit)) {
-      continue;
-    }
-
-    const repositoryUrl = getGithubRepositoryFromGitUri(dependency.uri);
-    return { commit, repositoryUrl };
+    const decoded = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '='));
+    const bytes = Uint8Array.from(decoded, char => char.charCodeAt(0));
+    return record(JSON.parse(new TextDecoder().decode(bytes)));
+  } catch {
+    return undefined;
   }
-
-  return null;
 }
 
-function getGithubRepositoryFromGitUri(value?: JsonValue): string | null {
-  if (typeof value !== 'string' || !value.startsWith('git+')) {
-    return null;
-  }
-
-  const gitUrl = value.slice('git+'.length);
-  const separator = gitUrl.lastIndexOf('@');
-  const repositoryUrl = separator > 0 ? gitUrl.slice(0, separator) : gitUrl;
-
-  return getGithubRepositoryUrl(repositoryUrl);
-}
-
-function getGithubActionsRunUrl(
-  repositoryUrl: string | null,
-  runDetails?: JsonValue
-): string | null {
-  if (!repositoryUrl || !isRecord(runDetails) || !isRecord(runDetails.metadata)) {
-    return null;
-  }
-
-  const invocationId = runDetails.metadata.invocationId;
-
-  if (typeof invocationId !== 'string') {
+function githubRepository(value?: JsonValue): string | null {
+  const url = httpsUrl(value, 'github.com');
+  if (!url) {
     return null;
   }
 
   try {
-    const url = new URL(invocationId);
-    const repositoryPath = new URL(repositoryUrl).pathname;
-    const runPath = url.pathname.slice(repositoryPath.length);
-
-    if (
-      url.protocol !== 'https:' ||
-      url.hostname !== 'github.com' ||
-      url.port ||
-      url.username ||
-      url.password ||
-      url.search ||
-      url.hash ||
-      !url.pathname.startsWith(`${repositoryPath}/`) ||
-      !/^\/actions\/runs\/\d+(?:\/attempts\/\d+)?$/.test(runPath)
-    ) {
+    const parts = decodeURIComponent(url.pathname).split('/').filter(Boolean);
+    if (parts.length !== 2) {
       return null;
     }
 
-    return url.href;
+    const owner = parts[0];
+    const repo = parts[1].replace(/\.git$/i, '');
+
+    return validSegment(owner) && validSegment(repo) ? `https://github.com/${owner}/${repo}` : null;
   } catch {
     return null;
   }
 }
 
-function getBuilderName(runDetails?: JsonValue): ProvenanceDetails['provider'] | null {
-  if (!isRecord(runDetails) || !isRecord(runDetails.builder)) {
-    return null;
-  }
-
-  return runDetails.builder.id === 'https://github.com/actions/runner' ||
-    runDetails.builder.id === 'https://github.com/actions/runner/github-hosted'
-    ? 'GitHub Actions'
-    : null;
+function validSegment(part: string) {
+  return /^[A-Za-z\d_.-]+$/.test(part) && part !== '.' && part !== '..';
 }
 
-function getTransparencyLogUrl(bundle?: JsonValue): string | null {
-  if (!isRecord(bundle) || !isRecord(bundle.verificationMaterial)) {
+function safePath(value: JsonValue | undefined, pattern: RegExp): value is string {
+  return (
+    typeof value === 'string' &&
+    pattern.test(value) &&
+    value.split('/').every(part => part && part !== '.' && part !== '..')
+  );
+}
+
+function sourceCommit(value?: JsonValue) {
+  if (!Array.isArray(value)) {
     return null;
   }
 
-  const entries = bundle.verificationMaterial.tlogEntries;
-
-  if (!Array.isArray(entries)) {
-    return null;
-  }
-
-  for (const entry of entries as JsonValue[]) {
-    if (!isRecord(entry)) {
+  for (const item of value) {
+    const dependency = record(item);
+    const commit = record(dependency?.digest)?.gitCommit;
+    if (typeof commit !== 'string' || !GITHUB_COMMIT_PATTERN.test(commit)) {
       continue;
     }
 
-    const logIndex = entry.logIndex;
-    const isValidLogIndex =
-      (typeof logIndex === 'number' && Number.isSafeInteger(logIndex) && logIndex >= 0) ||
-      (typeof logIndex === 'string' && /^\d+$/.test(logIndex));
-
-    if (isValidLogIndex) {
-      return `https://search.sigstore.dev/?logIndex=${encodeURIComponent(String(logIndex))}`;
-    }
+    const uri = dependency?.uri;
+    const gitUrl = typeof uri === 'string' && uri.startsWith('git+') ? uri.slice(4) : '';
+    const separator = gitUrl.lastIndexOf('@');
+    const repoUrl = separator > 0 ? gitUrl.slice(0, separator) : gitUrl;
+    return { commit, repositoryUrl: githubRepository(repoUrl) };
   }
 
   return null;
 }
 
-function isRecord(value?: JsonValue): value is JsonObject {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+function githubRunUrl(repo: string | null, value?: JsonValue): string | null {
+  const url = httpsUrl(value, 'github.com');
+  if (!repo || !url) {
+    return null;
+  }
+
+  const path = new URL(repo).pathname;
+  const suffix = url.pathname.slice(path.length);
+  return url.pathname.startsWith(`${path}/`) &&
+    /^\/actions\/runs\/\d+(?:\/attempts\/\d+)?$/.test(suffix)
+    ? url.href
+    : null;
+}
+
+function firstLogIndex(value?: JsonValue): string | number | undefined {
+  if (!Array.isArray(value)) {
+    return undefined;
+  }
+
+  for (const entry of value) {
+    const index = record(entry)?.logIndex;
+    if (
+      (typeof index === 'number' && Number.isSafeInteger(index) && index >= 0) ||
+      (typeof index === 'string' && /^\d+$/.test(index))
+    ) {
+      return index;
+    }
+  }
+
+  return undefined;
 }
