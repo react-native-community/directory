@@ -26686,5 +26686,14 @@
     "android": true,
     "web": true,
     "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/israr002/tinyasr.rn",
+    "examples": ["https://github.com/israr002/tinyasr.rn/tree/main/example"],
+    "images": ["https://raw.githubusercontent.com/israr002/tinyasr.rn/main/docs/demo.gif"],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only",
+    "configPlugin": true
   }
 ]
