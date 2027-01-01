@@ -26695,5 +26695,12 @@
     "android": true,
     "newArchitecture": "new-arch-only",
     "configPlugin": true
+  },
+  {
+    "githubUrl": "https://github.com/AnaArsonist/ruido/tree/main/packages/ruido",
+    "npmPkg": "@anaarsonist/ruido",
+    "ios": true,
+    "android": true,
+    "web": true
   }
 ]
