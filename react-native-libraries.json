@@ -26658,8 +26658,49 @@
     "android": true
   },
   {
+    "githubUrl": "https://github.com/kubacienciala/react-native-photo-crop/tree/main/package",
+    "npmPkg": "react-native-photo-crop",
+    "examples": ["https://github.com/kubacienciala/react-native-photo-crop/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/kubacienciala/react-native-photo-crop/main/docs/demo.gif"
+    ],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only"
+  },
+  {
+    "githubUrl": "https://github.com/kantiai/kanti-sdk/tree/main/phones/react-native",
+    "npmPkg": "@kantiai/react-native-kanti-tts",
+    "examples": ["https://github.com/kantiai/kanti-sdk/tree/main/phones/react-native/example"],
+    "ios": true,
+    "android": true
+  },
+  {
+    "githubUrl": "https://github.com/youasked/youasked-react-native",
+    "npmPkg": "@youasked/react-native",
+    "examples": ["https://github.com/youasked/youasked-react-native/tree/main/example"],
+    "images": [
+      "https://raw.githubusercontent.com/youasked/youasked-react-native/main/media/screens.png"
+    ],
+    "ios": true,
+    "android": true,
+    "web": true,
+    "expoGo": true
+  },
+  {
+    "githubUrl": "https://github.com/israr002/tinyasr.rn",
+    "examples": ["https://github.com/israr002/tinyasr.rn/tree/main/example"],
+    "images": ["https://raw.githubusercontent.com/israr002/tinyasr.rn/main/docs/demo.gif"],
+    "ios": true,
+    "android": true,
+    "newArchitecture": "new-arch-only",
+    "configPlugin": true
+  },
+  {
     "githubUrl": "https://github.com/AnaArsonist/ruido/tree/main/packages/ruido",
     "npmPkg": "@anaarsonist/ruido",
+    "ios": true,
+    "android": true,
     "web": true
   }
 ]
