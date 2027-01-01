@@ -926,15 +926,14 @@ select {
   }
 }
 
-/* STATISTICS */
+/* SCROLLS */
 
 [id^='statistic-chart'] {
   scroll-margin-top: 1.25rem;
 }
 
-/* SCORING */
-
-h2[id$='-score'] {
+h2[id$='-score'],
+h6[id='provenance'] {
   scroll-margin-top: 12px;
 }
 

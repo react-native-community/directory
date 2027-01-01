@@ -6,18 +6,19 @@ import tw from '~/util/tailwind';
 
 type Props = {
   style?: StyleProp<ViewStyle>;
+  iconStyle?: StyleProp<ViewStyle>;
 };
 
-export default function TrustedBadge({ style }: Props) {
+export default function TrustedBadge({ style, iconStyle }: Props) {
   return (
     <Tooltip
       trigger={
         <View role="button" aria-label="Trusted publisher" style={style}>
-          <VerifiedIcon style={tw`h-[15px] w-4 text-success`} />
+          <VerifiedIcon style={[tw`h-[15px] w-4 text-success`, iconStyle]} />
         </View>
       }
       sideOffset={0}>
-      Trusted publisher
+      Trusted publish
     </Tooltip>
   );
 }

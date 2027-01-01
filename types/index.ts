@@ -324,6 +324,12 @@ export type NpmRegistryVersionData = NpmRegistryCommonData & {
     tarball?: string;
     fileCount?: number;
     integrity?: string;
+    attestations?: {
+      url?: string;
+      provenance?: {
+        predicateType?: string;
+      };
+    };
     signatures?: {
       sig: string;
       keyid: string;
