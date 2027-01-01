@@ -54,7 +54,7 @@ export default function PackageHeader({
           </Tooltip>
           <P style={tw`-mt-0.5 text-xl font-semibold leading-[26px]`}>{library.npmPkg}</P>
           {registryData && (
-            <View style={tw`flex-row items-center gap-x-1`}>
+            <View style={tw`mx-0.5 mt-px flex-row items-center gap-x-1`}>
               {library.npm?.latestReleaseDate ? (
                 <Tooltip
                   trigger={
@@ -68,7 +68,11 @@ export default function PackageHeader({
               ) : (
                 <P style={tw`text-secondary`}>{registryData.version}</P>
               )}
-              {registryData._npmUser?.trustedPublisher && <TrustedBadge />}
+              {registryData._npmUser?.trustedPublisher && (
+                <A href="#provenance" target="_self" style={tw`flex items-center`}>
+                  <TrustedBadge style={tw`cursor-pointer`} iconStyle={tw`size-4.25`} />
+                </A>
+              )}
             </View>
           )}
           <HoverEffect>

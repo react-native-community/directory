@@ -16,10 +16,13 @@ import MarkdownContentBox from '~/components/Package/MarkdownContentBox';
 import NavigationHeader from '~/components/Package/Navigation/NavigationHeader';
 import NotFound from '~/components/Package/NotFound';
 import PackageHeader from '~/components/Package/PackageHeader';
+import ProvenanceSection from '~/components/Package/ProvenanceSection';
+import RepositoryCommitActivity from '~/components/Package/RepositoryCommitActivity';
 import TopicsSection from '~/components/Package/TopicsSection';
 import PageMeta from '~/components/PageMeta';
 import { type NpmRegistryVersionData, type PeerDependencyData } from '~/types';
 import { type PackageOverviewPageProps } from '~/types/pages';
+import { parseGitHubUrl } from '~/util/parseGitHubUrl';
 import tw from '~/util/tailwind';
 import urlWithParams from '~/util/urlWithParams';
 
@@ -43,6 +46,7 @@ export default function PackageOverviewScene({
     return <NotFound />;
   }
 
+  const { packagePath } = parseGitHubUrl(library.githubUrl);
   const { author, maintainers, dependencies, devDependencies, engines } = registryData;
 
   return (
@@ -75,6 +79,11 @@ export default function PackageOverviewScene({
                 </UL>
               </>
             )}
+            <RepositoryCommitActivity
+              fullName={library.github.fullName}
+              path={packagePath === '.' ? undefined : packagePath}
+            />
+            <ProvenanceSection registryData={registryData} />
             {!isSmallScreen && (
               <CommunitySection library={library} author={author} maintainers={maintainers} />
             )}

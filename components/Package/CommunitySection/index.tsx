@@ -2,17 +2,14 @@ import { sortBy } from 'es-toolkit/array';
 import { View } from 'react-native';
 
 import { H6Section } from '~/common/styleguide';
+import EntityCounter from '~/components/Package/EntityCounter';
 import { type LibraryType, type NpmUser } from '~/types';
-import { parseGitHubUrl } from '~/util/parseGitHubUrl';
 import tw from '~/util/tailwind';
-
-import EntityCounter from '../EntityCounter';
 
 import DependantsSection from './DependantsSection';
 import FundingSection from './FundingSection';
 import MorePackagesSection from './MorePackagesSection';
 import PackageAuthor from './PackageAuthor';
-import RepositoryCommitActivity from './RepositoryCommitActivity';
 import RepositoryContributors from './RepositoryContributors';
 
 type Props = {
@@ -23,14 +20,8 @@ type Props = {
 };
 
 export default function CommunitySection({ library, author, maintainers, compact = false }: Props) {
-  const { packagePath } = parseGitHubUrl(library.githubUrl);
-
   return (
     <>
-      <RepositoryCommitActivity
-        fullName={library.github.fullName}
-        path={packagePath === '.' ? undefined : packagePath}
-      />
       <DependantsSection library={library} />
       <MorePackagesSection library={library} />
       <FundingSection fullName={library.github.fullName} />

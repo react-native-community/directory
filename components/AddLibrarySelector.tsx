@@ -26,7 +26,7 @@ export default function AddLibrarySelector() {
                 isSmallScreen && tw`w-8.5 px-0`,
               ]}>
               <PlusIcon style={[tw`size-3.5 text-white`, !isSmallScreen && tw`-ml-0.5`]} />
-              {!isSmallScreen && <P style={tw`ml-1 text-white`}>Add a library</P>}
+              {!isSmallScreen && <P style={tw`ml-1 text-[15px] text-white`}>Add a library</P>}
             </View>
           </View>
         </Popover.Trigger>
