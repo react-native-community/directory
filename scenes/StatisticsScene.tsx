@@ -5,7 +5,6 @@ import { H2 } from '~/common/styleguide';
 import ContentContainer from '~/components/ContentContainer';
 import Navigation from '~/components/Navigation';
 import ThreeDotsLoader from '~/components/Package/ThreeDotsLoader';
-import PageMeta from '~/components/PageMeta';
 import StatisticChartHeader from '~/components/Statistics/StatisticChartHeader';
 import { type LintToolType, type StatisticEntry, type StatisticResultType } from '~/types';
 import { formatLintTools } from '~/util/strings';
@@ -75,11 +74,6 @@ export default function StatisticsScene({ statistic }: Props) {
 
   return (
     <>
-      <PageMeta
-        title="Statistics"
-        description="Detailed statistics for every React Native library in the directory."
-        path="stats"
-      />
       <Navigation
         title="Statistics"
         description="Detailed statistics for every React Native library in the directory"

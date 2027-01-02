@@ -3,7 +3,6 @@ import { Image, View } from 'react-native';
 import { A, H3, P } from '~/common/styleguide';
 import Navigation from '~/components/Navigation';
 import NotFound from '~/components/Package/NotFound';
-import PageMeta from '~/components/PageMeta';
 import tw from '~/util/tailwind';
 
 type Props = {
@@ -18,7 +17,6 @@ export default function ErrorScene({ statusCode, reason }: Props) {
 
   return (
     <>
-      <PageMeta title="Error" description="Uh oh, something went wrong" />
       <Navigation header={<View />} />
       <View style={tw`mb-18 mt-12 flex w-full flex-1 items-center justify-center px-6`}>
         <Image

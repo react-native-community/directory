@@ -24,7 +24,6 @@ function DirectoryWebsite() {
         <meta property="og:site_name" content="React Native Directory" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://reactnative.directory" />
 
         <link
           rel="preload"

@@ -6,7 +6,6 @@ import { DirectoryScore } from '~/components/Library/DirectoryScore';
 import NavigationHeader from '~/components/Package/Navigation/NavigationHeader';
 import NotFound from '~/components/Package/NotFound';
 import PackageHeader from '~/components/Package/PackageHeader';
-import PageMeta from '~/components/PageMeta';
 import { ScoringCriterion } from '~/components/Score/ScoringCriterion';
 import { type PackageScorePageProps } from '~/types/pages';
 import { SCORING_CRITERIONS } from '~/util/scoring';
@@ -23,11 +22,6 @@ export default function PackageScoreScene({ apiData, packageName }: PackageScore
 
   return (
     <>
-      <PageMeta
-        title={`${library.npmPkg} • Score`}
-        description="See package directory score details"
-        path="package"
-      />
       <NavigationHeader library={library} />
       <ContentContainer style={tw`my-6 px-5 pb-3`}>
         <View style={tw`flex-1 gap-3`}>

@@ -5,6 +5,7 @@ import PackageOverviewScene from '~/scenes/PackageOverviewScene';
 import { type PackageOverviewPageProps } from '~/types/pages';
 import { EMPTY_PACKAGE_DATA, NEXT_15M_CACHE_HEADER } from '~/util/Constants';
 import { ssrFetch } from '~/util/fetch';
+import { getPackageMeta } from '~/util/getPackageMeta';
 import { getPackagePageErrorProps } from '~/util/getPackagePageErrorProps';
 import { parseQueryParams } from '~/util/queryParams';
 
@@ -22,6 +23,8 @@ export default function ScopedOverviewPage({
     <PackageOverviewScene packageName={packageName} apiData={apiData} registryData={registryData} />
   );
 }
+
+ScopedOverviewPage.getMeta = (props: PackageOverviewPageProps) => getPackageMeta(props);
 
 export async function getServerSideProps(ctx: NextPageContext) {
   const queryParams = parseQueryParams(ctx.query);

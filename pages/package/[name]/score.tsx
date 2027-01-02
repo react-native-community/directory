@@ -5,6 +5,7 @@ import PackageScoreScene from '~/scenes/PackageScoreScene';
 import { type PackageScorePageProps } from '~/types/pages';
 import { EMPTY_PACKAGE_DATA } from '~/util/Constants';
 import { ssrFetch } from '~/util/fetch';
+import { getPackageMeta } from '~/util/getPackageMeta';
 import { getPackagePageErrorProps } from '~/util/getPackagePageErrorProps';
 import { parseQueryParams } from '~/util/queryParams';
 
@@ -15,6 +16,8 @@ export default function ScorePage({ apiData, packageName, errorMessage }: Packag
 
   return <PackageScoreScene packageName={packageName} apiData={apiData} />;
 }
+
+ScorePage.getMeta = (props: PackageScorePageProps) => getPackageMeta(props, 'score');
 
 export async function getServerSideProps(ctx: NextPageContext) {
   const queryParams = parseQueryParams(ctx.query);

@@ -5,7 +5,6 @@ import { type ParsedUrlQuery } from 'node:querystring';
 import ContentContainer from '~/components/ContentContainer';
 import Libraries from '~/components/Libraries';
 import Navigation from '~/components/Navigation';
-import PageMeta from '~/components/PageMeta';
 import Pagination from '~/components/Pagination';
 import Search from '~/components/Search';
 import { type APIResponseType } from '~/types';
@@ -25,7 +24,6 @@ function Index({ data, query }: Props) {
 
   return (
     <>
-      <PageMeta searchQuery={router.query?.search} />
       <Navigation header={<Search query={router.query} total={total} />} />
       <ContentContainer style={tw`px-4 py-3`}>
         <Pagination query={query} total={total} />
@@ -50,5 +48,10 @@ Index.getInitialProps = async (ctx: NextPageContext) => {
     query: ctx.query,
   };
 };
+
+Index.getMeta = ({ query }: Props) => ({
+  searchQuery: query.search,
+  path: 'packages',
+});
 
 export default Index;

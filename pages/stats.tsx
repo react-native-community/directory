@@ -21,3 +21,9 @@ export async function getServerSideProps(ctx: GetServerSidePropsContext) {
     },
   };
 }
+
+StatsPage.getMeta = () => ({
+  title: 'Statistics',
+  description: 'Detailed statistics for every React Native library in the directory.',
+  path: 'stats',
+});

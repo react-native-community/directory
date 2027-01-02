@@ -19,7 +19,6 @@ import PackageHeader from '~/components/Package/PackageHeader';
 import ProvenanceSection from '~/components/Package/ProvenanceSection';
 import RepositoryCommitActivity from '~/components/Package/RepositoryCommitActivity';
 import TopicsSection from '~/components/Package/TopicsSection';
-import PageMeta from '~/components/PageMeta';
 import { type NpmRegistryVersionData, type PeerDependencyData } from '~/types';
 import { type PackageOverviewPageProps } from '~/types/pages';
 import { parseGitHubUrl } from '~/util/parseGitHubUrl';
@@ -51,11 +50,6 @@ export default function PackageOverviewScene({
 
   return (
     <>
-      <PageMeta
-        title={library.npmPkg}
-        description={`See ${library.npmPkg} package detailed information and metadata`}
-        path="package"
-      />
       <NavigationHeader library={library} />
       <ContentContainer style={tw`px-0 pb-6 pt-3`}>
         <View style={[tw`flex-row gap-8 px-5 py-3`, isSmallScreen && tw`flex-col gap-5`]}>

@@ -77,4 +77,24 @@ export async function getServerSideProps(ctx: GetServerSidePropsContext) {
   };
 }
 
+Index.getMeta = () => ({
+  path: '',
+  children: (
+    <>
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title="RSS: Recently added libraries"
+        href="/rss/added.xml"
+      />
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title="RSS: Recently updated libraries"
+        href="/rss/updated.xml"
+      />
+    </>
+  ),
+});
+
 export default Index;

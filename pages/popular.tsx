@@ -92,4 +92,10 @@ PopularPage.getInitialProps = async (ctx: NextPageContext) => {
   };
 };
 
+PopularPage.getMeta = () => ({
+  title: 'Popular libraries',
+  description: 'Browse most popular recently libraries by platform',
+  path: 'popular',
+});
+
 export default PopularPage;

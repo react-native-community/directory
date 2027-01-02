@@ -1,3 +1,6 @@
+import { type NextComponentType, type NextPageContext } from 'next';
+
+import { type PageMetaProps } from '~/components/PageMeta';
 import {
   type APIResponseType,
   type LibraryType,
@@ -7,6 +10,10 @@ import {
   type Query,
   type StatisticResultType,
 } from '~/types';
+
+export type PageWithMeta = NextComponentType<NextPageContext> & {
+  getMeta?: (pageProps: any) => PageMetaProps | undefined;
+};
 
 export type HomePageProps = {
   mostDownloaded: APIResponseType;
