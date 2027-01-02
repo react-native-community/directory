@@ -9,10 +9,8 @@ type Props = {
 
 export default function PageCard({ title, description, background }: Props) {
   return (
-    <CardLayout background={background}>
-      <div style={{ display: 'flex', flexDirection: 'column', margin: 'auto 0' }}>
-        <CardText title={title} description={description} />
-      </div>
+    <CardLayout background={background} centered>
+      <CardText title={title} description={description} />
     </CardLayout>
   );
 }

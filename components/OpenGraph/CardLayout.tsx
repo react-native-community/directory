@@ -19,15 +19,20 @@ const LOGO_PATH =
 type Props = PropsWithChildren<{
   /** Data URI of the background pattern. */
   background: string;
+  /** Larger logo, with the content centered vertically. */
+  centered?: boolean;
 }>;
 
-export default function CardLayout({ background, children }: Props) {
+export default function CardLayout({ background, centered, children }: Props) {
+  const logoWidth = centered ? 70 : 42;
+
   return (
     <div
       style={{
         ...CARD_SIZE,
         display: 'flex',
         flexDirection: 'column',
+        justifyContent: centered ? 'center' : 'flex-start',
         padding: '56px 72px 52px',
         backgroundColor: CARD_COLORS.background,
         color: CARD_COLORS.white,
@@ -46,16 +51,16 @@ export default function CardLayout({ background, children }: Props) {
         style={{ position: 'absolute', left: 642, top: 154, opacity: 0.05 }}>
         <path d={LOGO_PATH} fill={CARD_COLORS.primary} />
       </svg>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-        <svg viewBox="0 0 25 22" width={42} height={37}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: centered ? 28 : 14 }}>
+        <svg viewBox="0 0 25 22" width={logoWidth} height={logoWidth * 0.88}>
           <path d={LOGO_PATH} fill={CARD_COLORS.primary} />
         </svg>
         <span
           style={{
-            fontSize: 28,
+            fontSize: centered ? 48 : 28,
             fontWeight: 700,
-            lineHeight: '37px',
-            marginTop: -2,
+            lineHeight: 1,
+            marginTop: centered ? -3 : -2,
             color: CARD_COLORS.primary,
           }}>
           React Native Directory
