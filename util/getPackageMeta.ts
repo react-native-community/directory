@@ -1,5 +1,6 @@
 import { type PageMetaProps } from '~/components/PageMeta';
 import { type LibraryType } from '~/types';
+import urlWithParams from '~/util/urlWithParams';
 
 type PackagePageProps = {
   packageName: string;
@@ -20,8 +21,18 @@ export function getPackageMeta(
     return undefined;
   }
 
-  const { npmPkg, github } = library;
+  const { npmPkg, github, npm } = library;
   const path = `package/${npmPkg}`;
+  const image = {
+    // Version is not used by the endpoint, it makes social platforms refetch the image on release.
+    url: urlWithParams('https://reactnative.directory/api/og/package', {
+      name: npmPkg,
+      v: npm?.latestRelease,
+    }),
+    alt: `${npmPkg} on React Native Directory`,
+    width: 1200,
+    height: 630,
+  };
 
   switch (tab) {
     case 'versions':
@@ -29,18 +40,21 @@ export function getPackageMeta(
         title: `${npmPkg} • Versions`,
         description: `See ${npmPkg} package published versions information and metadata`,
         path: `${path}/versions`,
+        image,
       };
     case 'score':
       return {
         title: `${npmPkg} • Score`,
         description: `See ${npmPkg} package directory score details`,
         path: `${path}/score`,
+        image,
       };
     case 'code':
       return {
         title: `${npmPkg} • Code`,
         description: `Browse ${npmPkg} package source code`,
         path: `${path}/code`,
+        image,
       };
     default:
       return {
@@ -48,6 +62,7 @@ export function getPackageMeta(
         description:
           github.description || `See ${npmPkg} package detailed information and metadata`,
         path,
+        image,
       };
   }
 }

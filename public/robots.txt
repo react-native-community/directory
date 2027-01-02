@@ -1,4 +1,5 @@
 User-agent: Googlebot
+Allow: /api/og/
 Disallow: /api/
 
 User-agent: *
