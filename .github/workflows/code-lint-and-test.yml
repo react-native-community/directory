@@ -20,7 +20,8 @@ jobs:
         uses: oven-sh/setup-bun@v2
       - name: Install dependencies
         run: bun install
-      - if: ${{ github.event_name == 'pull_request' }}
+      # Pull requests from forks get a read-only token, which cannot post the comment.
+      - if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
         name: List lock changes
         uses: Simek/bun-lock-changes@main
         with:
