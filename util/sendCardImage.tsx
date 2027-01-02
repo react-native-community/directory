@@ -3,16 +3,17 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { type ReactElement } from 'react';
+import decompress from 'woff2-encoder/decompress';
 
 import { CARD_SIZE } from '~/components/OpenGraph/CardLayout';
 import { TimeRange } from '~/util/datetime';
 
-const ASSETS_DIR = path.join(process.cwd(), 'assets/og');
+const FONTS_DIR = path.join(process.cwd(), 'public/fonts');
 
 const assetsPromise = Promise.all([
-  readFile(path.join(ASSETS_DIR, 'Optimistic-Display-Regular.woff')),
-  readFile(path.join(ASSETS_DIR, 'Optimistic-Display-Bold.woff')),
-  readFile(path.join(ASSETS_DIR, 'waves.svg'), 'base64'),
+  readFont('Optimistic-Display-Regular.woff2'),
+  readFont('Optimistic-Display-Bold.woff2'),
+  readFile(path.join(process.cwd(), 'assets/og/waves.svg'), 'base64'),
 ]);
 
 export async function sendCardImage(
@@ -35,4 +36,9 @@ export async function sendCardImage(
     `public, max-age=${TimeRange.HOUR}, s-maxage=${TimeRange.DAY}, stale-while-revalidate=${TimeRange.WEEK}`
   );
   res.status(200).send(body);
+}
+
+// `next/og` does not support WOFF2, so the website fonts have to be decompressed first.
+async function readFont(fileName: string) {
+  return Buffer.from(await decompress(await readFile(path.join(FONTS_DIR, fileName))));
 }
