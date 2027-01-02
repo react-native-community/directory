@@ -4,6 +4,7 @@ import TrendingScene from '~/scenes/TrendingScene';
 import { type QueryOrder } from '~/types';
 import { type TrendingPageProps } from '~/types/pages';
 import { ssrFetch } from '~/util/fetch';
+import { PAGE_META } from '~/util/pageMeta';
 
 function TrendingPage({ data, query }: TrendingPageProps) {
   return <TrendingScene data={data} query={query} />;
@@ -24,10 +25,6 @@ TrendingPage.getInitialProps = async (ctx: NextPageContext) => {
   };
 };
 
-TrendingPage.getMeta = () => ({
-  title: 'Trending libraries',
-  description: 'See the libraries that are trending today',
-  path: 'trending',
-});
+TrendingPage.getMeta = () => PAGE_META.trending;
 
 export default TrendingPage;

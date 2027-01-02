@@ -8,7 +8,7 @@ const site = {
   description: 'An interactive directory to find packages for your React Native apps.',
 };
 
-const BASE_OG_URL = 'https://og.expo.dev/?theme=rnd';
+const PAGE_IMAGE_URL = 'https://reactnative.directory/api/og/site';
 
 type PageMetaImage = {
   url: string;
@@ -43,13 +43,10 @@ export default function PageMeta({
     path === undefined ? undefined : `https://reactnative.directory${path ? `/${path}` : ''}`;
 
   const socialImage = image ?? {
-    url: urlWithParams(BASE_OG_URL, {
-      title: pageTitle,
-      description: finalDescription,
-    }),
+    url: urlWithParams(PAGE_IMAGE_URL, { name: title ? path : undefined }),
     alt: pageTitle,
-    width: 1280,
-    height: 669,
+    width: 1200,
+    height: 630,
   };
 
   return (

@@ -4,6 +4,7 @@ import PopularScene from '~/scenes/PopularScene';
 import { type PopularPageProps } from '~/types/pages';
 import { POPULAR_QUERY_BASE } from '~/util/Constants';
 import { ssrFetch } from '~/util/fetch';
+import { PAGE_META } from '~/util/pageMeta';
 
 function PopularPage(props: PopularPageProps) {
   return <PopularScene {...props} />;
@@ -92,10 +93,6 @@ PopularPage.getInitialProps = async (ctx: NextPageContext) => {
   };
 };
 
-PopularPage.getMeta = () => ({
-  title: 'Popular libraries',
-  description: 'Browse most popular recently libraries by platform',
-  path: 'popular',
-});
+PopularPage.getMeta = () => PAGE_META.popular;
 
 export default PopularPage;

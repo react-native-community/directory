@@ -3,6 +3,7 @@ import { type GetServerSidePropsContext } from 'next';
 import StatisticsScene from '~/scenes/StatisticsScene';
 import { type StatisticResultType } from '~/types';
 import { ssrFetch } from '~/util/fetch';
+import { PAGE_META } from '~/util/pageMeta';
 
 type StatsPageProps = {
   statistic: StatisticResultType;
@@ -22,8 +23,4 @@ export async function getServerSideProps(ctx: GetServerSidePropsContext) {
   };
 }
 
-StatsPage.getMeta = () => ({
-  title: 'Statistics',
-  description: 'Detailed statistics for every React Native library in the directory.',
-  path: 'stats',
-});
+StatsPage.getMeta = () => PAGE_META.stats;

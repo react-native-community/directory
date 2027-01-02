@@ -34,7 +34,7 @@ export default function PopularScene({
     <>
       <Navigation
         title="Popular libraries"
-        description="Browse most popular recently libraries by platform."
+        description="Browse the most popular libraries by platform."
       />
       <ContentContainer style={tw`px-2 py-4`}>
         <ExploreSection title="Core platforms" icon={ReactLogo} data={core.libraries} />
