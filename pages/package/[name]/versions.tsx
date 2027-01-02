@@ -6,6 +6,7 @@ import { type PackageVersionsPageProps } from '~/types/pages';
 import { EMPTY_PACKAGE_DATA, NEXT_15M_CACHE_HEADER } from '~/util/Constants';
 import { ssrFetch } from '~/util/fetch';
 import getApiUrl from '~/util/getApiUrl';
+import { getPackageMeta } from '~/util/getPackageMeta';
 import { getPackagePageErrorProps } from '~/util/getPackagePageErrorProps';
 import { trimPackageVersionsData } from '~/util/packageVersionsRegistryData';
 import { parseQueryParams } from '~/util/queryParams';
@@ -31,6 +32,8 @@ export default function VersionsPage({
     />
   );
 }
+
+VersionsPage.getMeta = (props: PackageVersionsPageProps) => getPackageMeta(props, 'versions');
 
 export async function getServerSideProps(ctx: NextPageContext) {
   const queryParams = parseQueryParams(ctx.query);

@@ -7,9 +7,11 @@ import Head from 'next/head';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import Footer from '~/components/Footer';
+import PageMeta from '~/components/PageMeta';
 import { BookmarksProvider } from '~/context/BookmarksContext';
 import CustomAppearanceProvider from '~/context/CustomAppearanceProvider';
 import { QuickSearchStateProvider } from '~/context/QuickSearchState';
+import { type PageWithMeta } from '~/types/pages';
 import tw from '~/util/tailwind';
 
 const isProd = process.env.NODE_ENV === 'production';
@@ -25,9 +27,18 @@ if (!Sentry.getClient()) {
   });
 }
 
-function App({ pageProps, Component }: AppProps) {
+const ERROR_META = {
+  title: 'Error',
+  description: 'Uh oh, something went wrong',
+};
+
+function App({ pageProps, Component }: AppProps & { Component: PageWithMeta }) {
+  const meta = Component.getMeta?.(pageProps) ?? ERROR_META;
+
   return (
     <TooltipPrimitive.Provider>
+      {/* Keep outside of SafeAreaProvider, which does not render its children on the server. */}
+      <PageMeta {...meta} />
       <QuickSearchStateProvider>
         <CustomAppearanceProvider>
           <BookmarksProvider>

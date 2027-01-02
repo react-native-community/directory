@@ -13,7 +13,6 @@ import PackageVersionSelector from '~/components/Package/CodeBrowser/PackageVers
 import NavigationHeader from '~/components/Package/Navigation/NavigationHeader';
 import NotFound from '~/components/Package/NotFound';
 import PackageHeader from '~/components/Package/PackageHeader';
-import PageMeta from '~/components/PageMeta';
 import { Tooltip } from '~/components/Tooltip';
 import { type PackageCodePageProps } from '~/types/pages';
 import { getDiffActiveFileStorageKey } from '~/util/codeDiff';
@@ -293,11 +292,6 @@ export default function PackageCodeScene({ apiData, packageName }: PackageCodePa
 
   return (
     <>
-      <PageMeta
-        title={`${library.npmPkg} • Code`}
-        description="See package directory score details"
-        path="package"
-      />
       <NavigationHeader library={library} />
       <ContentContainer style={tw`my-6 px-5 pb-3`}>
         <View style={tw`flex-1 gap-3`}>

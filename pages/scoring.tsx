@@ -4,7 +4,6 @@ import { A, Caption, H2, H3, P } from '~/common/styleguide';
 import ContentContainer from '~/components/ContentContainer';
 import TrendingMark from '~/components/Library/TrendingMark';
 import Navigation from '~/components/Navigation';
-import PageMeta from '~/components/PageMeta';
 import { ScoringCriterion } from '~/components/Score/ScoringCriterion';
 import { SCORING_CRITERIONS } from '~/util/scoring';
 import tw from '~/util/tailwind';
@@ -12,11 +11,6 @@ import tw from '~/util/tailwind';
 export default function Scoring() {
   return (
     <>
-      <PageMeta
-        title="Scoring"
-        description="What are the Directory Score and Trending Score and how they are calculated"
-        path="scoring"
-      />
       <Navigation
         title="Scoring"
         description="What are the Directory Score and Trending Score and how they are calculated?"
@@ -155,3 +149,9 @@ export default function Scoring() {
     </>
   );
 }
+
+Scoring.getMeta = () => ({
+  title: 'Scoring',
+  description: 'What are the Directory Score and Trending Score and how they are calculated',
+  path: 'scoring',
+});

@@ -8,7 +8,6 @@ import { Filters } from '~/components/Filters';
 import { FilterButton } from '~/components/Filters/FilterButton';
 import { LibraryWithLoading } from '~/components/Library/LibraryWithLoading';
 import Navigation from '~/components/Navigation';
-import PageMeta from '~/components/PageMeta';
 import Pagination from '~/components/Pagination';
 import { type TrendingPageProps } from '~/types/pages';
 import tw from '~/util/tailwind';
@@ -27,11 +26,6 @@ export default function TrendingScene({ data, query }: TrendingPageProps) {
 
   return (
     <>
-      <PageMeta
-        title="Trending libraries"
-        description="See the libraries that are trending today"
-        path="trending"
-      />
       <Navigation
         title="Trending libraries"
         description="See the libraries that are trending today.">

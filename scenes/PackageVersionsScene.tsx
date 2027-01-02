@@ -11,7 +11,6 @@ import ThreeDotsLoader from '~/components/Package/ThreeDotsLoader';
 import VersionBox from '~/components/Package/VersionBox';
 import { VersionSizeIncreasedBanner } from '~/components/Package/VersionSizeIncreasedBanner';
 import VersionsSection from '~/components/Package/VersionsSection';
-import PageMeta from '~/components/PageMeta';
 import { type PackageVersionsPageProps } from '~/types/pages';
 import tw from '~/util/tailwind';
 
@@ -66,11 +65,6 @@ export default function PackageVersionsScene({
 
   return (
     <>
-      <PageMeta
-        title={`${library.npmPkg} • Versions`}
-        description={`See ${library.npmPkg} package published versions information and metadata`}
-        path="package"
-      />
       <NavigationHeader library={library} />
       <ContentContainer style={tw`my-6 px-5 pb-3`}>
         <View style={tw`flex-1 gap-3`}>

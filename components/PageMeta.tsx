@@ -10,7 +10,7 @@ const site = {
 
 const BASE_OG_URL = 'https://og.expo.dev/?theme=rnd';
 
-type PageMetaProps = PropsWithChildren<{
+export type PageMetaProps = PropsWithChildren<{
   title?: string;
   description?: string;
   path?: string;
@@ -29,6 +29,9 @@ export default function PageMeta({
   const finalDescription = parsedSearchQuery
     ? `Search results for keyword: '${parsedSearchQuery}'`
     : description;
+
+  const canonicalUrl =
+    path === undefined ? undefined : `https://reactnative.directory${path ? `/${path}` : ''}`;
 
   const socialImage = urlWithParams(BASE_OG_URL, {
     title: pageTitle,
@@ -51,7 +54,8 @@ export default function PageMeta({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content={socialImage} />
 
-      <link rel="canonical" href={`https://reactnative.directory${path ? `/${path}` : ''}`} />
+      {canonicalUrl ? <meta property="og:url" content={canonicalUrl} /> : null}
+      {canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : null}
 
       {children}
     </Head>

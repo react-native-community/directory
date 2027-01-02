@@ -24,4 +24,10 @@ TrendingPage.getInitialProps = async (ctx: NextPageContext) => {
   };
 };
 
+TrendingPage.getMeta = () => ({
+  title: 'Trending libraries',
+  description: 'See the libraries that are trending today',
+  path: 'trending',
+});
+
 export default TrendingPage;

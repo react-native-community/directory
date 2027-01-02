@@ -1,17 +1,11 @@
 import ContentContainer from '~/components/ContentContainer';
 import Navigation from '~/components/Navigation';
-import PageMeta from '~/components/PageMeta';
 import ToolEntry from '~/components/Tools/ToolEntry';
 import tw from '~/util/tailwind';
 
 export default function Tools() {
   return (
     <>
-      <PageMeta
-        title="Tools"
-        description="List of development tools, apps and websites using React Native Directory data."
-        path="tools"
-      />
       <Navigation
         title="Tools"
         description="List of development tools, apps and websites using React Native Directory data."
@@ -128,3 +122,9 @@ export default function Tools() {
     </>
   );
 }
+
+Tools.getMeta = () => ({
+  title: 'Tools',
+  description: 'List of development tools, apps and websites using React Native Directory data.',
+  path: 'tools',
+});

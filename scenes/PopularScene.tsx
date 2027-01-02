@@ -12,7 +12,6 @@ import {
   ReactLogo,
 } from '~/components/Icons';
 import Navigation from '~/components/Navigation';
-import PageMeta from '~/components/PageMeta';
 import { type PopularPageProps } from '~/types/pages';
 import tw from '~/util/tailwind';
 
@@ -33,11 +32,6 @@ export default function PopularScene({
 }: PopularPageProps) {
   return (
     <>
-      <PageMeta
-        title="Popular libraries"
-        description="Browse most popular recently libraries by platform"
-        path="popular"
-      />
       <Navigation
         title="Popular libraries"
         description="Browse most popular recently libraries by platform."
