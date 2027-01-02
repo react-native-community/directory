@@ -1,4 +1,5 @@
 import { type LibraryType } from '~/types';
+import { getCardDescription } from '~/util/getCardDescription';
 import { getNewArchSupportStatus, NewArchSupportStatus } from '~/util/newArchStatus';
 
 const COLORS = {
@@ -30,6 +31,7 @@ export default function PackageCard({ library }: Props) {
   const slashIndex = npmPkg.startsWith('@') ? npmPkg.indexOf('/') + 1 : 0;
   const scope = npmPkg.slice(0, slashIndex);
   const name = npmPkg.slice(slashIndex);
+  const description = getCardDescription(github.description);
 
   const stats = [
     npm?.weekDownloads && {
@@ -76,8 +78,10 @@ export default function PackageCard({ library }: Props) {
         {scope ? (
           <span style={{ fontSize: 36, color: COLORS.secondary, marginBottom: 2 }}>{scope}</span>
         ) : null}
-        <span
+        <div
           style={{
+            display: 'block',
+            lineClamp: 2,
             fontSize: getNameSize(name),
             fontWeight: 700,
             lineHeight: 1.12,
@@ -85,18 +89,20 @@ export default function PackageCard({ library }: Props) {
             wordBreak: 'break-word',
           }}>
           {name}
-        </span>
-        {github.description ? (
+        </div>
+        {description ? (
           <div
             style={{
               display: 'block',
               marginTop: 16,
-              fontSize: 29,
+              fontSize: 27,
               lineHeight: 1.35,
               color: COLORS.secondary,
               lineClamp: 2,
+              wordBreak: 'break-word',
             }}>
-            {github.description}
+            {/* Avoid leaving a single word on the last line. */}
+            {description.replace(/ (\S{1,20})$/, '\u00A0$1')}
           </div>
         ) : null}
       </div>
@@ -109,7 +115,17 @@ export default function PackageCard({ library }: Props) {
       <div style={{ display: 'flex', gap: 52, marginTop: 34 }}>
         {stats.map(({ label, value }) => (
           <div key={label} style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{ fontSize: 32, fontWeight: 700 }}>{value}</span>
+            <div
+              style={{
+                display: 'block',
+                maxWidth: 300,
+                fontSize: 32,
+                fontWeight: 700,
+                lineClamp: 1,
+                wordBreak: 'break-all',
+              }}>
+              {value}
+            </div>
             <span style={{ fontSize: 21, color: COLORS.tertiary }}>{label}</span>
           </div>
         ))}
