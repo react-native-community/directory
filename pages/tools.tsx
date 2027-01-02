@@ -1,6 +1,7 @@
 import ContentContainer from '~/components/ContentContainer';
 import Navigation from '~/components/Navigation';
 import ToolEntry from '~/components/Tools/ToolEntry';
+import { PAGE_META } from '~/util/pageMeta';
 import tw from '~/util/tailwind';
 
 export default function Tools() {
@@ -123,8 +124,4 @@ export default function Tools() {
   );
 }
 
-Tools.getMeta = () => ({
-  title: 'Tools',
-  description: 'List of development tools, apps and websites using React Native Directory data.',
-  path: 'tools',
-});
+Tools.getMeta = () => PAGE_META.tools;

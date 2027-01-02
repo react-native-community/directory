@@ -5,6 +5,7 @@ import ContentContainer from '~/components/ContentContainer';
 import TrendingMark from '~/components/Library/TrendingMark';
 import Navigation from '~/components/Navigation';
 import { ScoringCriterion } from '~/components/Score/ScoringCriterion';
+import { PAGE_META } from '~/util/pageMeta';
 import { SCORING_CRITERIONS } from '~/util/scoring';
 import tw from '~/util/tailwind';
 
@@ -150,8 +151,4 @@ export default function Scoring() {
   );
 }
 
-Scoring.getMeta = () => ({
-  title: 'Scoring',
-  description: 'What are the Directory Score and Trending Score and how they are calculated',
-  path: 'scoring',
-});
+Scoring.getMeta = () => PAGE_META.scoring;
